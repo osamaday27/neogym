@@ -45,13 +45,13 @@ class SalesManagement extends Component
             // ✅ تم التصحيح هنا
             case 'subscriptions':
                 $this->salesRecords = DB::table('member_subscriptions')
-                    ->leftJoin('users', 'users.id', '=', 'member_subscriptions.user_id')
+                    ->leftJoin('users', 'users.id', '=', 'member_subscriptions.member_id')
                     ->select(
                         'member_subscriptions.id',
                         'member_subscriptions.member_id',
                         'member_subscriptions.plan_id',
                         'member_subscriptions.total',
-                        'member_subscriptions.payment_status',
+                        'member_subscriptions.status',
                         'member_subscriptions.created_at',
                         'users.name as sales_person'
                     )
@@ -82,7 +82,7 @@ class SalesManagement extends Component
 
             case 'payments':
                 $this->salesRecords = DB::table('payments')
-                    ->leftJoin('users', 'users.id', '=', 'payments.user_id')
+                    ->leftJoin('users', 'users.id', '=', 'payments.member_id')
                     ->select('payments.*', 'users.name as sales_person')
                     ->latest()
                     ->get();
