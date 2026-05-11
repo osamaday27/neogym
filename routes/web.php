@@ -16,6 +16,9 @@ Auth::routes(['verify' => true]);
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+
+
 Route::group(['middleware' => ['guest']], function () {
     Route::get('/', function () {
         return view('auth.login');
