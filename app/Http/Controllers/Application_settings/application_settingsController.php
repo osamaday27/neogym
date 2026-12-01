@@ -8,7 +8,6 @@ use App\Http\Requests\Storeapplication_settings;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Models\application_settings;
-header('Content-Type: application/json;charset=utf-8');
 use App\Http\Controllers\log\LogController;
 
 class application_settingsController extends Controller

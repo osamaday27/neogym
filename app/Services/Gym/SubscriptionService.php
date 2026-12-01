@@ -23,6 +23,9 @@ class SubscriptionService
 {
     public const FROZEN = 'paused';
 
+    /** Sale payment methods -> treasury ledger (payments.method enum: cash|card|bank). */
+    private const LEDGER_METHODS = ['cash' => 'cash', 'visa' => 'card', 'transfer' => 'bank'];
+
     /**
      * @param  array{member_id:int, plan_id:int, trainer_id?:?int, offer_id?:?int, coupon_code?:?string,
      *               start_date?:?string, payments?:array<int,array{amount:float,method:string,reference?:?string,notes?:?string}>,
@@ -33,7 +36,12 @@ class SubscriptionService
         return DB::transaction(function () use ($data, $salesUserId) {
             $member = Member::findOrFail($data['member_id']);
             $plan = SubscriptionPlan::where('status', 'active')->findOrFail($data['plan_id']);
-            $offer = ! empty($data['offer_id']) ? Offer::where('status', 'active')->find($data['offer_id']) : null;
+            $offer = ! empty($data['offer_id'])
+                ? Offer::where('status', 'active')
+                    ->where(fn ($q) => $q->whereNull('start_date')->orWhereDate('start_date', '<=', today()))
+                    ->where(fn ($q) => $q->whereNull('end_date')->orWhereDate('end_date', '>=', today()))
+                    ->find($data['offer_id'])
+                : null;
             $coupon = $this->resolveCoupon($data['coupon_code'] ?? null, $member->id, $offer !== null);
 
             $payments = $this->normalizePayments($data);
@@ -240,10 +248,14 @@ class SubscriptionService
                 'notes' => $line['notes'] ?? null,
             ]);
 
+            if ($line['method'] === 'coupon') {
+                continue; // vouchers are not cash-in; keep them out of the treasury ledger
+            }
+
             Payment::create([
                 'member_id' => $memberId,
                 'amount' => $amount,
-                'method' => $line['method'],
+                'method' => self::LEDGER_METHODS[$line['method']] ?? 'cash',
                 'date' => today()->toDateString(),
                 'notes' => 'Invoice '.$invoice->invoice_number,
                 'user_id' => $userId,

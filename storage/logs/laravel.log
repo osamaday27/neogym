@@ -97922,3 +97922,10 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 #48 D:\\work\\neogym\\vendor\\bin\\phpunit(122): include('D:\\\\work\\\\neogym\\\\...')
 #49 {main}
 "} 
+[2026-12-02 00:56:33] testing.INFO: IronDesk: expired 1 subscriptions  
+[2026-12-02 00:56:48] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-aa0b3a2eff43877c.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-aa0b3a2eff43877c.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-aa0b3a2eff43877c.php(54): class@anonymous->__construct()
+#2 {main}
+"} 

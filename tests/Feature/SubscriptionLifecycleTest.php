@@ -77,7 +77,7 @@ class SubscriptionLifecycleTest extends TestCase
         $user = $this->staff();
         $member = $this->member();
         $plan = $this->plan(['price' => 1000]);
-        $offer = Offer::create(['name' => 'Summer', 'type' => 'percentage', 'value' => 10, 'status' => 'active']);
+        $offer = Offer::create(['name' => 'Summer', 'type' => 'percentage', 'value' => 10, 'status' => 'active', 'start_date' => today()->subDay(), 'end_date' => today()->addMonth()]);
         Coupon::create(['code' => 'IRON50', 'discount_type' => 'fixed', 'discount_value' => 50, 'status' => 'active', 'allow_with_offer' => true]);
 
         $invoice = $this->service()->sell(['member_id' => $member->id, 'plan_id' => $plan->id, 'offer_id' => $offer->id, 'coupon_code' => 'IRON50', 'paid_amount' => 850], $user->id);
