@@ -9,6 +9,11 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // MySQL-only FK repair; SQLite (tests) cannot alter foreign keys.
+        if (DB::getDriverName() !== "mysql") {
+            return;
+        }
+
         Schema::table('gym_classes', function (Blueprint $table) {
             // التحقق من وجود المفتاح الأجنبي قبل محاولة حذفه
             $foreignKeys = DB::select(
@@ -35,6 +40,10 @@ return new class extends Migration
 
     public function down(): void
     {
+        if (DB::getDriverName() !== "mysql") {
+            return;
+        }
+
         Schema::table('gym_classes', function (Blueprint $table) {
             // عند التراجع، نحذف الربط الجديد ونعيد القديم (اختياري)
             $table->dropForeign(['trainer_id']);
