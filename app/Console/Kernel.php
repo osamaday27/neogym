@@ -24,7 +24,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->job(new \App\Jobs\ExpireSubscriptionsJob)->dailyAt('00:05')->onOneServer();
+        $schedule->job(new \App\Jobs\SendExpiryRemindersJob(3))->dailyAt('09:00')->onOneServer();
     }
 
     /**
