@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>فاتورة {{ $invoice->invoice_number ?? '-' }}</title>
+    <title>{{ __('فاتورة') }} {{ $invoice->invoice_number ?? '-' }}</title>
     <style>
         body {
             font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -125,9 +125,9 @@
         <!-- Header -->
         <div class="invoice-header">
             <h1>IronDesk</h1>
-            <small>مركزك الرياضي المتكامل</small>
+            <small>{{ __('مركزك الرياضي المتكامل') }}</small>
             <div style="position:absolute; top:40px; left:40px; text-align:left;">
-                <h2>فاتورة</h2>
+                <h2>{{ __('فاتورة') }}</h2>
                 <p>#{{ $invoice->invoice_number ?? 'INV-XXXX' }}</p>
             </div>
         </div>
@@ -136,75 +136,75 @@
         <div class="invoice-body">
 
             <!-- Member Info -->
-            <h2 class="section-title">معلومات العضو</h2>
+            <h2 class="section-title">{{ __('معلومات العضو') }}</h2>
             <table>
                 <tr>
-                    <th>الاسم</th>
+                    <th>{{ __('الاسم') }}</th>
                     <td>{{ $invoice->member->first_name ?? '' }} {{ $invoice->member->last_name ?? '' }}</td>
-                    <th>كود العضو</th>
+                    <th>{{ __('كود العضو') }}</th>
                     <td>{{ $invoice->member->code ?? '-' }}</td>
                 </tr>
                 <tr>
-                    <th>الجوال</th>
+                    <th>{{ __('الجوال') }}</th>
                     <td>{{ $invoice->member->phone ?? '-' }}</td>
-                    <th>البريد</th>
+                    <th>{{ __('البريد') }}</th>
                     <td>{{ $invoice->member->email ?? '-' }}</td>
                 </tr>
             </table>
 
             <!-- Invoice Info -->
-            <h2 class="section-title">معلومات الفاتورة</h2>
+            <h2 class="section-title">{{ __('معلومات الفاتورة') }}</h2>
             <table>
                 <tr>
-                    <th>التاريخ</th>
+                    <th>{{ __('التاريخ') }}</th>
                     <td>{{ $invoice->created_at?->format('Y-m-d') ?? '-' }}</td>
-                    <th>الوقت</th>
+                    <th>{{ __('الوقت') }}</th>
                     <td>{{ $invoice->created_at?->format('h:i A') ?? '-' }}</td>
                 </tr>
                 <tr>
-                    <th>القائم بالبيع</th>
+                    <th>{{ __('القائم بالبيع') }}</th>
                     <td>{{ $invoice->salesperson->name ?? '-' }}</td>
-                    <th>النوع</th>
-                    <td>{{ $invoice->type == 'renewal' ? 'تجديد اشتراك' : 'اشتراك جديد' }}</td>
+                    <th>{{ __('النوع') }}</th>
+                    <td>{{ $invoice->type == 'renewal' ? __('تجديد اشتراك') : __('اشتراك جديد') }}</td>
                 </tr>
             </table>
 
             <!-- Subscription Details -->
-            <h2 class="section-title">تفاصيل الاشتراك</h2>
+            <h2 class="section-title">{{ __('تفاصيل الاشتراك') }}</h2>
             <table>
                 <tr>
-                    <th>الخطة</th>
+                    <th>{{ __('الخطة') }}</th>
                     <td>{{ $invoice->subscription?->plan?->name ?? '-' }}</td>
-                    <th>المدرب</th>
+                    <th>{{ __('المدرب') }}</th>
                     <td>{{ $invoice->subscription?->trainer?->first_name ?? '-' }}</td>
                 </tr>
                 <tr>
-                    <th>تاريخ البداية</th>
+                    <th>{{ __('تاريخ البداية') }}</th>
                     <td>{{ $invoice->subscription?->start_date ?? '-' }}</td>
-                    <th>تاريخ النهاية</th>
+                    <th>{{ __('تاريخ النهاية') }}</th>
                     <td>{{ $invoice->subscription?->end_date ?? '-' }}</td>
                 </tr>
             </table>
 
             <!-- Items -->
-            <h2 class="section-title">تفاصيل المبلغ</h2>
+            <h2 class="section-title">{{ __('تفاصيل المبلغ') }}</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>البند</th>
-                        <th style="text-align:left;">المبلغ (ج.م)</th>
+                        <th>{{ __('البند') }}</th>
+                        <th style="text-align:left;">{{ __('المبلغ (ج.م)') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>سعر الاشتراك الأساسي</td>
+                        <td>{{ __('سعر الاشتراك الأساسي') }}</td>
                         <td style="text-align:left;">{{ number_format((float)(($invoice->total ?? 0) + ($invoice->discount_value ?? 0)), 2) }}</td>
                     </tr>
                     @if(($invoice->discount_value ?? 0) > 0)
                     <tr>
-                        <td>الخصم
+                        <td>{{ __('الخصم') }}
                             @if(!empty($invoice->coupon_code))
-                                <span style="color:#28a745;font-size:12px;">(كوبون: {{ $invoice->coupon_code }})</span>
+                                <span style="color:#28a745;font-size:12px;">({{ __('كوبون') }}: {{ $invoice->coupon_code }})</span>
                             @endif
                         </td>
                         <td style="color:#dc3545;text-align:left;">-{{ number_format((float)($invoice->discount_value ?? 0), 2) }}</td>
@@ -215,14 +215,14 @@
 
             <!-- Payments -->
             @if($invoice->payments && $invoice->payments->count() > 0)
-            <h2 class="section-title">المدفوعات</h2>
+            <h2 class="section-title">{{ __('المدفوعات') }}</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>طريقة الدفع</th>
-                        <th>المبلغ</th>
-                        <th>مرجع</th>
-                        <th>ملاحظات</th>
+                        <th>{{ __('طريقة الدفع') }}</th>
+                        <th>{{ __('المبلغ') }}</th>
+                        <th>{{ __('مرجع') }}</th>
+                        <th>{{ __('ملاحظات') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -241,25 +241,25 @@
             <!-- Totals -->
             <div class="totals">
                 <div class="row">
-                    <span>الإجمالي بعد الخصم:</span>
-                    <span>{{ number_format((float)($invoice->total ?? 0), 2) }} ج.م</span>
+                    <span>{{ __('الإجمالي بعد الخصم') }}:</span>
+                    <span>{{ number_format((float)($invoice->total ?? 0), 2) }} {{ __('ج.م') }}</span>
                 </div>
                 <div class="row">
-                    <span>المبلغ المدفوع:</span>
-                    <span style="color:#28a745;">{{ number_format((float)($invoice->paid_amount ?? 0), 2) }} ج.م</span>
+                    <span>{{ __('المبلغ المدفوع') }}:</span>
+                    <span style="color:#28a745;">{{ number_format((float)($invoice->paid_amount ?? 0), 2) }} {{ __('ج.م') }}</span>
                 </div>
                 @if(($invoice->remaining_amount ?? 0) > 0)
                 <div class="row">
-                    <span>المتبقي:</span>
-                    <span style="color:#dc3545;">{{ number_format((float)($invoice->remaining_amount ?? 0), 2) }} ج.م</span>
+                    <span>{{ __('المتبقي') }}:</span>
+                    <span style="color:#dc3545;">{{ number_format((float)($invoice->remaining_amount ?? 0), 2) }} {{ __('ج.م') }}</span>
                 </div>
                 @endif
                 <div class="row total">
-                    <span>الإجمالي النهائي:</span>
-                    <span>{{ number_format((float)($invoice->total ?? 0), 2) }} ج.م</span>
+                    <span>{{ __('الإجمالي النهائي') }}:</span>
+                    <span>{{ number_format((float)($invoice->total ?? 0), 2) }} {{ __('ج.م') }}</span>
                 </div>
                 <div class="row">
-                    <span>حالة الدفع:</span>
+                    <span>{{ __('حالة الدفع') }}:</span>
                     @php
                         $status = $invoice->payment_status ?? 'unpaid';
                         $badge = match($status) {
@@ -268,9 +268,9 @@
                             default => 'unpaid'
                         };
                         $label = match($status) {
-                            'paid' => '✓ مدفوع بالكامل',
-                            'partial' => '⚠ مدفوع جزئياً',
-                            default => '✗ غير مدفوع'
+                            'paid' => __('✓ مدفوع بالكامل'),
+                            'partial' => __('⚠ مدفوع جزئياً'),
+                            default => __('✗ غير مدفوع')
                         };
                     @endphp
                     <span class="badge {{ $badge }}">{{ $label }}</span>
@@ -280,7 +280,7 @@
             <!-- Notes -->
             @if(!empty($invoice->notes))
             <div class="notes">
-                <strong>ملاحظات:</strong><br>
+                <strong>{{ __('ملاحظات') }}:</strong><br>
                 {{ $invoice->notes }}
             </div>
             @endif
@@ -288,9 +288,9 @@
 
         <!-- Footer -->
         <div class="footer">
-            شكراً لاختيارك <strong>IronDesk</strong> 💪<br>
-            نتمنى لك تجربة رياضية ممتعة وصحة دائمة.<br><br>
-            <small>تم إنشاء الفاتورة في {{ $invoice->created_at?->format('Y-m-d h:i A') ?? now()->format('Y-m-d h:i A') }}</small>
+            {{ __('شكراً لاختيارك') }} <strong>IronDesk</strong> 💪<br>
+            {{ __('نتمنى لك تجربة رياضية ممتعة وصحة دائمة.') }}<br><br>
+            <small>{{ __('تم إنشاء الفاتورة في') }} {{ $invoice->created_at?->format('Y-m-d h:i A') ?? now()->format('Y-m-d h:i A') }}</small>
         </div>
 
     </div>

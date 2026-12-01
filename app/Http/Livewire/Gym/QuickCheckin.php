@@ -31,8 +31,8 @@ class QuickCheckIn extends Component
     ];
 
     protected $messages = [
-        'member_code.required' => 'يرجى إدخال كود العضو',
-        'member_code.min' => 'كود العضو يجب أن يكون 5 أحرف على الأقل',
+        'member_code.required' => __('يرجى إدخال كود العضو'),
+        'member_code.min' => __('كود العضو يجب أن يكون 5 أحرف على الأقل'),
     ];
 
     protected $listeners = [
@@ -54,7 +54,7 @@ class QuickCheckIn extends Component
     public function searchMember(AttendanceService $attendance)
     {
         if (trim((string) $this->member_code) === '') {
-            return $this->showOnce('⚠️ يرجى إدخال كود العضو', 'warning');
+            return $this->showOnce(__('⚠️ يرجى إدخال كود العضو'), 'warning');
         }
 
         $result = $attendance->checkIn($this->member_code, 'barcode');
@@ -65,12 +65,12 @@ class QuickCheckIn extends Component
         }
 
         [$message, $type] = match ($result->status) {
-            CheckInResult::OK => ['✅ تم تسجيل الحضور بنجاح لـ '.$result->member->full_name, 'success'],
-            CheckInResult::NOT_FOUND => ['⚠️ العضو غير موجود في النظام', 'warning'],
-            CheckInResult::MEMBER_BLOCKED => ['⛔ حساب العضو موقوف — راجع الإدارة', 'error'],
-            CheckInResult::FROZEN => ['❄️ اشتراك العضو مجمد حالياً', 'error'],
-            CheckInResult::NO_SUBSCRIPTION => ['⛔ لا يوجد اشتراك ساري لهذا العضو', 'error'],
-            CheckInResult::ALREADY_CHECKED_IN => ['ℹ️ العضو سجل حضوره اليوم الساعة '.$result->attendance->checkin_at->format('h:i A'), 'info'],
+            CheckInResult::OK => [__('✅ تم تسجيل الحضور بنجاح لـ ').$result->member->full_name, 'success'],
+            CheckInResult::NOT_FOUND => [__('⚠️ العضو غير موجود في النظام'), 'warning'],
+            CheckInResult::MEMBER_BLOCKED => [__('⛔ حساب العضو موقوف — راجع الإدارة'), 'error'],
+            CheckInResult::FROZEN => [__('❄️ اشتراك العضو مجمد حالياً'), 'error'],
+            CheckInResult::NO_SUBSCRIPTION => [__('⛔ لا يوجد اشتراك ساري لهذا العضو'), 'error'],
+            CheckInResult::ALREADY_CHECKED_IN => [__('ℹ️ العضو سجل حضوره اليوم الساعة ').$result->attendance->checkin_at->format('h:i A'), 'info'],
         };
 
         $this->showOnce($message, $type);
@@ -118,14 +118,14 @@ class QuickCheckIn extends Component
             'code' => $member->code,
             'status' => $member->status ?? 'active',
             'photo' => $member->photo ?? null,
-            'plan' => $subscription ? ($subscription->plan->name ?? 'غير محدد') : 'لا يوجد اشتراك',
+            'plan' => $subscription ? ($subscription->plan->name ?? __('غير محدد')) : __('لا يوجد اشتراك'),
             'start_date' => $subscription ? Carbon::parse($subscription->start_date)->format('Y-m-d') : '-',
             'end_date' => $subscription ? Carbon::parse($subscription->end_date)->format('Y-m-d') : '-',
             'days_left' => $daysLeft,
             'subscription_status' => $subscriptionStatus,
-            'trainer' => $subscription && $subscription->trainer ? trim($subscription->trainer->first_name.' '.$subscription->trainer->last_name) : 'لا يوجد',
+            'trainer' => $subscription && $subscription->trainer ? trim($subscription->trainer->first_name.' '.$subscription->trainer->last_name) : __('لا يوجد'),
             'phone' => $member->phone ?? '-',
-            'last_visit' => $lastVisit ? $lastVisit->checkin_at->format('Y-m-d h:i A') : 'لا توجد زيارات سابقة',
+            'last_visit' => $lastVisit ? $lastVisit->checkin_at->format('Y-m-d h:i A') : __('لا توجد زيارات سابقة'),
         ];
     }
 

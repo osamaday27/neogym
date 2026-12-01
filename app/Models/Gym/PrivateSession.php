@@ -163,12 +163,13 @@ class PrivateSession extends Model
     {
         $data = [
             'status' => 'canceled',
-            'notes' => $this->notes . "\n⛔ تم الإلغاء: " . ($reason ?? 'بدون سبب محدد'),
+            'notes' => $this->notes . __('
+⛔ تم الإلغاء: ') . ($reason ?? __('بدون سبب محدد')),
         ];
 
         if ($withPenalty) {
             $data['penalty_amount'] = $this->price * 0.25; // خصم 25% كمثال
-            $data['penalty_reason'] = 'إلغاء متأخر';
+            $data['penalty_reason'] = __('إلغاء متأخر');
         }
 
         $this->update($data);

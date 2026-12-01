@@ -56,7 +56,7 @@ $input['password'] = Hash::make($input['password']);
 $user = User::create($input);
 $user->assignRole($request->input('roles_name'));
 return redirect()->route('users.index')
-->with('success','تم اضافة المستخدم بنجاح');
+->with('success',__('تم اضافة المستخدم بنجاح'));
 }
 
 /**
@@ -109,7 +109,7 @@ $user->update($input);
 DB::table('model_has_roles')->where('model_id',$id)->delete();
 $user->assignRole($request->input('roles'));
 return redirect()->route('users.index')
-->with('success','تم تحديث معلومات المستخدم بنجاح');
+->with('success',__('تم تحديث معلومات المستخدم بنجاح'));
 }
 /**
 * Remove the specified resource from storage.
@@ -120,6 +120,6 @@ return redirect()->route('users.index')
 public function destroy(Request $request)
 {
 User::find($request->user_id)->delete();
-return redirect()->route('users.index')->with('success','تم حذف المستخدم بنجاح');
+return redirect()->route('users.index')->with('success',__('تم حذف المستخدم بنجاح'));
 }
 }

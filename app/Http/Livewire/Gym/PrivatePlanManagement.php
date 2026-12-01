@@ -95,7 +95,7 @@ class PrivatePlanManagement extends Component
             ]
         );
 
-        session()->flash('success', $this->selected_id ? 'تم تعديل الخطة بنجاح ✅' : 'تم إنشاء الخطة بنجاح 🎉');
+        session()->flash('success', $this->selected_id ? __('تم تعديل الخطة بنجاح ✅') : __('تم إنشاء الخطة بنجاح 🎉'));
         $this->resetInputs();
         $this->activeTab = 'list';
     }
@@ -115,7 +115,7 @@ class PrivatePlanManagement extends Component
     public function delete($id)
     {
         PrivatePlan::findOrFail($id)->delete();
-        session()->flash('success', 'تم حذف الخطة بنجاح 🗑️');
+        session()->flash('success', __('تم حذف الخطة بنجاح 🗑️'));
     }
 
     // 🔄 إعادة ضبط

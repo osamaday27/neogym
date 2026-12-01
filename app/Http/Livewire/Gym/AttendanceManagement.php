@@ -49,10 +49,10 @@ class AttendanceManagement extends Component
     ];
 
     protected $messages = [
-        'form_member_id.required'  => 'يجب اختيار العضو',
-        'form_member_id.exists'    => 'العضو المحدد غير صحيح',
-        'form_checkin_at.date'     => 'صيغة وقت الحضور غير صحيحة',
-        'form_source.required'     => 'يجب اختيار مصدر الحضور',
+        'form_member_id.required'  => __('يجب اختيار العضو'),
+        'form_member_id.exists'    => __('العضو المحدد غير صحيح'),
+        'form_checkin_at.date'     => __('صيغة وقت الحضور غير صحيحة'),
+        'form_source.required'     => __('يجب اختيار مصدر الحضور'),
     ];
 
     public function mount(): void

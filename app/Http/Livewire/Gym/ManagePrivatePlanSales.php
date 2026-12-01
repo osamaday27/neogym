@@ -130,7 +130,7 @@ class ManagePrivatePlanSales extends Component
                 ->find($id);
 
             if (!$this->selectedSale) {
-                session()->flash('error', '⚠️ لم يتم العثور على الاشتراك المطلوب');
+                session()->flash('error', __('⚠️ لم يتم العثور على الاشتراك المطلوب'));
                 return;
             }
 
@@ -142,7 +142,7 @@ class ManagePrivatePlanSales extends Component
 
         } catch (\Exception $e) {
             Log::error('View Sale Error', ['error' => $e->getMessage()]);
-            session()->flash('error', '❌ حدث خطأ أثناء جلب البيانات');
+            session()->flash('error', __('❌ حدث خطأ أثناء جلب البيانات'));
         }
     }
 
@@ -153,7 +153,7 @@ class ManagePrivatePlanSales extends Component
             $sale = PrivatePlanSale::find($id);
 
             if (!$sale) {
-                session()->flash('error', '⚠️ لم يتم العثور على الاشتراك');
+                session()->flash('error', __('⚠️ لم يتم العثور على الاشتراك'));
                 return;
             }
 
@@ -167,7 +167,7 @@ class ManagePrivatePlanSales extends Component
 
         } catch (\Exception $e) {
             Log::error('Edit Sale Error', ['error' => $e->getMessage()]);
-            session()->flash('error', '❌ حدث خطأ أثناء جلب بيانات التعديل');
+            session()->flash('error', __('❌ حدث خطأ أثناء جلب بيانات التعديل'));
         }
     }
 
@@ -201,7 +201,7 @@ class ManagePrivatePlanSales extends Component
             $this->dispatchBrowserEvent('hide-edit-modal');
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'success',
-                'message' => '✅ تم تحديث البيانات بنجاح'
+                'message' => __('✅ تم تحديث البيانات بنجاح')
             ]);
 
             $this->resetEditForm();
@@ -213,7 +213,7 @@ class ManagePrivatePlanSales extends Component
             
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '❌ حدث خطأ أثناء التحديث'
+                'message' => __('❌ حدث خطأ أثناء التحديث')
             ]);
         }
     }
@@ -251,7 +251,7 @@ class ManagePrivatePlanSales extends Component
             $this->dispatchBrowserEvent('hide-freeze-modal');
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'success',
-                'message' => '❄️ تم تجميد الاشتراك لمدة ' . $this->freeze_days . ' يوم'
+                'message' => __('❄️ تم تجميد الاشتراك لمدة ') . $this->freeze_days . __(' يوم')
             ]);
 
             $this->loadSales();
@@ -270,7 +270,7 @@ class ManagePrivatePlanSales extends Component
         if (!$sale || $sale->status !== 'frozen') {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '⚠️ الاشتراك ليس مجمداً'
+                'message' => __('⚠️ الاشتراك ليس مجمداً')
             ]);
             return;
         }
@@ -284,7 +284,7 @@ class ManagePrivatePlanSales extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم إلغاء التجميد بنجاح'
+            'message' => __('✅ تم إلغاء التجميد بنجاح')
         ]);
 
         $this->loadSales();
@@ -320,7 +320,7 @@ class ManagePrivatePlanSales extends Component
             $this->dispatchBrowserEvent('hide-cancel-modal');
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'success',
-                'message' => '❌ تم إلغاء الاشتراك'
+                'message' => __('❌ تم إلغاء الاشتراك')
             ]);
 
             $this->loadSales();
@@ -341,7 +341,7 @@ class ManagePrivatePlanSales extends Component
         if ($sale->status === 'frozen' || $sale->status === 'cancelled') {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'warning',
-                'message' => '⚠️ لا يمكن تغيير حالة اشتراك مجمد أو ملغي'
+                'message' => __('⚠️ لا يمكن تغيير حالة اشتراك مجمد أو ملغي')
             ]);
             return;
         }
@@ -351,7 +351,7 @@ class ManagePrivatePlanSales extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'info',
-            'message' => '🔁 تم تغيير الحالة إلى: ' . ($sale->status === 'active' ? 'نشط' : 'متوقف')
+            'message' => __('🔁 تم تغيير الحالة إلى: ') . ($sale->status === 'active' ? __('نشط') : __('متوقف'))
         ]);
 
         $this->loadSales();
@@ -383,15 +383,15 @@ class ManagePrivatePlanSales extends Component
             'payment_method' => 'required|in:cash,visa,transfer',
             'payment_note' => 'nullable|string|max:255'
         ], [
-            'payment_amount.required' => 'يرجى إدخال قيمة الدفعة',
-            'payment_amount.numeric' => 'قيمة الدفعة يجب أن تكون رقمية',
-            'payment_amount.max' => 'المبلغ المدخل أكبر من المبلغ المتبقي'
+            'payment_amount.required' => __('يرجى إدخال قيمة الدفعة'),
+            'payment_amount.numeric' => __('قيمة الدفعة يجب أن تكون رقمية'),
+            'payment_amount.max' => __('المبلغ المدخل أكبر من المبلغ المتبقي')
         ]);
 
         if (!$this->selectedSale) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '⚠️ لم يتم تحديد الاشتراك'
+                'message' => __('⚠️ لم يتم تحديد الاشتراك')
             ]);
             return;
         }
@@ -421,7 +421,7 @@ class ManagePrivatePlanSales extends Component
             $this->dispatchBrowserEvent('hide-payment-modal');
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'success',
-                'message' => '💰 تم تسجيل الدفعة بنجاح'
+                'message' => __('💰 تم تسجيل الدفعة بنجاح')
             ]);
 
             $this->resetPaymentForm();
@@ -433,7 +433,7 @@ class ManagePrivatePlanSales extends Component
             
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '❌ حدث خطأ أثناء حفظ الدفعة'
+                'message' => __('❌ حدث خطأ أثناء حفظ الدفعة')
             ]);
         }
     }
@@ -448,7 +448,7 @@ class ManagePrivatePlanSales extends Component
         } catch (\Exception $e) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '⚠️ لا يمكن فتح صفحة الطباعة'
+                'message' => __('⚠️ لا يمكن فتح صفحة الطباعة')
             ]);
         }
     }
@@ -458,7 +458,7 @@ class ManagePrivatePlanSales extends Component
     {
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'info',
-            'message' => '📥 جاري تصدير البيانات...'
+            'message' => __('📥 جاري تصدير البيانات...')
         ]);
 
         // يمكن إضافة كود التصدير هنا

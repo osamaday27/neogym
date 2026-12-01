@@ -25,7 +25,7 @@
                             <i class="ri-shopping-cart-line fs-1 opacity-50"></i>
                         </div>
                         <div class="flex-grow-1 ms-3">
-                            <h6 class="mb-1">إجمالي المبيعات</h6>
+                            <h6 class="mb-1">{{ __('إجمالي المبيعات') }}</h6>
                             <h3 class="mb-0">{{ $totalSales }}</h3>
                         </div>
                     </div>
@@ -41,8 +41,8 @@
                             <i class="ri-money-dollar-circle-line fs-1 opacity-50"></i>
                         </div>
                         <div class="flex-grow-1 ms-3">
-                            <h6 class="mb-1">إجمالي الإيرادات</h6>
-                            <h3 class="mb-0">{{ number_format($totalRevenue) }} ج</h3>
+                            <h6 class="mb-1">{{ __('إجمالي الإيرادات') }}</h6>
+                            <h3 class="mb-0">{{ number_format($totalRevenue) }} {{ __('ج') }}</h3>
                         </div>
                     </div>
                 </div>
@@ -57,8 +57,8 @@
                             <i class="ri-wallet-3-line fs-1 opacity-50"></i>
                         </div>
                         <div class="flex-grow-1 ms-3">
-                            <h6 class="mb-1">المدفوع</h6>
-                            <h3 class="mb-0">{{ number_format($totalPaid) }} ج</h3>
+                            <h6 class="mb-1">{{ __('المدفوع') }}</h6>
+                            <h3 class="mb-0">{{ number_format($totalPaid) }} {{ __('ج') }}</h3>
                         </div>
                     </div>
                 </div>
@@ -73,8 +73,8 @@
                             <i class="ri-alarm-warning-line fs-1 opacity-50"></i>
                         </div>
                         <div class="flex-grow-1 ms-3">
-                            <h6 class="mb-1">المتبقي</h6>
-                            <h3 class="mb-0">{{ number_format($totalRemaining) }} ج</h3>
+                            <h6 class="mb-1">{{ __('المتبقي') }}</h6>
+                            <h3 class="mb-0">{{ number_format($totalRemaining) }} {{ __('ج') }}</h3>
                         </div>
                     </div>
                 </div>
@@ -87,40 +87,40 @@
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
-                    <label class="form-label">🔍 البحث</label>
+                    <label class="form-label">🔍 {{ __('البحث') }}</label>
                     <input type="text" wire:model.debounce.500ms="search" 
                            class="form-control rounded-pill" 
-                           placeholder="ابحث بالاسم أو الهاتف...">
+                           placeholder="{{ __('ابحث بالاسم أو الهاتف...') }}">
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label">📌 الحالة</label>
+                    <label class="form-label">📌 {{ __('الحالة') }}</label>
                     <select wire:model="filterStatus" class="form-select rounded-pill">
-                        <option value="all">الكل</option>
-                        <option value="active">نشط</option>
-                        <option value="stopped">متوقف</option>
-                        <option value="frozen">مجمد</option>
-                        <option value="cancelled">ملغي</option>
+                        <option value="all">{{ __('الكل') }}</option>
+                        <option value="active">{{ __('نشط') }}</option>
+                        <option value="stopped">{{ __('متوقف') }}</option>
+                        <option value="frozen">{{ __('مجمد') }}</option>
+                        <option value="cancelled">{{ __('ملغي') }}</option>
                     </select>
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label">💳 حالة الدفع</label>
+                    <label class="form-label">💳 {{ __('حالة الدفع') }}</label>
                     <select wire:model="filterPaymentStatus" class="form-select rounded-pill">
-                        <option value="all">الكل</option>
-                        <option value="paid">مدفوع</option>
-                        <option value="partial">جزئي</option>
-                        <option value="unpaid">غير مدفوع</option>
+                        <option value="all">{{ __('الكل') }}</option>
+                        <option value="paid">{{ __('مدفوع') }}</option>
+                        <option value="partial">{{ __('جزئي') }}</option>
+                        <option value="unpaid">{{ __('غير مدفوع') }}</option>
                     </select>
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label">📅 من تاريخ</label>
+                    <label class="form-label">📅 {{ __('من تاريخ') }}</label>
                     <input type="date" wire:model="dateFrom" class="form-control rounded-pill">
                 </div>
 
                 <div class="col-md-2">
-                    <label class="form-label">📅 إلى تاريخ</label>
+                    <label class="form-label">📅 {{ __('إلى تاريخ') }}</label>
                     <input type="date" wire:model="dateTo" class="form-control rounded-pill">
                 </div>
 
@@ -133,13 +133,13 @@
 
             <div class="mt-3 d-flex gap-2">
                 <button wire:click="loadSales" class="btn btn-primary btn-sm rounded-pill">
-                    <i class="ri-refresh-line me-1"></i> تحديث
+                    <i class="ri-refresh-line me-1"></i> {{ __('تحديث') }}
                 </button>
                 <button wire:click="exportData('excel')" class="btn btn-success btn-sm rounded-pill">
-                    <i class="ri-file-excel-line me-1"></i> تصدير Excel
+                    <i class="ri-file-excel-line me-1"></i> {{ __('تصدير') }} Excel
                 </button>
                 <button wire:click="exportData('pdf')" class="btn btn-danger btn-sm rounded-pill">
-                    <i class="ri-file-pdf-line me-1"></i> تصدير PDF
+                    <i class="ri-file-pdf-line me-1"></i> {{ __('تصدير') }} PDF
                 </button>
             </div>
         </div>
@@ -148,8 +148,8 @@
     {{-- 📋 الجدول --}}
     <div class="card shadow-sm border-0 rounded-2">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top">
-            <h5 class="mb-0"><i class="ri-settings-3-line me-2"></i> إدارة بيع الخطط الخاصة</h5>
-            <span class="badge bg-white text-primary">{{ $sales->total() }} اشتراك</span>
+            <h5 class="mb-0"><i class="ri-settings-3-line me-2"></i> {{ __('إدارة بيع الخطط الخاصة') }}</h5>
+            <span class="badge bg-white text-primary">{{ $sales->total() }} {{ __('اشتراك') }}</span>
         </div>
 
         <div class="card-body table-responsive">
@@ -157,16 +157,16 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>العضو</th>
-                        <th>الخطة</th>
-                        <th>المدرب</th>
-                        <th>الإجمالي</th>
-                        <th>المدفوع</th>
-                        <th>المتبقي</th>
-                        <th>حالة الدفع</th>
-                        <th>الحالة</th>
-                        <th>التاريخ</th>
-                        <th>خيارات</th>
+                        <th>{{ __('العضو') }}</th>
+                        <th>{{ __('الخطة') }}</th>
+                        <th>{{ __('المدرب') }}</th>
+                        <th>{{ __('الإجمالي') }}</th>
+                        <th>{{ __('المدفوع') }}</th>
+                        <th>{{ __('المتبقي') }}</th>
+                        <th>{{ __('حالة الدفع') }}</th>
+                        <th>{{ __('الحالة') }}</th>
+                        <th>{{ __('التاريخ') }}</th>
+                        <th>{{ __('خيارات') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -190,9 +190,9 @@
                                 </span>
                             </td>
                             <td>{{ $sale->trainer->name ?? '-' }}</td>
-                            <td class="fw-bold">{{ number_format($sale->total, 2) }} ج</td>
-                            <td class="text-success">{{ number_format($sale->paid_amount, 2) }} ج</td>
-                            <td class="text-danger">{{ number_format($sale->remaining_amount, 2) }} ج</td>
+                            <td class="fw-bold">{{ number_format($sale->total, 2) }} {{ __('ج') }}</td>
+                            <td class="text-success">{{ number_format($sale->paid_amount, 2) }} {{ __('ج') }}</td>
+                            <td class="text-danger">{{ number_format($sale->remaining_amount, 2) }} {{ __('ج') }}</td>
                             <td>
                                 <x-irondesk.status-badge :status="$sale->payment_status" />
                             </td>
@@ -208,38 +208,38 @@
                                 <div class="btn-group" role="group">
                                     <button wire:click="viewSale({{ $sale->id }})"
                                         class="btn btn-sm btn-info" 
-                                        title="عرض التفاصيل">
+                                        title="{{ __('عرض التفاصيل') }}">
                                         <i class="ri-eye-line"></i>
                                     </button>
 
                                     <button wire:click="editSale({{ $sale->id }})"
                                         class="btn btn-sm btn-primary" 
-                                        title="تعديل">
+                                        title="{{ __('تعديل') }}">
                                         <i class="ri-edit-line"></i>
                                     </button>
 
                                     @if($sale->status == 'active')
                                         <button wire:click="toggleStatus({{ $sale->id }})"
                                             class="btn btn-sm btn-warning" 
-                                            title="إيقاف">
+                                            title="{{ __('إيقاف') }}">
                                             <i class="ri-pause-circle-line"></i>
                                         </button>
 
                                         <button wire:click="openFreezeModal({{ $sale->id }})"
                                             class="btn btn-sm btn-info" 
-                                            title="تجميد">
+                                            title="{{ __('تجميد') }}">
                                             <i class="ri-snowflake-line"></i>
                                         </button>
                                     @elseif($sale->status == 'stopped')
                                         <button wire:click="toggleStatus({{ $sale->id }})"
                                             class="btn btn-sm btn-success" 
-                                            title="تشغيل">
+                                            title="{{ __('تشغيل') }}">
                                             <i class="ri-play-circle-line"></i>
                                         </button>
                                     @elseif($sale->status == 'frozen')
                                         <button wire:click="unfreezeSale({{ $sale->id }})"
                                             class="btn btn-sm btn-success" 
-                                            title="إلغاء التجميد">
+                                            title="{{ __('إلغاء التجميد') }}">
                                             <i class="ri-restart-line"></i>
                                         </button>
                                     @endif
@@ -247,21 +247,21 @@
                                     @if($sale->remaining_amount > 0 && $sale->status != 'cancelled')
                                         <button wire:click="openAddPaymentModal({{ $sale->id }})"
                                             class="btn btn-sm btn-success" 
-                                            title="إضافة دفعة">
+                                            title="{{ __('إضافة دفعة') }}">
                                             <i class="ri-wallet-3-line"></i>
                                         </button>
                                     @endif
 
                                     <button wire:click="printInvoice({{ $sale->id }})"
                                         class="btn btn-sm btn-secondary" 
-                                        title="طباعة الفاتورة">
+                                        title="{{ __('طباعة الفاتورة') }}">
                                         <i class="ri-printer-line"></i>
                                     </button>
 
                                     @if($sale->status != 'cancelled')
                                         <button wire:click="openCancelModal({{ $sale->id }})"
                                             class="btn btn-sm btn-danger" 
-                                            title="إلغاء الاشتراك">
+                                            title="{{ __('إلغاء الاشتراك') }}">
                                             <i class="ri-close-circle-line"></i>
                                         </button>
                                     @endif
@@ -272,7 +272,7 @@
                         <tr>
                             <td colspan="11" class="text-muted py-5">
                                 <i class="ri-inbox-line fs-1 d-block mb-2"></i>
-                                لا توجد بيانات حالياً
+                                {{ __('لا توجد بيانات حالياً') }}
                             </td>
                         </tr>
                     @endforelse
@@ -292,7 +292,7 @@
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-info text-white rounded-top">
-                    <h5 class="modal-title"><i class="ri-information-line me-2"></i> تفاصيل الاشتراك</h5>
+                    <h5 class="modal-title"><i class="ri-information-line me-2"></i> {{ __('تفاصيل الاشتراك') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -302,10 +302,10 @@
                             <div class="col-md-6">
                                 <div class="card bg-light border-0">
                                     <div class="card-body">
-                                        <h6 class="text-primary mb-3"><i class="ri-user-line me-2"></i> معلومات العضو</h6>
-                                        <p class="mb-2"><strong>الاسم:</strong> {{ $selectedSale->member->full_name ?? '-' }}</p>
-                                        <p class="mb-2"><strong>الهاتف:</strong> {{ $selectedSale->member->phone ?? '-' }}</p>
-                                        <p class="mb-0"><strong>البريد:</strong> {{ $selectedSale->member->email ?? '-' }}</p>
+                                        <h6 class="text-primary mb-3"><i class="ri-user-line me-2"></i> {{ __('معلومات العضو') }}</h6>
+                                        <p class="mb-2"><strong>{{ __('الاسم') }}:</strong> {{ $selectedSale->member->full_name ?? '-' }}</p>
+                                        <p class="mb-2"><strong>{{ __('الهاتف') }}:</strong> {{ $selectedSale->member->phone ?? '-' }}</p>
+                                        <p class="mb-0"><strong>{{ __('البريد') }}:</strong> {{ $selectedSale->member->email ?? '-' }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -313,10 +313,10 @@
                             <div class="col-md-6">
                                 <div class="card bg-light border-0">
                                     <div class="card-body">
-                                        <h6 class="text-success mb-3"><i class="ri-file-list-3-line me-2"></i> معلومات الخطة</h6>
-                                        <p class="mb-2"><strong>اسم الخطة:</strong> {{ $selectedSale->plan->name ?? '-' }}</p>
-                                        <p class="mb-2"><strong>المدرب:</strong> {{ $selectedSale->trainer->name ?? '-' }}</p>
-                                        <p class="mb-0"><strong>المدة:</strong> {{ $selectedSale->plan->duration ?? '-' }} يوم</p>
+                                        <h6 class="text-success mb-3"><i class="ri-file-list-3-line me-2"></i> {{ __('معلومات الخطة') }}</h6>
+                                        <p class="mb-2"><strong>{{ __('اسم الخطة') }}:</strong> {{ $selectedSale->plan->name ?? '-' }}</p>
+                                        <p class="mb-2"><strong>{{ __('المدرب') }}:</strong> {{ $selectedSale->trainer->name ?? '-' }}</p>
+                                        <p class="mb-0"><strong>{{ __('المدة') }}:</strong> {{ $selectedSale->plan->duration ?? '-' }} {{ __('يوم') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -324,23 +324,23 @@
                             <div class="col-12">
                                 <div class="card bg-light border-0">
                                     <div class="card-body">
-                                        <h6 class="text-warning mb-3"><i class="ri-money-dollar-circle-line me-2"></i> المعلومات المالية</h6>
+                                        <h6 class="text-warning mb-3"><i class="ri-money-dollar-circle-line me-2"></i> {{ __('المعلومات المالية') }}</h6>
                                         <div class="row">
                                             <div class="col-md-3">
-                                                <p class="mb-2"><strong>الإجمالي:</strong></p>
-                                                <h4 class="text-primary">{{ number_format($selectedSale->total, 2) }} ج</h4>
+                                                <p class="mb-2"><strong>{{ __('الإجمالي') }}:</strong></p>
+                                                <h4 class="text-primary">{{ number_format($selectedSale->total, 2) }} {{ __('ج') }}</h4>
                                             </div>
                                             <div class="col-md-3">
-                                                <p class="mb-2"><strong>المدفوع:</strong></p>
-                                                <h4 class="text-success">{{ number_format($selectedSale->paid_amount, 2) }} ج</h4>
+                                                <p class="mb-2"><strong>{{ __('المدفوع') }}:</strong></p>
+                                                <h4 class="text-success">{{ number_format($selectedSale->paid_amount, 2) }} {{ __('ج') }}</h4>
                                             </div>
                                             <div class="col-md-3">
-                                                <p class="mb-2"><strong>المتبقي:</strong></p>
-                                                <h4 class="text-danger">{{ number_format($selectedSale->remaining_amount, 2) }} ج</h4>
+                                                <p class="mb-2"><strong>{{ __('المتبقي') }}:</strong></p>
+                                                <h4 class="text-danger">{{ number_format($selectedSale->remaining_amount, 2) }} {{ __('ج') }}</h4>
                                             </div>
                                             <div class="col-md-3">
-                                                <p class="mb-2"><strong>الخصم:</strong></p>
-                                                <h4 class="text-info">{{ number_format($selectedSale->discount ?? 0, 2) }} ج</h4>
+                                                <p class="mb-2"><strong>{{ __('الخصم') }}:</strong></p>
+                                                <h4 class="text-info">{{ number_format($selectedSale->discount ?? 0, 2) }} {{ __('ج') }}</h4>
                                             </div>
                                         </div>
                                     </div>
@@ -349,29 +349,29 @@
 
                             @if($payments && $payments->count() > 0)
                                 <div class="col-12">
-                                    <h6 class="text-secondary mb-3"><i class="ri-history-line me-2"></i> سجل الدفعات</h6>
+                                    <h6 class="text-secondary mb-3"><i class="ri-history-line me-2"></i> {{ __('سجل الدفعات') }}</h6>
                                     <div class="table-responsive">
                                         <table class="table table-sm table-bordered">
                                             <thead class="table-light">
                                                 <tr>
-                                                    <th>التاريخ</th>
-                                                    <th>المبلغ</th>
-                                                    <th>الطريقة</th>
-                                                    <th>ملاحظات</th>
+                                                    <th>{{ __('التاريخ') }}</th>
+                                                    <th>{{ __('المبلغ') }}</th>
+                                                    <th>{{ __('الطريقة') }}</th>
+                                                    <th>{{ __('ملاحظات') }}</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 @foreach($payments as $payment)
                                                     <tr>
                                                         <td>{{ $payment->payment_date->format('Y-m-d H:i') }}</td>
-                                                        <td class="text-success fw-bold">{{ number_format($payment->amount, 2) }} ج</td>
+                                                        <td class="text-success fw-bold">{{ number_format($payment->amount, 2) }} {{ __('ج') }}</td>
                                                         <td>
                                                             @if($payment->payment_method == 'cash')
-                                                                💵 نقدي
+                                                                💵 {{ __('نقدي') }}
                                                             @elseif($payment->payment_method == 'visa')
-                                                                💳 بطاقة
+                                                                💳 {{ __('بطاقة') }}
                                                             @else
-                                                                🏦 تحويل
+                                                                🏦 {{ __('تحويل') }}
                                                             @endif
                                                         </td>
                                                         <td>{{ $payment->note ?? '-' }}</td>
@@ -386,7 +386,7 @@
                             @if($selectedSale->notes)
                                 <div class="col-12">
                                     <div class="alert alert-info">
-                                        <strong><i class="ri-sticky-note-line me-2"></i> ملاحظات:</strong>
+                                        <strong><i class="ri-sticky-note-line me-2"></i> {{ __('ملاحظات') }}:</strong>
                                         <p class="mb-0 mt-2">{{ $selectedSale->notes }}</p>
                                     </div>
                                 </div>
@@ -395,14 +395,14 @@
                     @else
                         <div class="text-center py-5">
                             <i class="ri-loader-4-line fs-1 text-muted"></i>
-                            <p class="text-muted mt-3">جاري تحميل البيانات...</p>
+                            <p class="text-muted mt-3">{{ __('جاري تحميل البيانات...') }}</p>
                         </div>
                     @endif
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="ri-close-line me-1"></i> إغلاق
+                        <i class="ri-close-line me-1"></i> {{ __('إغلاق') }}
                     </button>
                 </div>
             </div>
@@ -414,17 +414,17 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-primary text-white rounded-top">
-                    <h5 class="modal-title"><i class="ri-edit-line me-2"></i> تعديل الاشتراك</h5>
+                    <h5 class="modal-title"><i class="ri-edit-line me-2"></i> {{ __('تعديل الاشتراك') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
                 <div class="modal-body">
                     @if($editMode)
                         <div class="mb-3">
-                            <label class="form-label fw-bold">الخصم (جنيه)</label>
+                            <label class="form-label fw-bold">{{ __('الخصم (جنيه)') }}</label>
                             <input type="number" wire:model="discount"
                                    class="form-control rounded-pill shadow-sm"
-                                   placeholder="أدخل قيمة الخصم"
+                                   placeholder="{{ __('أدخل قيمة الخصم') }}"
                                    step="0.01">
                             @error('discount')
                                 <small class="text-danger">{{ $message }}</small>
@@ -432,11 +432,11 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">ملاحظات</label>
+                            <label class="form-label fw-bold">{{ __('ملاحظات') }}</label>
                             <textarea wire:model="notes"
                                       class="form-control rounded-2 shadow-sm"
                                       rows="4"
-                                      placeholder="أضف ملاحظات إضافية..."></textarea>
+                                      placeholder="{{ __('أضف ملاحظات إضافية...') }}"></textarea>
                             @error('notes')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
@@ -444,18 +444,18 @@
                     @else
                         <div class="text-center py-5">
                             <i class="ri-loader-4-line fs-1 text-muted"></i>
-                            <p class="text-muted mt-3">جاري تحميل البيانات...</p>
+                            <p class="text-muted mt-3">{{ __('جاري تحميل البيانات...') }}</p>
                         </div>
                     @endif
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="ri-close-line me-1"></i> إلغاء
+                        <i class="ri-close-line me-1"></i> {{ __('إلغاء') }}
                     </button>
                     @if($editMode)
                         <button type="button" wire:click="updateSale" class="btn btn-primary rounded-pill">
-                            <i class="ri-save-line me-1"></i> حفظ التعديلات
+                            <i class="ri-save-line me-1"></i> {{ __('حفظ التعديلات') }}
                         </button>
                     @endif
                 </div>
@@ -468,7 +468,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-success text-white rounded-top">
-                    <h5 class="modal-title"><i class="ri-wallet-3-line me-2"></i> إضافة دفعة جديدة</h5>
+                    <h5 class="modal-title"><i class="ri-wallet-3-line me-2"></i> {{ __('إضافة دفعة جديدة') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -480,74 +480,74 @@
                                     <strong><i class="ri-user-line me-1"></i> {{ $selectedSale->member->full_name ?? '-' }}</strong>
                                 </div>
                                 <div class="text-end">
-                                    <small class="d-block">المتبقي</small>
-                                    <h5 class="mb-0 text-danger">{{ number_format($selectedSale->remaining_amount, 2) }} ج</h5>
+                                    <small class="d-block">{{ __('المتبقي') }}</small>
+                                    <h5 class="mb-0 text-danger">{{ number_format($selectedSale->remaining_amount, 2) }} {{ __('ج') }}</h5>
                                 </div>
                             </div>
                         </div>
                     @endif
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">قيمة الدفعة <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold">{{ __('قيمة الدفعة') }} <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <span class="input-group-text bg-light">💵</span>
                             <input type="number" 
                                    wire:model="payment_amount" 
                                    class="form-control"
-                                   placeholder="ادخل المبلغ"
+                                   placeholder="{{ __('ادخل المبلغ') }}"
                                    step="0.01"
                                    max="{{ $selectedSale->remaining_amount ?? 0 }}">
-                            <span class="input-group-text bg-light">جنيه</span>
+                            <span class="input-group-text bg-light">{{ __('جنيه') }}</span>
                         </div>
                         @error('payment_amount')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
                         @if($selectedSale && $payment_amount)
                             <small class="text-muted d-block mt-1">
-                                المتبقي بعد الدفع: {{ number_format($selectedSale->remaining_amount - $payment_amount, 2) }} ج
+                                {{ __('المتبقي بعد الدفع') }}: {{ number_format($selectedSale->remaining_amount - $payment_amount, 2) }} {{ __('ج') }}
                             </small>
                         @endif
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">طريقة الدفع <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold">{{ __('طريقة الدفع') }} <span class="text-danger">*</span></label>
                         <div class="row g-2">
                             <div class="col-4">
                                 <input type="radio" class="btn-check" id="cash" wire:model="payment_method" value="cash" checked>
                                 <label class="btn btn-outline-primary w-100 rounded-pill" for="cash">
-                                    💵 نقدي
+                                    💵 {{ __('نقدي') }}
                                 </label>
                             </div>
                             <div class="col-4">
                                 <input type="radio" class="btn-check" id="visa" wire:model="payment_method" value="visa">
                                 <label class="btn btn-outline-primary w-100 rounded-pill" for="visa">
-                                    💳 بطاقة
+                                    💳 {{ __('بطاقة') }}
                                 </label>
                             </div>
                             <div class="col-4">
                                 <input type="radio" class="btn-check" id="transfer" wire:model="payment_method" value="transfer">
                                 <label class="btn btn-outline-primary w-100 rounded-pill" for="transfer">
-                                    🏦 تحويل
+                                    🏦 {{ __('تحويل') }}
                                 </label>
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">ملاحظات</label>
+                        <label class="form-label fw-bold">{{ __('ملاحظات') }}</label>
                         <textarea wire:model="payment_note" 
                                   class="form-control rounded-2" 
                                   rows="2"
-                                  placeholder="ملاحظات اختيارية..."></textarea>
+                                  placeholder="{{ __('ملاحظات اختيارية...') }}"></textarea>
                     </div>
                 </div>
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="ri-close-line me-1"></i> إلغاء
+                        <i class="ri-close-line me-1"></i> {{ __('إلغاء') }}
                     </button>
                     <button type="button" wire:click="addPayment" class="btn btn-success rounded-pill">
-                        <i class="ri-check-double-line me-1"></i> تسجيل الدفعة
+                        <i class="ri-check-double-line me-1"></i> {{ __('تسجيل الدفعة') }}
                     </button>
                 </div>
             </div>
@@ -559,7 +559,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-info text-white rounded-top">
-                    <h5 class="modal-title"><i class="ri-snowflake-line me-2"></i> تجميد الاشتراك</h5>
+                    <h5 class="modal-title"><i class="ri-snowflake-line me-2"></i> {{ __('تجميد الاشتراك') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -567,16 +567,16 @@
                     @if($selectedSale)
                         <div class="alert alert-warning border-0 rounded-2 mb-3">
                             <i class="ri-information-line me-2"></i>
-                            سيتم تجميد اشتراك: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
+                            {{ __('سيتم تجميد اشتراك') }}: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
                         </div>
                     @endif
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">مدة التجميد (أيام) <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold">{{ __('مدة التجميد (أيام)') }} <span class="text-danger">*</span></label>
                         <input type="number" 
                                wire:model="freeze_days" 
                                class="form-control rounded-pill"
-                               placeholder="أدخل عدد الأيام (1-90)"
+                               placeholder="{{ __('أدخل عدد الأيام (1-90)') }}"
                                min="1"
                                max="90">
                         @error('freeze_days')
@@ -585,11 +585,11 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">سبب التجميد <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold">{{ __('سبب التجميد') }} <span class="text-danger">*</span></label>
                         <textarea wire:model="freeze_reason" 
                                   class="form-control rounded-2" 
                                   rows="3"
-                                  placeholder="أدخل سبب التجميد..."></textarea>
+                                  placeholder="{{ __('أدخل سبب التجميد...') }}"></textarea>
                         @error('freeze_reason')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
@@ -598,10 +598,10 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="ri-close-line me-1"></i> إلغاء
+                        <i class="ri-close-line me-1"></i> {{ __('إلغاء') }}
                     </button>
                     <button type="button" wire:click="freezeSale" class="btn btn-info rounded-pill">
-                        <i class="ri-snowflake-line me-1"></i> تجميد الآن
+                        <i class="ri-snowflake-line me-1"></i> {{ __('تجميد الآن') }}
                     </button>
                 </div>
             </div>
@@ -613,7 +613,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-danger text-white rounded-top">
-                    <h5 class="modal-title"><i class="ri-close-circle-line me-2"></i> إلغاء الاشتراك</h5>
+                    <h5 class="modal-title"><i class="ri-close-circle-line me-2"></i> {{ __('إلغاء الاشتراك') }}</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
 
@@ -621,18 +621,18 @@
                     @if($selectedSale)
                         <div class="alert alert-danger border-0 rounded-2 mb-3">
                             <i class="ri-alarm-warning-line me-2"></i>
-                            <strong>تحذير!</strong> سيتم إلغاء اشتراك: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
+                            <strong>{{ __('تحذير!') }}</strong> {{ __('سيتم إلغاء اشتراك') }}: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
                             <br>
-                            <small>هذا الإجراء لا يمكن التراجع عنه!</small>
+                            <small>{{ __('هذا الإجراء لا يمكن التراجع عنه!') }}</small>
                         </div>
                     @endif
 
                     <div class="mb-3">
-                        <label class="form-label fw-bold">سبب الإلغاء <span class="text-danger">*</span></label>
+                        <label class="form-label fw-bold">{{ __('سبب الإلغاء') }} <span class="text-danger">*</span></label>
                         <textarea wire:model="cancellation_reason" 
                                   class="form-control rounded-2" 
                                   rows="4"
-                                  placeholder="يرجى تحديد سبب إلغاء الاشتراك..."></textarea>
+                                  placeholder="{{ __('يرجى تحديد سبب إلغاء الاشتراك...') }}"></textarea>
                         @error('cancellation_reason')
                             <small class="text-danger">{{ $message }}</small>
                         @enderror
@@ -641,10 +641,10 @@
 
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
-                        <i class="ri-arrow-go-back-line me-1"></i> تراجع
+                        <i class="ri-arrow-go-back-line me-1"></i> {{ __('تراجع') }}
                     </button>
                     <button type="button" wire:click="cancelSale" class="btn btn-danger rounded-pill">
-                        <i class="ri-close-circle-line me-1"></i> تأكيد الإلغاء
+                        <i class="ri-close-circle-line me-1"></i> {{ __('تأكيد الإلغاء') }}
                     </button>
                 </div>
             </div>
@@ -655,7 +655,7 @@
 
 {{-- ✅ سكربتات --}}
 <script>
-    // مودال التفاصيل
+    // {{ __('مودال التفاصيل') }}
     window.addEventListener('show-details-modal', event => {
         setTimeout(() => {
             const modalElement = document.getElementById('detailsModal');
@@ -671,7 +671,7 @@
         }, 150);
     });
 
-    // مودال التعديل
+    // {{ __('مودال التعديل') }}
     window.addEventListener('show-edit-modal', event => {
         setTimeout(() => {
             const modalElement = document.getElementById('editModal');
@@ -697,7 +697,7 @@
         }
     });
 
-    // مودال الدفع
+    // {{ __('مودال الدفع') }}
     window.addEventListener('show-payment-modal', () => {
         new bootstrap.Modal(document.getElementById('addPaymentModal')).show();
     });
@@ -707,7 +707,7 @@
         if (modal) modal.hide();
     });
 
-    // مودال التجميد
+    // {{ __('مودال التجميد') }}
     window.addEventListener('show-freeze-modal', () => {
         new bootstrap.Modal(document.getElementById('freezeModal')).show();
     });
@@ -717,7 +717,7 @@
         if (modal) modal.hide();
     });
 
-    // مودال الإلغاء
+    // {{ __('مودال الإلغاء') }}
     window.addEventListener('show-cancel-modal', () => {
         new bootstrap.Modal(document.getElementById('cancelModal')).show();
     });
@@ -727,7 +727,7 @@
         if (modal) modal.hide();
     });
 
-    // التنبيهات
+    // {{ __('التنبيهات') }}
     window.addEventListener('show-toast', e => {
         Swal.fire({
             toast: true,
@@ -740,24 +740,24 @@
         });
     });
 
-    // فتح نافذة جديدة
+    // {{ __('فتح نافذة جديدة') }}
     window.addEventListener('open-new-window', e => {
         if (e.detail.url) {
             window.open(e.detail.url, '_blank', 'width=800,height=600');
         }
     });
 
-    // تأكيد الحذف
+    // {{ __('تأكيد الحذف') }}
     window.confirmDelete = (id) => {
         Swal.fire({
-            title: 'هل أنت متأكد؟',
-            text: "لن تتمكن من التراجع عن هذا الإجراء!",
+            title: '{{ __('هل أنت متأكد؟') }}',
+            text: "{{ __('لن تتمكن من التراجع عن هذا الإجراء!') }}",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
             cancelButtonColor: '#3085d6',
-            confirmButtonText: 'نعم، احذف!',
-            cancelButtonText: 'إلغاء'
+            confirmButtonText: '{{ __('نعم، احذف!') }}',
+            cancelButtonText: '{{ __('إلغاء') }}'
         }).then((result) => {
             if (result.isConfirmed) {
                 @this.call('deleteSale', id);

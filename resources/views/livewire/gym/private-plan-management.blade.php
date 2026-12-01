@@ -13,13 +13,13 @@
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} w-100 rounded-2"
                 wire:click="setTab('list')">
-                <i class="ri-list-check me-1"></i> قائمة الجلسات الخاصة
+                <i class="ri-list-check me-1"></i> {{ __('قائمة الجلسات الخاصة') }}
             </button>
         </li>
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'form' ? 'active' : '' }} w-100 rounded-2"
                 wire:click="setTab('form')">
-                <i class="ri-add-circle-line me-1"></i> إضافة جلسة جديدة
+                <i class="ri-add-circle-line me-1"></i> {{ __('إضافة جلسة جديدة') }}
             </button>
         </li>
     </ul>
@@ -32,21 +32,20 @@
                 <div class="card-header bg-white py-2">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-4">
-                            <h6 class="mb-0 fw-bold text-dark"><i class="ri-list-check me-1 text-primary"></i>الجلسات
-                                الخاصة</h6>
+                            <h6 class="mb-0 fw-bold text-dark"><i class="ri-list-check me-1 text-primary"></i>{{ __('الجلسات الخاصة') }}</h6>
                         </div>
                         <div class="col-md-4">
                             <select wire:model.live="statusFilter" class="form-select form-select-sm">
-                                <option value="">كل الحالات</option>
-                                <option value="active">نشطة</option>
-                                <option value="inactive">غير نشطة</option>
+                                <option value="">{{ __('كل الحالات') }}</option>
+                                <option value="active">{{ __('نشطة') }}</option>
+                                <option value="inactive">{{ __('غير نشطة') }}</option>
                             </select>
                         </div>
                         <div class="col-md-4">
                             <div class="input-group input-group-sm">
                                 <span class="input-group-text bg-white"><i class="ri-search-line"></i></span>
                                 <input type="text" class="form-control" wire:model.live.debounce.300ms="search"
-                                    placeholder="ابحث بالاسم أو المدرب...">
+                                    placeholder="{{ __('ابحث بالاسم أو المدرب...') }}">
                             </div>
                         </div>
                     </div>
@@ -58,15 +57,15 @@
                             <thead style="background: #F1F5F9;">
                                 <tr>
                                     <th>#</th>
-                                    <th>اسم الخطة</th>
-                                    <th>المدرب</th>
-                                    <th>المدة (يوم)</th>
-                                    <th>عدد الجلسات</th>
-                                    <th>مدة الجلسة (دقيقة)</th>
-                                    <th>سعر الجلسة</th>
-                                    <th>الإجمالي</th>
-                                    <th>الحالة</th>
-                                    <th class="text-center">إجراءات</th>
+                                    <th>{{ __('اسم الخطة') }}</th>
+                                    <th>{{ __('المدرب') }}</th>
+                                    <th>{{ __('المدة (يوم)') }}</th>
+                                    <th>{{ __('عدد الجلسات') }}</th>
+                                    <th>{{ __('مدة الجلسة (دقيقة)') }}</th>
+                                    <th>{{ __('سعر الجلسة') }}</th>
+                                    <th>{{ __('الإجمالي') }}</th>
+                                    <th>{{ __('الحالة') }}</th>
+                                    <th class="text-center">{{ __('إجراءات') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -82,7 +81,7 @@
                                         <td>{{ number_format($p->price_per_session, 2) }}</td>
                                         <td class="fw-bold text-success">{{ number_format($p->total_price, 2) }}</td>
                                         <td>
-                                            <x-irondesk.status-badge :status="$p->status" :label="$p->status == 'active' ? 'نشطة' : 'غير نشطة'" />
+                                            <x-irondesk.status-badge :status="$p->status" :label="$p->status == 'active' ? __('نشطة') : __('غير نشطة')" />
                                         </td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm">
@@ -91,7 +90,7 @@
                                                     <i class="ri-edit-2-line"></i>
                                                 </button>
                                                 <button wire:click="delete({{ $p->id }})"
-                                                    onclick="confirm('هل أنت متأكد من الحذف؟')||event.stopImmediatePropagation()"
+                                                    onclick="confirm('{{ __('هل أنت متأكد من الحذف؟') }}')||event.stopImmediatePropagation()"
                                                     class="btn btn-outline-danger">
                                                     <i class="ri-delete-bin-line"></i>
                                                 </button>
@@ -102,7 +101,7 @@
                                     <tr>
                                         <td colspan="10" class="text-center py-4 text-muted">
                                             <i class="ri-information-line fs-4"></i>
-                                            لا توجد جلسات خاصة حالياً
+                                            {{ __('لا توجد جلسات خاصة حالياً') }}
                                         </td>
                                     </tr>
                                 @endforelse
@@ -123,25 +122,25 @@
                 <div class="card-header border-0 text-white fw-bold"
                     style="background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);">
                     <i class="ri-add-circle-line me-1"></i>
-                    {{ $selected_id ? 'تعديل خطة الجلسة الخاصة' : 'إضافة خطة جلسة جديدة' }}
+                    {{ $selected_id ? __('تعديل خطة الجلسة الخاصة') : __('إضافة خطة جلسة جديدة') }}
                 </div>
 
                 <div class="card-body">
                     <form wire:submit.prevent="save" class="row g-3">
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">اسم الخطة <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">{{ __('اسم الخطة') }} <span class="text-danger">*</span></label>
                             <input type="text" class="form-control form-control-sm" wire:model="name"
-                                placeholder="مثال: خطة تدريب شخصية مكثفة">
+                                placeholder="{{ __('مثال: خطة تدريب شخصية مكثفة') }}">
                             @error('name')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label fw-semibold">المدرب <span class="text-danger">*</span></label>
+                            <label class="form-label fw-semibold">{{ __('المدرب') }} <span class="text-danger">*</span></label>
                             <select class="form-select form-select-sm" wire:model="trainer_id">
-                                <option value="">اختر المدرب</option>
+                                <option value="">{{ __('اختر المدرب') }}</option>
                                 @foreach ($trainers as $t)
                                     <option value="{{ $t->id }}">
                                         {{ $t->first_name . ' ' . $t->last_name }}
@@ -155,59 +154,59 @@
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">المدة (بالأيام)</label>
+                            <label class="form-label fw-semibold">{{ __('المدة (بالأيام)') }}</label>
                             <input type="number" class="form-control form-control-sm" wire:model="duration_days">
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">عدد الجلسات</label>
+                            <label class="form-label fw-semibold">{{ __('عدد الجلسات') }}</label>
                             <input type="number" class="form-control form-control-sm" wire:model="total_sessions">
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">مدة الجلسة (دقيقة)</label>
+                            <label class="form-label fw-semibold">{{ __('مدة الجلسة (دقيقة)') }}</label>
                             <input type="number" class="form-control form-control-sm" wire:model="session_duration">
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">سعر الجلسة (جنيه)</label>
+                            <label class="form-label fw-semibold">{{ __('سعر الجلسة (جنيه)') }}</label>
                             <input type="number" step="0.01" class="form-control form-control-sm"
                                 wire:model="price_per_session">
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">الإجمالي (تلقائي)</label>
+                            <label class="form-label fw-semibold">{{ __('الإجمالي (تلقائي)') }}</label>
                             <input type="number" step="0.01" class="form-control form-control-sm bg-light"
                                 wire:model="total_price" readonly>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">مدة التنبيه قبل الانتهاء (يوم)</label>
+                            <label class="form-label fw-semibold">{{ __('مدة التنبيه قبل الانتهاء (يوم)') }}</label>
                             <input type="number" class="form-control form-control-sm"
                                 wire:model="notify_before_end">
                         </div>
 
                         <div class="col-md-12">
-                            <label class="form-label fw-semibold">الوصف</label>
+                            <label class="form-label fw-semibold">{{ __('الوصف') }}</label>
                             <textarea class="form-control form-control-sm" rows="2" wire:model="description"
-                                placeholder="اكتب ملاحظات أو تفاصيل إضافية..."></textarea>
+                                placeholder="{{ __('اكتب ملاحظات أو تفاصيل إضافية...') }}"></textarea>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label fw-semibold">الحالة</label>
+                            <label class="form-label fw-semibold">{{ __('الحالة') }}</label>
                             <select class="form-select form-select-sm" wire:model="status">
-                                <option value="active">نشطة</option>
-                                <option value="inactive">غير نشطة</option>
+                                <option value="active">{{ __('نشطة') }}</option>
+                                <option value="inactive">{{ __('غير نشطة') }}</option>
                             </select>
                         </div>
 
                         <div class="col-12 text-end mt-3 border-top pt-3">
                             <button type="submit" class="btn btn-success btn-sm px-4 rounded-pill">
-                                <i class="ri-save-line me-1"></i> حفظ
+                                <i class="ri-save-line me-1"></i> {{ __('حفظ') }}
                             </button>
                             <button type="button" class="btn btn-light btn-sm px-4 rounded-pill"
                                 wire:click="setTab('list')">
-                                <i class="ri-close-line me-1"></i> إلغاء
+                                <i class="ri-close-line me-1"></i> {{ __('إلغاء') }}
                             </button>
                         </div>
                     </form>

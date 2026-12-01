@@ -46,7 +46,7 @@ class OffersManagement extends Component
             'description' => $this->description,
         ]);
 
-        session()->flash('success', $this->selected_id ? 'تم تعديل العرض بنجاح ✅' : 'تم إنشاء العرض 🎉');
+        session()->flash('success', $this->selected_id ? __('تم تعديل العرض بنجاح ✅') : __('تم إنشاء العرض 🎉'));
         $this->resetInputs();
     }
 
@@ -60,7 +60,7 @@ class OffersManagement extends Component
     public function delete($id)
     {
         Offer::findOrFail($id)->delete();
-        session()->flash('success', 'تم حذف العرض 🗑️');
+        session()->flash('success', __('تم حذف العرض 🗑️'));
     }
 
     public function resetInputs()

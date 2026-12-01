@@ -81,12 +81,12 @@ class CreateSubscriptionSale extends Component
 
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'info',
-                'message' => '❌ تم إلغاء الكوبون بنجاح.',
+                'message' => __('❌ تم إلغاء الكوبون بنجاح.'),
             ]);
         } else {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'warning',
-                'message' => '⚠️ لا يوجد كوبون مطبق حالياً.',
+                'message' => __('⚠️ لا يوجد كوبون مطبق حالياً.'),
             ]);
         }
     }
@@ -129,7 +129,7 @@ class CreateSubscriptionSale extends Component
             if ($activeSubscription) {
                 $this->dispatchBrowserEvent('show-toast', [
                     'type' => 'warning',
-                    'message' => 'تنبيه: العضو لديه اشتراك نشط حتى ' . Carbon::parse($activeSubscription->end_date)->format('Y-m-d'),
+                    'message' => __('تنبيه: العضو لديه اشتراك نشط حتى ') . Carbon::parse($activeSubscription->end_date)->format('Y-m-d'),
                 ]);
             }
 
@@ -204,7 +204,7 @@ class CreateSubscriptionSale extends Component
         if (!$coupon) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'الكوبون غير موجود',
+                'message' => __('الكوبون غير موجود'),
             ]);
             return;
         }
@@ -212,7 +212,7 @@ class CreateSubscriptionSale extends Component
         if (method_exists($coupon, 'isValid') && !$coupon->isValid()) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'الكوبون منتهي أو غير صالح',
+                'message' => __('الكوبون منتهي أو غير صالح'),
             ]);
             return;
         }
@@ -220,7 +220,7 @@ class CreateSubscriptionSale extends Component
         if ($this->offer_id && !$coupon->allow_with_offer) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'لا يمكن استخدام الكوبون مع العرض الحالي',
+                'message' => __('لا يمكن استخدام الكوبون مع العرض الحالي'),
             ]);
             return;
         }
@@ -230,7 +230,7 @@ class CreateSubscriptionSale extends Component
         if ($previousUsage) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'تم استخدام هذا الكوبون من قبل',
+                'message' => __('تم استخدام هذا الكوبون من قبل'),
             ]);
             return;
         }
@@ -243,7 +243,7 @@ class CreateSubscriptionSale extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => 'تم تطبيق الكوبون بنجاح - خصم: ' . number_format($this->coupon_discount, 2) . ' ج.م',
+            'message' => __('تم تطبيق الكوبون بنجاح - خصم: ') . number_format($this->coupon_discount, 2) . __(' ج.م'),
         ]);
     }
     public function recalculateAllDiscounts()
@@ -279,7 +279,7 @@ class CreateSubscriptionSale extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'info',
-            'message' => '✅ تم تأكيد تمديد الاشتراك، يمكنك الآن حفظ العملية.',
+            'message' => __('✅ تم تأكيد تمديد الاشتراك، يمكنك الآن حفظ العملية.'),
         ]);
     }
 public function save(SubscriptionService $service)
@@ -305,7 +305,7 @@ public function save(SubscriptionService $service)
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم حفظ الاشتراك والفاتورة بنجاح، جاري فتح الفاتورة...',
+            'message' => __('✅ تم حفظ الاشتراك والفاتورة بنجاح، جاري فتح الفاتورة...'),
         ]);
         $this->dispatchBrowserEvent('open-new-window', ['url' => route('gym.invoice.print', ['id' => $invoice->id])]);
         $this->resetForm();
@@ -315,7 +315,7 @@ public function save(SubscriptionService $service)
         Log::error('Error saving subscription', ['error' => $e->getMessage()]);
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'error',
-            'message' => 'حدث خطأ أثناء حفظ الاشتراك. برجاء المحاولة مرة أخرى.',
+            'message' => __('حدث خطأ أثناء حفظ الاشتراك. برجاء المحاولة مرة أخرى.'),
         ]);
     }
 }
@@ -357,7 +357,7 @@ public function resetForm()
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'info',
-            'message' => $this->enableMultiplePayments ? '✅ تم تفعيل نظام الدفعات المتعددة' : '❌ تم إلغاء تفعيل نظام الدفعات المتعددة',
+            'message' => $this->enableMultiplePayments ? __('✅ تم تفعيل نظام الدفعات المتعددة') : __('❌ تم إلغاء تفعيل نظام الدفعات المتعددة'),
         ]);
     }
     public function addPayment()

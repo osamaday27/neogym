@@ -39,7 +39,7 @@
                 {{-- من تاريخ --}}
                 <div class="col-md-2">
                     <label class="form-label fw-semibold">
-                        {{ __('gym_trans.date_from') ?? 'من تاريخ' }}
+                        {{ __('gym_trans.date_from') ?? __('من تاريخ') }}
                     </label>
                     <input type="date" class="form-control" wire:model="date_from">
                 </div>
@@ -47,7 +47,7 @@
                 {{-- إلى تاريخ --}}
                 <div class="col-md-2">
                     <label class="form-label fw-semibold">
-                        {{ __('gym_trans.date_to') ?? 'إلى تاريخ' }}
+                        {{ __('gym_trans.date_to') ?? __('إلى تاريخ') }}
                     </label>
                     <input type="date" class="form-control" wire:model="date_to">
                 </div>

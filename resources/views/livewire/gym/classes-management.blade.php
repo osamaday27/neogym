@@ -109,7 +109,7 @@
                         class="btn btn-outline-secondary btn-sm rounded-pill px-3"
                         wire:click="cancelForm">
                     <i class="ri-close-line"></i>
-                    {{ __('gym_trans.cancel') ?? 'إلغاء' }}
+                    {{ __('gym_trans.cancel') ?? __('إلغاء') }}
                 </button>
             </div>
 
@@ -244,7 +244,7 @@
                         <button type="button"
                                 class="btn btn-outline-secondary rounded-pill px-4"
                                 wire:click="cancelForm">
-                            {{ __('gym_trans.cancel') ?? 'إلغاء' }}
+                            {{ __('gym_trans.cancel') ?? __('إلغاء') }}
                         </button>
 
                         <button type="submit"
@@ -265,10 +265,10 @@
         <div class="card-header bg-primary text-white rounded-top-4 d-flex justify-content-between align-items-center">
             <h6 class="mb-0 fw-bold text-white">
                 <i class="ri-calendar-check-line me-1"></i>
-                {{ __('gym_trans.classes_overview') ?? 'نظرة عامة على الحصص' }}
+                {{ __('gym_trans.classes_overview') ?? __('نظرة عامة على الحصص') }}
             </h6>
             <span class="small opacity-75 d-none d-md-inline">
-                {{ __('gym_trans.classes_overview_hint') ?? 'قائمة بكل الحصص المجدولة الحالية.' }}
+                {{ __('gym_trans.classes_overview_hint') ?? __('قائمة بكل الحصص المجدولة الحالية.') }}
             </span>
         </div>
 
@@ -342,20 +342,20 @@
 <script>
     function confirmDelete(id) {
         Swal.fire({
-            title: '{{ __('gym_trans.delete_confirm_title') ?? 'تحذير' }}',
-            text:  '{{ __('gym_trans.delete_confirm_text')  ?? 'هل أنت متأكد من حذف هذه الحصة؟ هذا الإجراء لا يمكن التراجع عنه.' }}',
+            title: '{{ __('gym_trans.delete_confirm_title') ?? __('تحذير') }}',
+            text:  '{{ __('gym_trans.delete_confirm_text')  ?? __('هل أنت متأكد من حذف هذه الحصة؟ هذا الإجراء لا يمكن التراجع عنه.') }}',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#16A34A',
             cancelButtonColor: '#F97316',
-            confirmButtonText: '{{ __('gym_trans.yes_delete') ?? 'نعم، احذف' }}',
-            cancelButtonText:  '{{ __('gym_trans.cancel') ?? 'إلغاء' }}'
+            confirmButtonText: '{{ __('gym_trans.yes_delete') ?? __('نعم، احذف') }}',
+            cancelButtonText:  '{{ __('gym_trans.cancel') ?? __('إلغاء') }}'
         }).then((result) => {
             if (result.isConfirmed) {
                 Livewire.emit('deleteConfirmed', id);
                 Swal.fire(
-                    '{{ __('gym_trans.deleted') ?? 'تم الحذف' }}',
-                    '{{ __('gym_trans.class_deleted_success') ?? 'تم حذف الحصة بنجاح.' }}',
+                    '{{ __('gym_trans.deleted') ?? __('تم الحذف') }}',
+                    '{{ __('gym_trans.class_deleted_success') ?? __('تم حذف الحصة بنجاح.') }}',
                     'success'
                 );
             }

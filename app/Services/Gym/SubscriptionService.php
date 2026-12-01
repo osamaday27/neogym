@@ -121,7 +121,7 @@ class SubscriptionService
             $amount = round(min(max($amount, 0), (float) $invoice->remaining_amount), 2);
 
             if ($amount <= 0) {
-                throw ValidationException::withMessages(['amount' => 'لا يوجد مبلغ مستحق على هذه الفاتورة.']);
+                throw ValidationException::withMessages(['amount' => __('لا يوجد مبلغ مستحق على هذه الفاتورة.')]);
             }
 
             $paid = round((float) $invoice->paid_amount + $amount, 2);
@@ -145,7 +145,7 @@ class SubscriptionService
             $sub = MemberSubscription::lockForUpdate()->findOrFail($subscription->id);
 
             if ($sub->status !== 'active' || $sub->end_date->lt(today())) {
-                throw ValidationException::withMessages(['subscription' => 'يمكن تجميد الاشتراكات السارية فقط.']);
+                throw ValidationException::withMessages(['subscription' => __('يمكن تجميد الاشتراكات السارية فقط.')]);
             }
 
             $sub->update([
@@ -165,7 +165,7 @@ class SubscriptionService
             $sub = MemberSubscription::lockForUpdate()->findOrFail($subscription->id);
 
             if ($sub->status !== self::FROZEN) {
-                throw ValidationException::withMessages(['subscription' => 'الاشتراك غير مجمد.']);
+                throw ValidationException::withMessages(['subscription' => __('الاشتراك غير مجمد.')]);
             }
 
             $frozenDays = $sub->frozen_at ? Carbon::parse($sub->frozen_at)->diffInDays(today()) : 0;
@@ -200,11 +200,11 @@ class SubscriptionService
         $coupon = Coupon::where('code', $code)->lockForUpdate()->first();
 
         $error = match (true) {
-            ! $coupon => 'الكوبون غير موجود',
-            ! $coupon->isValid() => 'الكوبون منتهي أو غير صالح',
-            $hasOffer && ! $coupon->allow_with_offer => 'لا يمكن استخدام الكوبون مع العرض الحالي',
+            ! $coupon => __('الكوبون غير موجود'),
+            ! $coupon->isValid() => __('الكوبون منتهي أو غير صالح'),
+            $hasOffer && ! $coupon->allow_with_offer => __('لا يمكن استخدام الكوبون مع العرض الحالي'),
             DB::table('gym_coupon_usages')->where('coupon_id', $coupon->id)->where('member_id', $memberId)->count()
-                >= max((int) ($coupon->usage_per_user ?? 1), 1) => 'تم استخدام هذا الكوبون من قبل',
+                >= max((int) ($coupon->usage_per_user ?? 1), 1) => __('تم استخدام هذا الكوبون من قبل'),
             default => null,
         };
 

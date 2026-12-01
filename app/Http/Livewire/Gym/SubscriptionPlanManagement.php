@@ -81,7 +81,7 @@ class SubscriptionPlanManagement extends Component
             ]
         );
 
-        session()->flash('success', $this->selected_id ? '✅ تم تحديث الخطة بنجاح' : '✅ تم إضافة الخطة بنجاح');
+        session()->flash('success', $this->selected_id ? __('✅ تم تحديث الخطة بنجاح') : __('✅ تم إضافة الخطة بنجاح'));
         $this->resetInputs();
         $this->activeTab = 'list';
     }
@@ -102,7 +102,7 @@ class SubscriptionPlanManagement extends Component
     public function delete($id)
     {
         SubscriptionPlan::findOrFail($id)->delete();
-        session()->flash('success', '🗑️ تم حذف الخطة بنجاح');
+        session()->flash('success', __('🗑️ تم حذف الخطة بنجاح'));
     }
 
     public function setTab($tab)

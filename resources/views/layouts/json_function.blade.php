@@ -1,10 +1,10 @@
 <script>
     $(document).ready(function() {
-        // عند تغيير الدولة
+        // {{ __('عند تغيير الدولة') }}
         $('select[name="id_country"]').on('change', function() {
             var id_country = $(this).val();
 
-            // تعطيل القوائم
+            // {{ __('تعطيل القوائم') }}
             $('select[name="id_governmentes"], select[name="id_city"], select[name="id_area"]').prop('disabled', true);
 
             if (id_country) {
@@ -17,12 +17,12 @@
                         var citySelect = $('select[name="id_city"]');
                         var areaSelect = $('select[name="id_area"]');
 
-                        // تفريغ القوائم
+                        // {{ __('تفريغ القوائم') }}
                         govSelect.empty();
                         citySelect.empty();
                         areaSelect.empty();
 
-                        // تعبئة الخيارات الافتراضية
+                        // {{ __('تعبئة الخيارات الافتراضية') }}
                         govSelect.append('<option value="" selected disabled>{{ trans('patient_trans.select_option') }}</option>');
                         citySelect.append('<option value="" selected disabled>{{ trans('patient_trans.select_option') }}</option>');
                         areaSelect.append('<option value="" selected disabled>{{ trans('patient_trans.select_option') }}</option>');
@@ -31,7 +31,7 @@
                             govSelect.append('<option value="' + key + '">' + value + '</option>');
                         });
 
-                        // تفعيل القائمة بعد التحميل
+                        // {{ __('تفعيل القائمة بعد التحميل') }}
                         govSelect.prop('disabled', false);
                     },
                     error: function() {
@@ -42,7 +42,7 @@
         });
     });
 
-    // عند اختيار المحافظة
+    // {{ __('عند اختيار المحافظة') }}
     function get_city(id_governmentes) {
         var citySelect = $('select[name="id_city"]');
         var areaSelect = $('select[name="id_area"]');
@@ -75,7 +75,7 @@
         }
     }
 
-    // عند اختيار المدينة
+    // {{ __('عند اختيار المدينة') }}
     function get_area(id_city) {
         var areaSelect = $('select[name="id_area"]');
 

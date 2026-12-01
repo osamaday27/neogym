@@ -64,10 +64,10 @@ class Coupons extends Component
         if ($this->isEdit && $this->coupon_id) {
             $coupon = Coupon::findOrFail($this->coupon_id);
             $coupon->update($data);
-            session()->flash('success', '✅ تم تحديث الكوبون بنجاح');
+            session()->flash('success', __('✅ تم تحديث الكوبون بنجاح'));
         } else {
             Coupon::create($data);
-            session()->flash('success', '✅ تم إنشاء الكوبون بنجاح');
+            session()->flash('success', __('✅ تم إنشاء الكوبون بنجاح'));
         }
 
         $this->resetInput();
@@ -96,7 +96,7 @@ class Coupons extends Component
     public function delete($id)
     {
         Coupon::findOrFail($id)->delete();
-        session()->flash('success', '🗑️ تم حذف الكوبون بنجاح');
+        session()->flash('success', __('🗑️ تم حذف الكوبون بنجاح'));
         $this->loadCoupons();
     }
 

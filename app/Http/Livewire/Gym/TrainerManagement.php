@@ -93,7 +93,7 @@ class TrainerManagement extends Component
             ]
         );
 
-        session()->flash('success', $this->selected_id ? 'تم تحديث بيانات المدرب بنجاح ✅' : 'تم إضافة المدرب بنجاح 🎯');
+        session()->flash('success', $this->selected_id ? __('تم تحديث بيانات المدرب بنجاح ✅') : __('تم إضافة المدرب بنجاح 🎯'));
         $this->resetInputs();
         $this->activeTab = 'list';
     }
@@ -122,7 +122,7 @@ class TrainerManagement extends Component
     public function delete($id)
     {
         Trainer::findOrFail($id)->delete();
-        session()->flash('success', 'تم حذف المدرب بنجاح 🗑️');
+        session()->flash('success', __('تم حذف المدرب بنجاح 🗑️'));
     }
 
     // 🔁 إعادة التهيئة

@@ -61,7 +61,7 @@
         <li class="nav-item">
             <button class="nav-link {{ $innerTab === 'manage_private_plan' ? 'active' : '' }}"
                 wire:click="setInnerTab('manage_private_plan')">
-                ⚙️ إدارة الخطط الخاصة
+                ⚙️ {{ __('إدارة الخطط الخاصة') }}
             </button>
         </li>
 

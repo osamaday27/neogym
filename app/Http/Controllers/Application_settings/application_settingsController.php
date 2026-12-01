@@ -55,7 +55,7 @@ class application_settingsController extends Controller
           $Application_settings->user_add=(Auth::user()->id);
           $Application_settings->save();
           $LogController = new LogController;
-          $LogController->store('1','Application settings','اضافة اعدادات جديدة','Add');
+          $LogController->store('1','Application settings',__('اضافة اعدادات جديدة'),'Add');
           Alert::success( '', trans('application_settings_trans.savesuccess'));
           return redirect()->route('application_setting.index');
 

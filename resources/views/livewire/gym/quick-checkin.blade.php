@@ -15,7 +15,7 @@
                 </div>
 
                 <div class="member-main-info">
-                    <h3 class="member-display-name">{{ $member['name'] ?? 'غير محدد' }}</h3>
+                    <h3 class="member-display-name">{{ $member['name'] ?? __('غير محدد') }}</h3>
                     <p class="member-display-code">{{ $member['code'] ?? 'N/A' }}</p>
 
                     {{-- تنبيه حالة الاشتراك --}}
@@ -23,18 +23,18 @@
                         @if (isset($member['days_left']) && $member['days_left'] < 0)
                             <span class="subscription-alert alert-danger">
                                 <i class="ri-error-warning-line"></i>
-                                الاشتراك منتهي منذ {{ abs($member['days_left']) }} يوم
+                                {{ __('الاشتراك منتهي منذ') }} {{ abs($member['days_left']) }} {{ __('يوم') }}
                             </span>
                         @else
                             <span class="subscription-alert alert-danger">
                                 <i class="ri-alarm-warning-line"></i>
-                                ينتهي خلال {{ $member['days_left'] ?? 0 }} أيام!
+                                {{ __('ينتهي خلال') }} {{ $member['days_left'] ?? 0 }} {{ __('أيام!') }}
                             </span>
                         @endif
                     @elseif(isset($member['subscription_status']) && $member['subscription_status'] === 'warning')
                         <span class="subscription-alert alert-warning">
                             <i class="ri-time-line"></i>
-                            ينتهي خلال {{ $member['days_left'] ?? 0 }} أيام
+                            {{ __('ينتهي خلال') }} {{ $member['days_left'] ?? 0 }} {{ __('أيام') }}
                         </span>
                     @endif
                 </div>
@@ -43,23 +43,23 @@
                     <div class="detail-item">
                         <i class="ri-vip-crown-line"></i>
                         <div>
-                            <small>الخطة</small>
-                            <strong>{{ $member['plan'] ?? 'غير محدد' }}</strong>
+                            <small>{{ __('الخطة') }}</small>
+                            <strong>{{ $member['plan'] ?? __('غير محدد') }}</strong>
                         </div>
                     </div>
 
                     <div class="detail-item">
                         <i class="ri-user-star-line"></i>
                         <div>
-                            <small>المدرب</small>
-                            <strong>{{ $member['trainer'] ?? 'غير محدد' }}</strong>
+                            <small>{{ __('المدرب') }}</small>
+                            <strong>{{ $member['trainer'] ?? __('غير محدد') }}</strong>
                         </div>
                     </div>
 
                     <div class="detail-item">
                         <i class="ri-calendar-event-line"></i>
                         <div>
-                            <small>تاريخ الانتهاء</small>
+                            <small>{{ __('تاريخ الانتهاء') }}</small>
                             <strong>{{ $member['end_date'] ?? 'N/A' }}</strong>
                         </div>
                     </div>
@@ -67,10 +67,10 @@
                     <div class="detail-item">
                         <i class="ri-time-line"></i>
                         <div>
-                            <small>الأيام المتبقية</small>
+                            <small>{{ __('الأيام المتبقية') }}</small>
                             <strong
                                 class="{{ isset($member['days_left']) && $member['days_left'] < 0 ? 'text-danger' : (isset($member['days_left']) && $member['days_left'] < 7 ? 'text-warning' : 'text-success') }}">
-                                {{ $member['days_left'] ?? 0 }} يوم
+                                {{ $member['days_left'] ?? 0 }} {{ __('يوم') }}
                             </strong>
                         </div>
                     </div>
@@ -79,7 +79,7 @@
                         <div class="detail-item">
                             <i class="ri-history-line"></i>
                             <div>
-                                <small>آخر زيارة</small>
+                                <small>{{ __('آخر زيارة') }}</small>
                                 <strong>{{ $member['last_visit'] }}</strong>
                             </div>
                         </div>
@@ -88,14 +88,14 @@
                     <div class="detail-item">
                         <i class="ri-phone-line"></i>
                         <div>
-                            <small>الهاتف</small>
+                            <small>{{ __('الهاتف') }}</small>
                             <strong>{{ $member['phone'] ?? 'N/A' }}</strong>
                         </div>
                     </div>
                 </div>
 
                 <button wire:click="clearMember" class="btn-clear-top">
-                    <i class="ri-close-line"></i> إخفاء
+                    <i class="ri-close-line"></i> {{ __('إخفاء') }}
                 </button>
             </div>
         </div>
@@ -110,7 +110,7 @@
                 </div>
                 <div class="stat-info-compact">
                     <h4>{{ $stats['today'] ?? 0 }}</h4>
-                    <p>حضور اليوم</p>
+                    <p>{{ __('حضور اليوم') }}</p>
                 </div>
             </div>
         </div>
@@ -121,7 +121,7 @@
                 </div>
                 <div class="stat-info-compact">
                     <h4>{{ $stats['active_members'] ?? 0 }}</h4>
-                    <p>الأعضاء النشطون</p>
+                    <p>{{ __('الأعضاء النشطون') }}</p>
                 </div>
             </div>
         </div>
@@ -132,7 +132,7 @@
                 </div>
                 <div class="stat-info-compact">
                     <h4>{{ $stats['active_subscriptions'] ?? 0 }}</h4>
-                    <p>الاشتراكات الفعالة</p>
+                    <p>{{ __('الاشتراكات الفعالة') }}</p>
                 </div>
             </div>
         </div>
@@ -146,8 +146,8 @@
                 <div class="scanner-header-compact">
                     <i class="ri-qr-scan-2-line"></i>
                     <div>
-                        <h6>مسح الكود السريع</h6>
-                        <small>امسح الباركود للتسجيل التلقائي</small>
+                        <h6>{{ __('مسح الكود السريع') }}</h6>
+                        <small>{{ __('امسح الباركود للتسجيل التلقائي') }}</small>
                     </div>
                 </div>
 
@@ -155,14 +155,14 @@
                     <i class="ri-barcode-line input-icon"></i>
                     <input id="member_code_input" type="text"
                         class="form-control form-control-lg text-center fw-bold"
-                        placeholder="امسح الباركود أو اكتب (GYM-XXXXXX)" wire:model.defer="member_code"
+                        placeholder="{{ __('امسح الباركود أو اكتب') }} (GYM-XXXXXX)" wire:model.defer="member_code"
                         wire:keydown.enter="searchMember" autocomplete="off" autofocus />
                 </div>
 
                 <div class="shortcuts-info">
-                    <span><kbd>ESC</kbd> مسح</span>
-                    <span><kbd>F1</kbd> تركيز</span>
-                    <span><kbd>Enter</kbd> بحث</span>
+                    <span><kbd>ESC</kbd> {{ __('مسح') }}</span>
+                    <span><kbd>F1</kbd> {{ __('تركيز') }}</span>
+                    <span><kbd>Enter</kbd> {{ __('بحث') }}</span>
                 </div>
             </div>
         </div>
@@ -173,7 +173,7 @@
                 <div class="attendance-header-compact">
                     <h6>
                         <i class="ri-history-line"></i>
-                        سجل الحضور (آخر {{ $recentAttendances->count() ?? 0 }} عمليات)
+                        {{ __('سجل الحضور (آخر') }} {{ $recentAttendances->count() ?? 0 }} {{ __('عمليات') }})
                     </h6>
                     <button class="btn-refresh-compact" wire:click="$refresh">
                         <i class="ri-refresh-line"></i>
@@ -211,24 +211,24 @@
                     <table class="table table-sm table-bordered align-middle mb-0">
                         <tbody>
                             <tr>
-                                <td><strong>📱 الهاتف:</strong></td>
+                                <td><strong>📱 {{ __('الهاتف') }}:</strong></td>
                                 <td>{{ $att->member->phone ?? 'N/A' }}</td>
                             </tr>
                             <tr>
-                                <td><strong>⚧️ الجنس:</strong></td>
-                                <td>{{ $att->member->gender == 'male' ? 'ذكر' : ($att->member->gender == 'female' ? 'أنثى' : 'غير محدد') }}</td>
+                                <td><strong>⚧️ {{ __('الجنس') }}:</strong></td>
+                                <td>{{ $att->member->gender == 'male' ? __('ذكر') : ($att->member->gender == 'female' ? __('أنثى') : __('غير محدد')) }}</td>
                             </tr>
                             <tr>
-                                <td><strong>🕒 آخر زيارة:</strong></td>
-                                <td>{{ $lastVisit ? \Carbon\Carbon::parse($lastVisit)->format('Y-m-d H:i') : 'لا توجد' }}</td>
+                                <td><strong>🕒 {{ __('آخر زيارة') }}:</strong></td>
+                                <td>{{ $lastVisit ? \Carbon\Carbon::parse($lastVisit)->format('Y-m-d H:i') : __('لا توجد') }}</td>
                             </tr>
                             <tr>
-                                <td><strong>💰 مستحقات:</strong></td>
+                                <td><strong>💰 {{ __('مستحقات') }}:</strong></td>
                                 <td>
                                     @if ($hasDue > 0)
-                                        <span class="badge bg-danger">عليه {{ $hasDue }} ج</span>
+                                        <span class="badge bg-danger">{{ __('عليه') }} {{ $hasDue }} {{ __('ج') }}</span>
                                     @else
-                                        <span class="badge bg-success">لا يوجد</span>
+                                        <span class="badge bg-success">{{ __('لا يوجد') }}</span>
                                     @endif
                                 </td>
                             </tr>
@@ -240,10 +240,10 @@
                 @if ($sub)
                     <div class="extra-details mt-2">
                         <span class="badge bg-light text-dark border">
-                            🏋️‍♂️ {{ $sub->plan->name ?? 'خطة غير محددة' }}
+                            🏋️‍♂️ {{ $sub->plan->name ?? __('خطة غير محددة') }}
                         </span>
                         <span class="badge bg-info text-white">
-                            🎯 {{ $sub->trainer->name ?? 'مدرب غير محدد' }}
+                            🎯 {{ $sub->trainer->name ?? __('مدرب غير محدد') }}
                         </span>
                         <span class="badge bg-warning text-dark">
                             ⏳ {{ \Carbon\Carbon::parse($sub->end_date)->format('Y-m-d') }}
@@ -253,7 +253,7 @@
                         @endphp
                         <span
                             class="badge {{ $days < 0 ? 'bg-danger' : ($days < 5 ? 'bg-warning text-dark' : 'bg-success') }}">
-                            {{ $days >= 0 ? "باقي $days يوم" : 'منتهي منذ ' . abs($days) . ' يوم' }}
+                            {{ $days >= 0 ? "باقي $days يوم" : __('منتهي منذ ') . abs($days) . __(' يوم') }}
                         </span>
                     </div>
                 @endif
@@ -269,7 +269,7 @@
     @empty
         <div class="empty-state-compact">
             <i class="ri-inbox-line"></i>
-            <p>لا توجد عمليات حضور</p>
+            <p>{{ __('لا توجد عمليات حضور') }}</p>
         </div>
     @endforelse
 </div>

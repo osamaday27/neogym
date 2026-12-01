@@ -325,18 +325,18 @@
     <script>
         function confirmDeleteExpense(id) {
             Swal.fire({
-                title: 'تحذير',
-                text: '⚠️ هل أنت متأكد أنك تريد حذف هذا الإجراء لا يمكن التراجع عنه!',
+                title: '{{ __('تحذير') }}',
+                text: '⚠️ {{ __('هل أنت متأكد أنك تريد حذف هذا الإجراء لا يمكن التراجع عنه!') }}',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#16A34A',
                 cancelButtonColor: '#F97316',
-                confirmButtonText: 'نعم، احذفها',
-                cancelButtonText: 'إلغاء'
+                confirmButtonText: '{{ __('نعم، احذفها') }}',
+                cancelButtonText: '{{ __('إلغاء') }}'
             }).then((result) => {
                 if (result.isConfirmed) {
                     Livewire.emit('deleteConfirmed', id);
-                    Swal.fire('تم الحذف!', '✅ تم الحذف بنجاح.', 'success');
+                    Swal.fire('{{ __('تم الحذف!') }}', '✅ {{ __('تم الحذف بنجاح.') }}', 'success');
                 }
             });
         }

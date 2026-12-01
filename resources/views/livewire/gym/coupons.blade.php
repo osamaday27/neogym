@@ -5,76 +5,76 @@
     @endif
 
     {{-- 🏷️ العنوان --}}
-    <h4 class="fw-bold mb-3"><i class="ri-ticket-2-line text-primary"></i> إدارة الكوبونات والعروض المتقدمة</h4>
+    <h4 class="fw-bold mb-3"><i class="ri-ticket-2-line text-primary"></i> {{ __('إدارة الكوبونات والعروض المتقدمة') }}</h4>
 
     {{-- 🧾 النموذج --}}
     <div class="card shadow-sm mb-4 border-0 rounded-2">
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">كود الكوبون</label>
+                    <label class="form-label fw-bold">{{ __('كود الكوبون') }}</label>
                     <div class="input-group">
                         <input type="text" wire:model="code" class="form-control">
-                        <button wire:click="generateCode" class="btn btn-outline-secondary">توليد</button>
+                        <button wire:click="generateCode" class="btn btn-outline-secondary">{{ __('توليد') }}</button>
                     </div>
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">الاسم</label>
+                    <label class="form-label fw-bold">{{ __('الاسم') }}</label>
                     <input type="text" wire:model="name" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">نوع الخصم</label>
+                    <label class="form-label fw-bold">{{ __('نوع الخصم') }}</label>
                     <select wire:model="discount_type" class="form-select">
-                        <option value="percentage">نسبة مئوية</option>
-                        <option value="fixed">قيمة ثابتة</option>
+                        <option value="percentage">{{ __('نسبة مئوية') }}</option>
+                        <option value="fixed">{{ __('قيمة ثابتة') }}</option>
                     </select>
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">قيمة الخصم</label>
+                    <label class="form-label fw-bold">{{ __('قيمة الخصم') }}</label>
                     <input type="number" step="0.01" wire:model="discount_value" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">الحد الأدنى للشراء</label>
+                    <label class="form-label fw-bold">{{ __('الحد الأدنى للشراء') }}</label>
                     <input type="number" step="0.01" wire:model="min_amount" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">حد الاستخدام الكلي</label>
+                    <label class="form-label fw-bold">{{ __('حد الاستخدام الكلي') }}</label>
                     <input type="number" wire:model="usage_limit" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">حد الاستخدام لكل مستخدم</label>
+                    <label class="form-label fw-bold">{{ __('حد الاستخدام لكل مستخدم') }}</label>
                     <input type="number" wire:model="usage_per_user" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">تاريخ البداية</label>
+                    <label class="form-label fw-bold">{{ __('تاريخ البداية') }}</label>
                     <input type="date" wire:model="start_date" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">تاريخ الانتهاء</label>
+                    <label class="form-label fw-bold">{{ __('تاريخ الانتهاء') }}</label>
                     <input type="date" wire:model="end_date" class="form-control">
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">الحالة</label>
+                    <label class="form-label fw-bold">{{ __('الحالة') }}</label>
                     <select wire:model="status" class="form-select">
-                        <option value="active">نشط</option>
-                        <option value="inactive">غير نشط</option>
-                        <option value="expired">منتهي</option>
+                        <option value="active">{{ __('نشط') }}</option>
+                        <option value="inactive">{{ __('غير نشط') }}</option>
+                        <option value="expired">{{ __('منتهي') }}</option>
                     </select>
                 </div>
 
                 <div class="col-md-3">
-                    <label class="form-label fw-bold">الخطة المخصصة (اختياري)</label>
+                    <label class="form-label fw-bold">{{ __('الخطة المخصصة (اختياري)') }}</label>
                     <select wire:model="plan_id" class="form-select">
-                        <option value="">كل الخطط</option>
+                        <option value="">{{ __('كل الخطط') }}</option>
                         @foreach ($plans as $plan)
                             <option value="{{ $plan->id }}">{{ $plan->name }}</option>
                         @endforeach
@@ -85,14 +85,14 @@
                     <div class="form-check mt-4">
                         <input class="form-check-input" type="checkbox" wire:model="allow_with_offer"
                             id="allow_with_offer">
-                        <label class="form-check-label fw-bold" for="allow_with_offer">يسمح باستخدامه مع عرض</label>
+                        <label class="form-check-label fw-bold" for="allow_with_offer">{{ __('يسمح باستخدامه مع عرض') }}</label>
                     </div>
                 </div>
             </div>
 
             <div class="mt-4 text-end">
                 <button wire:click="save" class="btn btn-primary rounded-pill px-4">
-                    <i class="ri-save-line"></i> {{ $isEdit ? 'تحديث الكوبون' : 'حفظ الكوبون' }}
+                    <i class="ri-save-line"></i> {{ $isEdit ? __('تحديث الكوبون') : __('حفظ الكوبون') }}
                 </button>
             </div>
         </div>
@@ -104,14 +104,14 @@
             <table class="table table-hover align-middle text-center">
                 <thead class="table-light">
                     <tr>
-                        <th>الكود</th>
-                        <th>الاسم</th>
-                        <th>الخصم</th>
-                        <th>الخطة</th>
-                        <th>مع عرض</th>
-                        <th>الاستخدام</th>
-                        <th>الحالة</th>
-                        <th>خيارات</th>
+                        <th>{{ __('الكود') }}</th>
+                        <th>{{ __('الاسم') }}</th>
+                        <th>{{ __('الخصم') }}</th>
+                        <th>{{ __('الخطة') }}</th>
+                        <th>{{ __('مع عرض') }}</th>
+                        <th>{{ __('الاستخدام') }}</th>
+                        <th>{{ __('الحالة') }}</th>
+                        <th>{{ __('خيارات') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -119,13 +119,13 @@
                         <tr>
                             <td>{{ $coupon->code }}</td>
                             <td>{{ $coupon->name }}</td>
-                            <td>{{ $coupon->discount_value }} {{ $coupon->discount_type == 'percentage' ? '%' : 'ج.م' }}
+                            <td>{{ $coupon->discount_value }} {{ $coupon->discount_type == 'percentage' ? '%' : __('ج.م') }}
                             </td>
-                            <td>{{ $coupon->plan->name ?? 'كل الخطط' }}</td>
+                            <td>{{ $coupon->plan->name ?? __('كل الخطط') }}</td>
                             <td>{!! $coupon->allow_with_offer
                                 ? '<i class="ri-checkbox-circle-line text-success"></i>'
                                 : '<i class="ri-close-circle-line text-danger"></i>' !!}</td>
-                            <td>{{ $coupon->used_count }} / {{ $coupon->usage_limit ?? 'غير محدود' }}</td>
+                            <td>{{ $coupon->used_count }} / {{ $coupon->usage_limit ?? __('غير محدود') }}</td>
                             <td>
                                 <x-irondesk.status-badge :status="$coupon->status" />
                             </td>
@@ -139,7 +139,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="p-0"><x-irondesk.empty-state icon="ri-ticket-2-line" title="لا توجد كوبونات حالياً" /></td>
+                            <td colspan="8" class="p-0"><x-irondesk.empty-state icon="ri-ticket-2-line" title="{{ __('لا توجد كوبونات حالياً') }}" /></td>
                         </tr>
                     @endforelse
                 </tbody>

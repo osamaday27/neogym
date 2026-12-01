@@ -89,7 +89,7 @@ class CreatePrivatePlanSale extends Component
 
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'info',
-                'message' => 'تم اختيار العضو بنجاح'
+                'message' => __('تم اختيار العضو بنجاح')
             ]);
         }
     }
@@ -133,7 +133,7 @@ class CreatePrivatePlanSale extends Component
         if (!$offer) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'العرض المحدد غير صالح'
+                'message' => __('العرض المحدد غير صالح')
             ]);
             return;
         }
@@ -151,7 +151,7 @@ class CreatePrivatePlanSale extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم تطبيق العرض بنجاح'
+            'message' => __('✅ تم تطبيق العرض بنجاح')
         ]);
     }
 
@@ -182,7 +182,7 @@ class CreatePrivatePlanSale extends Component
         if (!$coupon) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'الكوبون غير موجود'
+                'message' => __('الكوبون غير موجود')
             ]);
             return;
         }
@@ -199,7 +199,7 @@ class CreatePrivatePlanSale extends Component
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم تطبيق الكوبون بنجاح'
+            'message' => __('✅ تم تطبيق الكوبون بنجاح')
         ]);
     }
 
@@ -263,7 +263,7 @@ public function edit($id)
     if (!$sale) {
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'error',
-            'message' => '❌ لم يتم العثور على الاشتراك'
+            'message' => __('❌ لم يتم العثور على الاشتراك')
         ]);
         return;
     }
@@ -290,7 +290,7 @@ public function edit($id)
 
     $this->dispatchBrowserEvent('show-toast', [
         'type' => 'info',
-        'message' => '📝 تم تحميل بيانات الاشتراك للتعديل'
+        'message' => __('📝 تم تحميل بيانات الاشتراك للتعديل')
     ]);
 }
 
@@ -306,7 +306,7 @@ public function update()
         if (!$sale) {
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => '❌ الاشتراك غير موجود'
+                'message' => __('❌ الاشتراك غير موجود')
             ]);
             return;
         }
@@ -336,7 +336,7 @@ public function update()
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم حفظ التعديلات بنجاح'
+            'message' => __('✅ تم حفظ التعديلات بنجاح')
         ]);
 
     } catch (\Exception $e) {
@@ -344,7 +344,7 @@ public function update()
         Log::error('Private Plan Sale Update Error', ['error' => $e->getMessage()]);
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'error',
-            'message' => 'حدث خطأ أثناء التحديث: ' . $e->getMessage()
+            'message' => __('حدث خطأ أثناء التحديث: ') . $e->getMessage()
         ]);
     }
 }
@@ -387,7 +387,7 @@ public function update()
 
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'success',
-                'message' => '✅ تم حفظ بيع الخطة الخاصة وتم تفريغ الحقول'
+                'message' => __('✅ تم حفظ بيع الخطة الخاصة وتم تفريغ الحقول')
             ]);
 
             $this->dispatchBrowserEvent('open-new-window', [
@@ -398,7 +398,7 @@ public function update()
             Log::error('Private Plan Sale Error', ['error' => $e->getMessage()]);
             $this->dispatchBrowserEvent('show-toast', [
                 'type' => 'error',
-                'message' => 'حدث خطأ أثناء الحفظ: ' . $e->getMessage()
+                'message' => __('حدث خطأ أثناء الحفظ: ') . $e->getMessage()
             ]);
         }
     }

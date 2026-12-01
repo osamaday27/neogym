@@ -272,13 +272,13 @@ public $session_subscription_id, $session_trainer_id, $session_date,
                 'status' => 'active',
             ]);
 
-            session()->flash('success', '✅ تم إضافة الاشتراك بنجاح');
+            session()->flash('success', __('✅ تم إضافة الاشتراك بنجاح'));
             $this->closeSubscriptionForm();
 
             // إعادة تحميل البيانات
             $this->dispatch('refresh')->self();
         } catch (\Throwable $th) {
-            session()->flash('error', 'حدث خطأ: ' . $th->getMessage());
+            session()->flash('error', __('حدث خطأ: ') . $th->getMessage());
             \Log::error('Subscription Error: ' . $th->getMessage());
         }
     }
@@ -321,13 +321,13 @@ public $session_subscription_id, $session_trainer_id, $session_date,
                 'notes' => $this->session_notes,
             ]);
 
-            session()->flash('success', '✅ تم إضافة الحصة الخاصة بنجاح');
+            session()->flash('success', __('✅ تم إضافة الحصة الخاصة بنجاح'));
             $this->closeSessionForm();
 
             // إعادة تحميل البيانات
             $this->dispatch('refresh')->self();
         } catch (\Throwable $th) {
-            session()->flash('error', 'حدث خطأ: ' . $th->getMessage());
+            session()->flash('error', __('حدث خطأ: ') . $th->getMessage());
             \Log::error('Session Error: ' . $th->getMessage());
         }
     }

@@ -24,33 +24,33 @@
 <body>
     <div class="head">
         <h1>Iron<span class="accent">Desk</span></h1>
-        <div>فاتورة تدريب خاص — {{ $sale->invoice_number ?? 'PT-'.$sale->id }}</div>
+        <div>{{ __('فاتورة تدريب خاص') }} — {{ $sale->invoice_number ?? 'PT-'.$sale->id }}</div>
     </div>
 
     <table class="meta">
         <tr>
-            <td><div class="label">العضو</div>{{ $sale->member?->full_name ?? '-' }} ({{ $sale->member?->code }})</td>
-            <td><div class="label">المدرب</div>{{ trim(($sale->trainer?->first_name ?? '').' '.($sale->trainer?->last_name ?? '')) ?: '-' }}</td>
-            <td><div class="label">التاريخ</div>{{ optional($sale->created_at)->format('Y-m-d') }}</td>
+            <td><div class="label">{{ __('العضو') }}</div>{{ $sale->member?->full_name ?? '-' }} ({{ $sale->member?->code }})</td>
+            <td><div class="label">{{ __('المدرب') }}</div>{{ trim(($sale->trainer?->first_name ?? '').' '.($sale->trainer?->last_name ?? '')) ?: '-' }}</td>
+            <td><div class="label">{{ __('التاريخ') }}</div>{{ optional($sale->created_at)->format('Y-m-d') }}</td>
         </tr>
         <tr>
-            <td><div class="label">الفترة</div>{{ $sale->start_date }} → {{ $sale->end_date }}</td>
-            <td><div class="label">البائع</div>{{ $sale->salesperson?->name ?? '-' }}</td>
-            <td><div class="label">الحالة</div><span class="badge {{ $sale->payment_status }}">{{ $sale->payment_status }}</span></td>
+            <td><div class="label">{{ __('الفترة') }}</div>{{ $sale->start_date }} → {{ $sale->end_date }}</td>
+            <td><div class="label">{{ __('البائع') }}</div>{{ $sale->salesperson?->name ?? '-' }}</td>
+            <td><div class="label">{{ __('الحالة') }}</div><span class="badge {{ $sale->payment_status }}">{{ $sale->payment_status }}</span></td>
         </tr>
     </table>
 
     <table class="lines">
-        <thead><tr><th>البند</th><th class="num">المبلغ</th></tr></thead>
+        <thead><tr><th>{{ __('البند') }}</th><th class="num">{{ __('المبلغ') }}</th></tr></thead>
         <tbody>
-            <tr><td>{{ $sale->plan?->name ?? 'خطة تدريب خاص' }}</td><td class="num">{{ number_format((float) $sale->price, 2) }}</td></tr>
-            <tr><td>الخصم</td><td class="num">-{{ number_format((float) $sale->discount + (float) $sale->coupon_discount, 2) }}</td></tr>
-            <tr class="total"><td>الإجمالي</td><td class="num">{{ number_format((float) $sale->total, 2) }}</td></tr>
-            <tr><td>المدفوع</td><td class="num">{{ number_format((float) $sale->paid_amount, 2) }}</td></tr>
-            <tr><td>المتبقي</td><td class="num">{{ number_format((float) $sale->remaining_amount, 2) }}</td></tr>
+            <tr><td>{{ $sale->plan?->name ?? __('خطة تدريب خاص') }}</td><td class="num">{{ number_format((float) $sale->price, 2) }}</td></tr>
+            <tr><td>{{ __('الخصم') }}</td><td class="num">-{{ number_format((float) $sale->discount + (float) $sale->coupon_discount, 2) }}</td></tr>
+            <tr class="total"><td>{{ __('الإجمالي') }}</td><td class="num">{{ number_format((float) $sale->total, 2) }}</td></tr>
+            <tr><td>{{ __('المدفوع') }}</td><td class="num">{{ number_format((float) $sale->paid_amount, 2) }}</td></tr>
+            <tr><td>{{ __('المتبقي') }}</td><td class="num">{{ number_format((float) $sale->remaining_amount, 2) }}</td></tr>
         </tbody>
     </table>
 
-    <div class="foot">شكراً لاختيارك <strong>IronDesk</strong> 💪</div>
+    <div class="foot">{{ __('شكراً لاختيارك') }} <strong>IronDesk</strong> 💪</div>
 </body>
 </html>

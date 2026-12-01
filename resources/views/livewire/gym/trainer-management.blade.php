@@ -5,7 +5,7 @@
         <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm">
             <div class="d-flex align-items-center">
                 <i class="ri-check-double-line fs-5 me-2"></i>
-                <div><strong>تم!</strong> {{ session('success') }}</div>
+                <div><strong>{{ __('تم!') }}</strong> {{ session('success') }}</div>
             </div>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -18,7 +18,7 @@
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-primary mb-0">{{ \App\Models\Gym\Trainer::count() }}</h4>
-                        <small class="text-muted">إجمالي المدربين</small>
+                        <small class="text-muted">{{ __('إجمالي المدربين') }}</small>
                     </div>
                     <i class="ri-user-star-line fs-3 text-primary opacity-25"></i>
                 </div>
@@ -30,7 +30,7 @@
                     <div>
                         <h4 class="fw-bold text-success mb-0">
                             {{ \App\Models\Gym\Trainer::where('status', 'active')->count() }}</h4>
-                        <small class="text-muted">نشط</small>
+                        <small class="text-muted">{{ __('نشط') }}</small>
                     </div>
                     <i class="ri-checkbox-circle-line fs-3 text-success opacity-25"></i>
                 </div>
@@ -42,7 +42,7 @@
                     <div>
                         <h4 class="fw-bold text-warning mb-0">
                             {{ \App\Models\Gym\Trainer::where('status', 'vacation')->count() }}</h4>
-                        <small class="text-muted">في إجازة</small>
+                        <small class="text-muted">{{ __('في إجازة') }}</small>
                     </div>
                     <i class="ri-time-line fs-3 text-warning opacity-25"></i>
                 </div>
@@ -54,7 +54,7 @@
                     <div>
                         <h4 class="fw-bold text-danger mb-0">
                             {{ \App\Models\Gym\Trainer::where('status', 'inactive')->count() }}</h4>
-                        <small class="text-muted">غير نشط</small>
+                        <small class="text-muted">{{ __('غير نشط') }}</small>
                     </div>
                     <i class="ri-user-unfollow-line fs-3 text-danger opacity-25"></i>
                 </div>
@@ -66,18 +66,18 @@
     <ul class="nav nav-pills bg-white rounded-2 p-1 shadow-sm mb-3" role="tablist">
         <li class="nav-item flex-fill">
             <button class="nav-link w-100 {{ $activeTab === 'list' ? 'active' : '' }}" wire:click="setTab('list')">
-                <i class="ri-list-check me-1"></i> قائمة المدربين
+                <i class="ri-list-check me-1"></i> {{ __('قائمة المدربين') }}
             </button>
         </li>
         <li class="nav-item flex-fill">
             <button class="nav-link w-100 {{ $activeTab === 'form' ? 'active' : '' }}" wire:click="setTab('form')">
-                <i class="ri-user-add-line me-1"></i> إضافة / تعديل مدرب
+                <i class="ri-user-add-line me-1"></i> {{ __('إضافة / تعديل مدرب') }}
             </button>
         </li>
         @if ($activeTab === 'details' && $viewTrainer)
             <li class="nav-item flex-fill">
                 <button class="nav-link active w-100">
-                    <i class="ri-eye-line me-1"></i> تفاصيل المدرب
+                    <i class="ri-eye-line me-1"></i> {{ __('تفاصيل المدرب') }}
                 </button>
             </li>
         @endif
@@ -91,17 +91,17 @@
                 <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-2">
                     <div class="d-flex gap-2 align-items-center">
                         <i class="ri-user-star-line text-primary fs-5"></i>
-                        <h6 class="fw-bold mb-0 text-dark">سجلات المدربين</h6>
+                        <h6 class="fw-bold mb-0 text-dark">{{ __('سجلات المدربين') }}</h6>
                     </div>
                     <div class="d-flex gap-2">
                         <select wire:model.live="statusFilter" class="form-select form-select-sm">
-                            <option value="">كل الحالات</option>
-                            <option value="active">نشط</option>
-                            <option value="inactive">غير نشط</option>
-                            <option value="vacation">في إجازة</option>
+                            <option value="">{{ __('كل الحالات') }}</option>
+                            <option value="active">{{ __('نشط') }}</option>
+                            <option value="inactive">{{ __('غير نشط') }}</option>
+                            <option value="vacation">{{ __('في إجازة') }}</option>
                         </select>
                         <input type="text" wire:model.live.debounce.300ms="search"
-                            placeholder="ابحث بالاسم أو الهاتف..." class="form-control form-control-sm">
+                            placeholder="{{ __('ابحث بالاسم أو الهاتف...') }}" class="form-control form-control-sm">
                     </div>
                 </div>
                 <div class="card-body p-0">
@@ -110,13 +110,13 @@
                             <thead style="background:#F1F5F9;">
                                 <tr>
                                     <th class="px-3">#</th>
-                                    <th>الصورة</th>
-                                    <th>الاسم</th>
-                                    <th>التخصص</th>
-                                    <th>الخبرة</th>
-                                    <th>الفرع</th>
-                                    <th>الحالة</th>
-                                    <th class="text-center">إجراءات</th>
+                                    <th>{{ __('الصورة') }}</th>
+                                    <th>{{ __('الاسم') }}</th>
+                                    <th>{{ __('التخصص') }}</th>
+                                    <th>{{ __('الخبرة') }}</th>
+                                    <th>{{ __('الفرع') }}</th>
+                                    <th>{{ __('الحالة') }}</th>
+                                    <th class="text-center">{{ __('إجراءات') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -133,7 +133,7 @@
                                             <small class="text-muted">{{ $t->phone ?? '-' }}</small>
                                         </td>
                                         <td>{{ $t->specialization ?? '-' }}</td>
-                                        <td>{{ $t->experience_years ?? 0 }} سنة</td>
+                                        <td>{{ $t->experience_years ?? 0 }} {{ __('سنة') }}</td>
                                         <td>{{ $t->branch->name ?? '-' }}</td>
                                         <td>
                                             <span
@@ -152,7 +152,7 @@
                                                     class="btn btn-outline-primary"><i
                                                         class="ri-edit-line"></i></button>
                                                 <button wire:click="delete({{ $t->id }})"
-                                                    onclick="confirm('هل أنت متأكد من الحذف؟')||event.stopImmediatePropagation()"
+                                                    onclick="confirm('{{ __('هل أنت متأكد من الحذف؟') }}')||event.stopImmediatePropagation()"
                                                     class="btn btn-outline-danger"><i
                                                         class="ri-delete-bin-line"></i></button>
                                             </div>
@@ -162,7 +162,7 @@
                                     <tr>
                                         <td colspan="8" class="text-center py-3 text-muted">
                                             <i class="ri-user-unfollow-line fs-3 d-block mb-2"></i>
-                                            لا يوجد مدربين مسجلين
+                                            {{ __('لا يوجد مدربين مسجلين') }}
                                         </td>
                                     </tr>
                                 @endforelse
@@ -182,7 +182,7 @@
                 <div class="card-header text-white" style="background:linear-gradient(135deg,#F97316 0%,#EA580C 100%);">
                     <h6 class="mb-0 fw-bold">
                         <i class="ri-user-add-line me-1"></i>
-                        {{ $selected_id ? 'تعديل بيانات المدرب' : 'إضافة مدرب جديد' }}
+                        {{ $selected_id ? __('تعديل بيانات المدرب') : __('إضافة مدرب جديد') }}
                     </h6>
                 </div>
                 <div class="card-body">
@@ -190,7 +190,7 @@
 
                         {{-- الصورة --}}
                         <div class="col-12 text-center">
-                            <label class="form-label fw-semibold mb-2">الصورة الشخصية</label><br>
+                            <label class="form-label fw-semibold mb-2">{{ __('الصورة الشخصية') }}</label><br>
                             @if ($photo)
                                 <img src="{{ is_object($photo) ? $photo->temporaryUrl() : asset($photo) }}"
                                     width="100" height="100" class="rounded-circle border mb-2"
@@ -205,64 +205,64 @@
 
                         {{-- البيانات --}}
                         <div class="col-md-4">
-                            <label class="form-label">الاسم الأول</label>
+                            <label class="form-label">{{ __('الاسم الأول') }}</label>
                             <input type="text" wire:model="first_name" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">الاسم الأخير</label>
+                            <label class="form-label">{{ __('الاسم الأخير') }}</label>
                             <input type="text" wire:model="last_name" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">الجنس</label>
+                            <label class="form-label">{{ __('الجنس') }}</label>
                             <select wire:model="gender" class="form-select form-select-sm">
-                                <option value="">اختر</option>
-                                <option value="male">ذكر</option>
-                                <option value="female">أنثى</option>
+                                <option value="">{{ __('اختر') }}</option>
+                                <option value="male">{{ __('ذكر') }}</option>
+                                <option value="female">{{ __('أنثى') }}</option>
                             </select>
                         </div>
 
                         <div class="col-md-4">
-                            <label class="form-label">تاريخ الميلاد</label>
+                            <label class="form-label">{{ __('تاريخ الميلاد') }}</label>
                             <input type="date" wire:model="birthdate" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">الهاتف</label>
+                            <label class="form-label">{{ __('الهاتف') }}</label>
                             <input type="text" wire:model="phone" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-4">
-                            <label class="form-label">البريد الإلكتروني</label>
+                            <label class="form-label">{{ __('البريد الإلكتروني') }}</label>
                             <input type="email" wire:model="email" class="form-control form-control-sm">
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">التخصص</label>
+                            <label class="form-label">{{ __('التخصص') }}</label>
                             <input type="text" wire:model="specialization" class="form-control form-control-sm">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">سنوات الخبرة</label>
+                            <label class="form-label">{{ __('سنوات الخبرة') }}</label>
                             <input type="number" wire:model="experience_years" class="form-control form-control-sm">
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">الراتب الأساسي</label>
+                            <label class="form-label">{{ __('الراتب الأساسي') }}</label>
                             <input type="number" wire:model="salary" class="form-control form-control-sm"
                                 step="0.01">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">نسبة العمولة %</label>
+                            <label class="form-label">{{ __('نسبة العمولة %') }}</label>
                             <input type="number" wire:model="commission_rate" class="form-control form-control-sm"
                                 step="0.01">
                         </div>
 
                         <div class="col-12">
-                            <label class="form-label">نبذة عن المدرب</label>
+                            <label class="form-label">{{ __('نبذة عن المدرب') }}</label>
                             <textarea wire:model="bio" class="form-control form-control-sm" rows="2"></textarea>
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">الفرع</label>
+                            <label class="form-label">{{ __('الفرع') }}</label>
                             <select wire:model="branch_id" class="form-select form-select-sm">
-                                <option value="">اختر الفرع</option>
+                                <option value="">{{ __('اختر الفرع') }}</option>
                                 @foreach ($branches as $b)
                                     <option value="{{ $b->id }}">{{ $b->name }}</option>
                                 @endforeach
@@ -270,21 +270,21 @@
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">الحالة</label>
+                            <label class="form-label">{{ __('الحالة') }}</label>
                             <select wire:model="status" class="form-select form-select-sm">
-                                <option value="active">نشط</option>
-                                <option value="inactive">غير نشط</option>
-                                <option value="vacation">في إجازة</option>
+                                <option value="active">{{ __('نشط') }}</option>
+                                <option value="inactive">{{ __('غير نشط') }}</option>
+                                <option value="vacation">{{ __('في إجازة') }}</option>
                             </select>
                         </div>
 
                         <div class="col-12 text-end border-top pt-3">
                             <button type="submit" class="btn btn-success btn-sm px-4 rounded-pill">
-                                <i class="ri-save-line me-1"></i> حفظ
+                                <i class="ri-save-line me-1"></i> {{ __('حفظ') }}
                             </button>
                             <button type="button" class="btn btn-light btn-sm px-4 rounded-pill"
                                 wire:click="setTab('list')">
-                                <i class="ri-close-line me-1"></i> إلغاء
+                                <i class="ri-close-line me-1"></i> {{ __('إلغاء') }}
                             </button>
                         </div>
                     </form>
@@ -297,9 +297,9 @@
             <div class="card border-0 shadow-sm rounded-2">
                 <div class="card-header text-white d-flex justify-content-between align-items-center"
                     style="background:linear-gradient(135deg,#F97316 0%,#1E293B 100%);">
-                    <h6 class="mb-0 fw-bold"><i class="ri-eye-line me-1"></i>تفاصيل المدرب</h6>
+                    <h6 class="mb-0 fw-bold"><i class="ri-eye-line me-1"></i>{{ __('تفاصيل المدرب') }}</h6>
                     <button wire:click="setTab('list')" class="btn btn-sm btn-light rounded-pill">
-                        <i class="ri-close-line"></i> إغلاق
+                        <i class="ri-close-line"></i> {{ __('إغلاق') }}
                     </button>
                 </div>
                 <div class="card-body">
@@ -315,21 +315,21 @@
                         </div>
                         <div class="col-md-9">
                             <div class="row g-2">
-                                <div class="col-md-4"><small class="text-muted">الهاتف:</small> <br>
+                                <div class="col-md-4"><small class="text-muted">{{ __('الهاتف') }}:</small> <br>
                                     {{ $viewTrainer->phone }}</div>
-                                <div class="col-md-4"><small class="text-muted">البريد:</small> <br>
+                                <div class="col-md-4"><small class="text-muted">{{ __('البريد') }}:</small> <br>
                                     {{ $viewTrainer->email }}</div>
-                                <div class="col-md-4"><small class="text-muted">الفرع:</small> <br>
+                                <div class="col-md-4"><small class="text-muted">{{ __('الفرع') }}:</small> <br>
                                     {{ $viewTrainer->branch->name ?? '-' }}</div>
-                                <div class="col-md-4"><small class="text-muted">الراتب:</small> <br>
-                                    {{ number_format($viewTrainer->salary, 2) }} ج.م</div>
-                                <div class="col-md-4"><small class="text-muted">العمولة:</small> <br>
+                                <div class="col-md-4"><small class="text-muted">{{ __('الراتب') }}:</small> <br>
+                                    {{ number_format($viewTrainer->salary, 2) }} {{ __('ج.م') }}</div>
+                                <div class="col-md-4"><small class="text-muted">{{ __('العمولة') }}:</small> <br>
                                     {{ $viewTrainer->commission_rate }}%</div>
-                                <div class="col-md-4"><small class="text-muted">الخبرة:</small> <br>
-                                    {{ $viewTrainer->experience_years }} سنة</div>
+                                <div class="col-md-4"><small class="text-muted">{{ __('الخبرة') }}:</small> <br>
+                                    {{ $viewTrainer->experience_years }} {{ __('سنة') }}</div>
                                 <div class="col-12 mt-2">
-                                    <small class="text-muted d-block">نبذة:</small>
-                                    <p class="mb-0">{{ $viewTrainer->bio ?? 'لا توجد نبذة' }}</p>
+                                    <small class="text-muted d-block">{{ __('نبذة') }}:</small>
+                                    <p class="mb-0">{{ $viewTrainer->bio ?? __('لا توجد نبذة') }}</p>
                                 </div>
                             </div>
                         </div>
