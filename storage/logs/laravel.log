@@ -97564,3 +97564,45 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 #64 D:\\work\\neogym\\server.php(21): require_once('D:\\\\work\\\\neogym\\\\...')
 #65 {main}
 "} 
+[2026-12-02 00:54:58] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-f7c44452ee1ccd8c.php:114)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-f7c44452ee1ccd8c.php(71): class@anonymous->bootPest()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-f7c44452ee1ccd8c.php(294): class@anonymous->all()
+#2 {main}
+"} 
+[2026-12-02 00:54:59] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-c433ff6fd8dad7c9.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-c433ff6fd8dad7c9.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-c433ff6fd8dad7c9.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 00:54:59] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-d748e4cefbba2ed3.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-d748e4cefbba2ed3.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-d748e4cefbba2ed3.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 00:55:00] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-fdbe312807623b29.php:114)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-fdbe312807623b29.php(71): class@anonymous->bootPest()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-fdbe312807623b29.php(294): class@anonymous->all()
+#2 {main}
+"} 
+[2026-12-02 00:55:20] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-630fcd69f8e27610.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-630fcd69f8e27610.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-630fcd69f8e27610.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 00:55:21] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-cda5133cb603eff4.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-cda5133cb603eff4.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-cda5133cb603eff4.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 00:55:22] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-8f2c8414c31e5cfd.php:114)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-8f2c8414c31e5cfd.php(71): class@anonymous->bootPest()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-8f2c8414c31e5cfd.php(294): class@anonymous->all()
+#2 {main}
+"} 
