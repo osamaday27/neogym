@@ -98133,3 +98133,16 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 [2026-12-02 01:01:17] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:01:17] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:01:18] testing.INFO: IronDesk: expired 1 subscriptions  
+[2026-12-02 01:10:57] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-71426363859a04e8.php:114)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-71426363859a04e8.php(71): class@anonymous->bootPest()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-71426363859a04e8.php(294): class@anonymous->all()
+#2 {main}
+"} 
+[2026-12-02 01:10:57] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-51a29ba2e745d82c.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-51a29ba2e745d82c.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-51a29ba2e745d82c.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 01:11:01] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
