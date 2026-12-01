@@ -82,10 +82,7 @@
                                         <td>{{ number_format($p->price_per_session, 2) }}</td>
                                         <td class="fw-bold text-success">{{ number_format($p->total_price, 2) }}</td>
                                         <td>
-                                            <span
-                                                class="badge rounded-pill {{ $p->status == 'active' ? 'bg-success' : 'bg-secondary' }}">
-                                                {{ $p->status == 'active' ? 'نشطة' : 'غير نشطة' }}
-                                            </span>
+                                            <x-irondesk.status-badge :status="$p->status" :label="$p->status == 'active' ? 'نشطة' : 'غير نشطة'" />
                                         </td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm">

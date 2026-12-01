@@ -161,16 +161,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @php
-                                        $status = $record->payment_status ?? 'unpaid';
-                                        $badgeColor = match ($status) {
-                                            'paid' => 'success',
-                                            'partial' => 'warning',
-                                            'unpaid' => 'danger',
-                                            default => 'secondary',
-                                        };
-                                    @endphp
-                                    <span class="badge bg-{{ $badgeColor }}">{{ __($status) }}</span>
+                                    <x-irondesk.status-badge :status="$record->payment_status ?? 'unpaid'" />
                                 </td>
                                 <td>{{ number_format($record->total ?? ($record->price ?? 0), 2) }}</td>
                                 <td>{{ $record->created_at ? \Carbon\Carbon::parse($record->created_at)->format('Y-m-d') : '-' }}

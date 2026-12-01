@@ -127,10 +127,7 @@
                                 : '<i class="ri-close-circle-line text-danger"></i>' !!}</td>
                             <td>{{ $coupon->used_count }} / {{ $coupon->usage_limit ?? 'غير محدود' }}</td>
                             <td>
-                                <span
-                                    class="badge bg-{{ $coupon->status == 'active' ? 'success' : ($coupon->status == 'expired' ? 'danger' : 'secondary') }}">
-                                    {{ $coupon->status }}
-                                </span>
+                                <x-irondesk.status-badge :status="$coupon->status" />
                             </td>
                             <td>
                                 <button class="btn btn-sm btn-outline-primary"

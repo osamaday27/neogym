@@ -104,10 +104,7 @@
                                     <div class="row g-2">
                                         <div class="col-6">
                                             <small class="text-muted d-block">الحالة:</small>
-                                            <span
-                                                class="badge {{ $selectedMember->status == 'active' ? 'bg-success' : 'bg-danger' }}">
-                                                {{ $selectedMember->status == 'active' ? 'نشط' : 'غير نشط' }}
-                                            </span>
+                                            <x-irondesk.status-badge :status="$selectedMember->status" :label="$selectedMember->status == 'active' ? 'نشط' : 'غير نشط'" />
                                         </div>
                                         @if ($selectedMember->email)
                                             <div class="col-6">

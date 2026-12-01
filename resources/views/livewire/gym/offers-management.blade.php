@@ -71,9 +71,7 @@
                                 <td>{{ $offer->start_date }}</td>
                                 <td>{{ $offer->end_date }}</td>
                                 <td>
-                                    <span class="badge bg-{{ $offer->status == 'active' ? 'success' : ($offer->status == 'inactive' ? 'secondary' : 'danger') }}">
-                                        {{ $offer->status }}
-                                    </span>
+                                    <x-irondesk.status-badge :status="$offer->status" />
                                 </td>
                                 <td>
                                     <button class="btn btn-sm btn-primary" wire:click="edit({{ $offer->id }})"><i class="ri-edit-2-line"></i></button>

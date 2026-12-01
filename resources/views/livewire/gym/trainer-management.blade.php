@@ -311,7 +311,7 @@
                             <h6 class="fw-bold mb-0">{{ $viewTrainer->first_name }} {{ $viewTrainer->last_name }}
                             </h6>
                             <small class="text-muted d-block">{{ $viewTrainer->specialization }}</small>
-                            <span class="badge bg-success mt-2">{{ $viewTrainer->status }}</span>
+                            <x-irondesk.status-badge class="mt-2" :status="$viewTrainer->status" />
                         </div>
                         <div class="col-md-9">
                             <div class="row g-2">

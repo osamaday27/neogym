@@ -120,10 +120,7 @@
                                         <td>{{ number_format($p->price, 2) }} جنيه</td>
                                         <td>{{ $p->notify_before_end }} يوم</td>
                                         <td>
-                                            <span
-                                                class="badge rounded-pill {{ $p->status == 'active' ? 'bg-success' : 'bg-secondary' }}">
-                                                {{ $p->status == 'active' ? 'نشطة' : 'متوقفة' }}
-                                            </span>
+                                            <x-irondesk.status-badge :status="$p->status" :label="$p->status == 'active' ? 'نشطة' : 'متوقفة'" />
                                         </td>
                                         <td class="text-center">
                                             <button wire:click="edit({{ $p->id }})"
