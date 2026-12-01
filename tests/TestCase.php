@@ -39,7 +39,7 @@ abstract class TestCase extends BaseTestCase
             'email' => uniqid().'@irondesk.test',
             'password' => Hash::make('secret-pass'),
             'Status' => 'Enabled',
-            'roles_name' => json_encode([]),
+            'roles_name' => [],
             'email_verified_at' => now(),
         ], $attributes));
 

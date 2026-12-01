@@ -19,15 +19,26 @@ class AuthServiceProvider extends ServiceProvider
         $this->registerPolicies();
 
         // Super-admins bypass every ability. Checks the Spatie role and the legacy
-        // users.roles_name JSON column so an admin is never locked out by a missing pivot row.
+        // users.roles_name column so an admin is never locked out by a missing pivot row.
         Gate::before(function ($user) {
             if (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(GymPermissions::SUPER_ROLES)) {
                 return true;
             }
 
-            $legacy = array_map('strtolower', (array) ($user->roles_name ?? []));
+            $supers = array_map('strtolower', GymPermissions::SUPER_ROLES);
 
-            return array_intersect($legacy, array_map('strtolower', GymPermissions::SUPER_ROLES)) ? true : null;
+            return array_intersect(self::legacyRoles($user->roles_name ?? null), $supers) ? true : null;
         });
+    }
+
+    /** Normalises roles_name whether stored as array, JSON, or double-encoded JSON. */
+    private static function legacyRoles(mixed $value): array
+    {
+        for ($i = 0; is_string($value) && $i < 3; $i++) {
+            $decoded = json_decode($value, true);
+            $value = $decoded ?? [$value];
+        }
+
+        return array_map('strtolower', array_filter((array) $value, 'is_string'));
     }
 }

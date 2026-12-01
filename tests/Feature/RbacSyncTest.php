@@ -22,7 +22,7 @@ class RbacSyncTest extends TestCase
     {
         return User::forceCreate(array_merge([
             'name' => 'U', 'email' => uniqid().'@t.test', 'password' => Hash::make('x'),
-            'Status' => 'Enabled', 'roles_name' => json_encode([]), 'email_verified_at' => now(),
+            'Status' => 'Enabled', 'roles_name' => [], 'email_verified_at' => now(),
         ], $attrs));
     }
 
@@ -52,7 +52,7 @@ class RbacSyncTest extends TestCase
 
     public function test_legacy_roles_name_admin_bypasses_gates_without_spatie_pivot(): void
     {
-        $legacy = $this->bareUser(['roles_name' => json_encode(['admin'])]);
+        $legacy = $this->bareUser(['roles_name' => ['admin']]);
 
         foreach (['/dashbord', '/settings', '/classes'] as $uri) {
             $this->actingAs($legacy)->get($uri)->assertOk();
