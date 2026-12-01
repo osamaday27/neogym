@@ -6,8 +6,6 @@
 <link href="{{ asset('assets/css/dataTables.bootstrap5.min.css') }}" rel="stylesheet" />
 <link href="{{ asset('assets/css/responsive.bootstrap.min.css') }}" rel="stylesheet" />
 <link rel="stylesheet" href="{{ asset('css/prescription-styles.css') }}">
-<!-- Layout config Js -->
-<script src="{{ asset('assets/js/layout.js') }}"></script>
 
 <!-- Bootstrap Css -->
 <!-- Icons Css -->

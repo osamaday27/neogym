@@ -23,8 +23,6 @@
        <script src="{{asset('assets/js/datatable/jszip.min.js')}}"></script>
        <script src="{{asset('assets/js/pages/datatables.init.js')}}"></script>
     
-    <!--jquery cdn-->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
     <!--select2 cdn-->
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="{{asset('assets/js/pages/select2.init.js')}}"></script>
@@ -34,10 +32,6 @@
     <!-- Swiper Js -->
     <script src="{{asset('assets/libs/swiper/swiper-bundle.min.js')}}"></script>
 
-    <!-- CRM js -->
-    <script src="{{asset('assets/js/pages/dashboard-ecommerce.init.js')}}"></script>
-    <script src="{{asset('assets/js/pages/dashboard-crypto.init.js')}}"></script>
     <!-- prismjs plugin -->
-    <script src="{{asset('assets/js/app.js')}}"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
