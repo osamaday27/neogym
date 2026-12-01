@@ -27,7 +27,8 @@ final class GymPermissions
 
     /** Dashboard tab key => required permission. */
     public const TABS = [
-        'overview' => self::ATTENDANCE,
+        'overview' => self::DASHBOARD,
+        'checkin' => self::ATTENDANCE,
         'members' => self::MEMBERS,
         'sales' => self::FINANCE,
         'subscriptions' => self::SUBSCRIPTIONS,

@@ -98182,3 +98182,17 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 [2026-12-02 01:11:33] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:11:33] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:11:35] testing.INFO: IronDesk: expired 1 subscriptions  
+[2026-12-02 01:11:58] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:03] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:06] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:08] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:12] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:15] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:17] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:24] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:43] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:12:47] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:13:24] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:13:26] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:13:29] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:13:50] local.INFO: ✅ Global QuickCheckIn Component Mounted  
