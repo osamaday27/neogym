@@ -2,7 +2,10 @@
     "name": "laravel/laravel",
     "type": "project",
     "description": "The Laravel Framework.",
-    "keywords": ["framework", "laravel"],
+    "keywords": [
+        "framework",
+        "laravel"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.0.2",
@@ -43,13 +46,9 @@
     },
     "autoload": {
         "psr-4": {
-
             "App\\": "app/",
-        
             "Database\\Factories\\": "database/factories/",
-
             "Database\\Seeders\\": "database/seeders/"
-        
         }
     },
     "scripts": {
@@ -81,5 +80,10 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    }
 }
