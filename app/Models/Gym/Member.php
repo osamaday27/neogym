@@ -27,7 +27,10 @@ class member extends Model
     static::creating(function ($model) {
         if (empty($model->code)) {
             // ✅ توليد رقم عشوائي مكون من 10 أرقام فقط
-            $model->code = str_pad(mt_rand(0, 9999999999), 10, '0', STR_PAD_LEFT);
+            do {
+                $code = str_pad((string) random_int(0, 9999999999), 10, '0', STR_PAD_LEFT);
+            } while (static::withTrashed()->where('code', $code)->exists());
+            $model->code = $code;
         }
 
         if (empty($model->status)) {
