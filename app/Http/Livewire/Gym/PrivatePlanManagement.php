@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Auth;
 
 class PrivatePlanManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';

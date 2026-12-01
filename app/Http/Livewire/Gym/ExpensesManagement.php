@@ -8,6 +8,10 @@ use App\Models\Gym\Expense;
 
 class ExpensesManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::FINANCE;
+
     use WithPagination;
 
     protected $paginationTheme = 'bootstrap';

@@ -8,6 +8,10 @@ use App\Models\Gym\Trainer;
 
 class ClassCreate extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     public $name;
     public $trainer_id;
     public $room;

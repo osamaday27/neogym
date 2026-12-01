@@ -14,6 +14,10 @@ use App\Models\Gym\MembershipPlan;
 
 class MembersIndex extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::MEMBERS;
+
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
 

@@ -10,6 +10,10 @@ use Carbon\Carbon;
 
 class ManagePrivatePlanSales extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     use WithPagination;
 
     // 🔍 البحث والتصفية
@@ -397,13 +401,12 @@ class ManagePrivatePlanSales extends Component
 
             // تسجيل الدفعة
             Payment::create([
-                'private_plan_sale_id' => $this->selectedSale->id,
                 'member_id' => $this->selectedSale->member_id,
                 'amount' => $this->payment_amount,
-                'payment_method' => $this->payment_method,
-                'payment_date' => now(),
-                'note' => $this->payment_note,
-                'received_by' => Auth::id()
+                'method' => $this->payment_method,
+                'date' => now()->toDateString(),
+                'notes' => trim('PT sale #'.$this->selectedSale->id.' '.($this->payment_note ?? '')),
+                'user_id' => Auth::id(),
             ]);
 
             // تحديث الاشتراك

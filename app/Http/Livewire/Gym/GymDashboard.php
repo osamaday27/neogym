@@ -2,72 +2,76 @@
 
 namespace App\Http\Livewire\Gym;
 
-use Livewire\Component;
+use App\Models\Gym\Attendance;
+use App\Models\Gym\GymClass;
 use App\Models\Gym\Member;
-use App\Models\Gym\Subscription;
+use App\Models\Gym\Payment;
+use App\Support\GymPermissions;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Component;
 
 class GymDashboard extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = GymPermissions::DASHBOARD;
+
     public $activeTab = 'overview';
     public $stats = [];
     public $componentKey = 'overview-1';
 
-    // ✅ لتفعيل الباركود من أي مكان
     protected $listeners = [
-        'globalBarcodeScanned' => 'handleGlobalBarcode'
+        'globalBarcodeScanned' => 'handleGlobalBarcode',
     ];
 
     public function mount()
     {
+        $allowed = $this->allowedTabs();
+        $this->activeTab = $allowed[0] ?? null;
+        $this->componentKey = $this->activeTab.'-1';
         $this->loadStats();
     }
 
-    /**
-     * ✅ التعامل مع تغيير التبويبات
-     */
+    /** Tabs the current user may open (keys of GymPermissions::TABS). */
+    public function allowedTabs(): array
+    {
+        $user = Auth::user();
+
+        return array_keys(array_filter(GymPermissions::TABS, fn ($permission) => $user->can($permission)));
+    }
+
     public function changeTab($tab)
     {
         if ($this->activeTab === $tab) {
             return;
         }
 
+        abort_unless(in_array($tab, $this->allowedTabs(), true), 403);
+
         $this->activeTab = $tab;
-        $this->componentKey = $tab . '-' . uniqid();
+        $this->componentKey = $tab.'-'.uniqid();
 
-        // إرسال الحدث للواجهة الأمامية (JS)
-        $this->dispatchBrowserEvent('tab-changed', [
-            'tab' => $tab,
-            'timestamp' => now()->timestamp
-        ]);
-
-        // إرسال حدث إلى Livewire frontend listeners
+        $this->dispatchBrowserEvent('tab-changed', ['tab' => $tab, 'timestamp' => now()->timestamp]);
         $this->emit('tabChanged', $tab);
     }
 
-    /**
-     * 📊 تحميل الإحصائيات العامة للوحة التحكم
-     */
     public function loadStats()
     {
         $this->stats = [
             'active_members' => Member::where('status', 'active')->count(),
-            'today_checkins' => rand(0, 30),
-            'month_revenue' => 15000,
-            'classes_today' => rand(1, 5),
+            'today_checkins' => Attendance::whereBetween('checkin_at', [today()->startOfDay(), today()->endOfDay()])->count(),
+            'month_revenue' => (float) Payment::whereBetween('date', [today()->startOfMonth()->toDateString(), today()->endOfMonth()->toDateString()])->sum('amount'),
+            'classes_today' => GymClass::where('weekday', today()->englishDayOfWeek)->count(),
         ];
     }
 
-    /**
-     * ✅ استقبال الباركود من أي تاب (لو استخدم مستقبلاً)
-     */
     public function handleGlobalBarcode($code)
     {
-        // هنا فقط نرسل الكود إلى الكومبوننت المخفي QuickCheckIn
         $this->emitTo('gym.quick-check-in', 'handleGlobalBarcode', $code);
     }
 
     public function render()
     {
-        return view('livewire.gym.gym-dashboard');
+        return view('livewire.gym.gym-dashboard', ['allowedTabs' => $this->allowedTabs()]);
     }
 }

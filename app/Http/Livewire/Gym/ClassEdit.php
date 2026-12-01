@@ -8,6 +8,10 @@ use App\Models\Gym\Trainer;
 
 class ClassEdit extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     // هنسيبها بدون type علشان ما يحصلش TypeError مع null
     public $class_id;
 

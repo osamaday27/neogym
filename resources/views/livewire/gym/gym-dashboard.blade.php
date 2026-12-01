@@ -45,7 +45,7 @@
             ];
         @endphp
 
-        @foreach ($tabs as $key => $tab)
+        @foreach (array_intersect_key($tabs, array_flip($allowedTabs)) as $key => $tab)
             <li class="nav-item">
                 <button class="nav-link {{ $activeTab === $key ? 'active disabled-tab' : '' }}"
                     wire:click="changeTab('{{ $key }}')" @if ($activeTab === $key) disabled @endif>
@@ -58,11 +58,17 @@
     {{-- ✅ QuickCheckIn مخفي دائماً - للباركود العام --}}
     <div
         style="position: fixed; left: -10000px; opacity: 0; pointer-events: none; width: 1px; height: 1px; overflow: hidden;">
+        @can(\App\Support\GymPermissions::ATTENDANCE)
         @livewire('gym.quick-check-in', ['isGlobal' => true], key('global-barcode-handler'))
+        @endcan
     </div>
 
     {{-- المحتوى --}}
     <div class="tab-content">
+        @if (! $activeTab)
+            <x-irondesk.empty-state icon="lock" title="{{ __('No modules assigned') }}"
+                text="{{ __('Ask an administrator to grant you access to a module.') }}" />
+        @endif
         @switch($activeTab)
             @case('overview')
                 <div id="overview-display">

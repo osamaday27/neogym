@@ -11,6 +11,10 @@ use App\Traits\web\file_storage;
 
 class TrainerManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     use WithPagination, WithFileUploads, file_storage;
 
     protected $paginationTheme = 'bootstrap';

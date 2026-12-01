@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\DB;
 
 class SalesManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::FINANCE;
+
     public $innerTab = 'subscriptions';
     public $salesRecords = [];
     public $salesFilter = [
@@ -45,7 +49,7 @@ class SalesManagement extends Component
             // ✅ تم التصحيح هنا
             case 'subscriptions':
                 $this->salesRecords = DB::table('member_subscriptions')
-                    ->leftJoin('users', 'users.id', '=', 'member_subscriptions.member_id')
+                    ->leftJoin('users', 'users.id', '=', 'member_subscriptions.user_id')
                     ->select(
                         'member_subscriptions.id',
                         'member_subscriptions.member_id',
@@ -65,11 +69,12 @@ class SalesManagement extends Component
                         $q->whereDate('member_subscriptions.created_at', '<=', $this->salesFilter['to_date']);
                     })
                     ->orderBy('member_subscriptions.created_at', 'desc')
+                    ->limit(500)
                     ->get();
                 break;
 
             case 'privateplan':
-                $this->salesRecords = PrivatePlan::with('trainer', 'creator')->latest()->get();
+                $this->salesRecords = PrivatePlan::with('trainer', 'creator')->latest()->limit(500)->get();
                 break;
 
             case 'classes':
@@ -82,9 +87,10 @@ class SalesManagement extends Component
 
             case 'payments':
                 $this->salesRecords = DB::table('payments')
-                    ->leftJoin('users', 'users.id', '=', 'payments.member_id')
+                    ->leftJoin('users', 'users.id', '=', 'payments.user_id')
                     ->select('payments.*', 'users.name as sales_person')
-                    ->latest()
+                    ->latest('payments.created_at')
+                    ->limit(500)
                     ->get();
                 break;
         }

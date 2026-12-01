@@ -13,6 +13,10 @@ use Livewire\Component;
 
 class ReportCenter extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::REPORTS;
+
     // نوع الفترة: today | week | month | custom
     public string $period = 'month';
 

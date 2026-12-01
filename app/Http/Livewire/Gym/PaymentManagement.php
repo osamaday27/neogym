@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\Auth;
 
 class PaymentManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::FINANCE;
+
     use WithPagination;
 
     // ===== فلاتر البحث =====

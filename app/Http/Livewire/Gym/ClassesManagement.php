@@ -10,6 +10,10 @@ use App\Models\Gym\Trainer;
 
 class ClassesManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     use WithPagination;
 
     // ===== فلاتر الجدول =====

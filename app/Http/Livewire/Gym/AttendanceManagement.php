@@ -9,6 +9,10 @@ use App\Models\Gym\Member; // عدّل المسار لو موديل العضو �
 
 class AttendanceManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::ATTENDANCE;
+
     use WithPagination;
 
     // ===== فلاتر البحث =====

@@ -9,6 +9,10 @@ use Illuminate\Support\Facades\Auth;
 
 class OffersManagement extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::SUBSCRIPTIONS;
+
     use WithPagination;
     protected $paginationTheme = 'bootstrap';
 

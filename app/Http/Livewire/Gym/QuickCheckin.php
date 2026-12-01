@@ -8,9 +8,15 @@ use App\Models\Gym\MemberSubscription;
 use App\Models\Gym\Attendance;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
+use App\Services\Gym\AttendanceService;
+use App\Services\Gym\CheckInResult;
 
 class QuickCheckIn extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::ATTENDANCE;
+
     public $member_code = '';
     public $member = null;
     public $stats = [];
@@ -45,94 +51,39 @@ class QuickCheckIn extends Component
         }
     }
 
-    public function searchMember()
+    public function searchMember(AttendanceService $attendance)
     {
-        if (empty($this->member_code)) {
+        if (trim((string) $this->member_code) === '') {
             return $this->showOnce('⚠️ يرجى إدخال كود العضو', 'warning');
         }
 
-        $code = strtoupper(trim($this->member_code));
-        Log::info('🔍 Searching for member: ' . $code . ' | isGlobal: ' . ($this->isGlobal ? 'true' : 'false'));
-        
-        $member = Member::where('code', $code)->first();
+        $result = $attendance->checkIn($this->member_code, 'barcode');
+        $this->member_code = '';
 
-        if (!$member) {
-            $this->showOnce('⚠️ العضو غير موجود في النظام', 'warning');
-            $this->member_code = '';
-            return;
+        if ($result->member) {
+            $this->loadMemberData($result->member, $result->subscription);
         }
 
-        $subscription = MemberSubscription::where('member_id', $member->id)
-            ->where('status', 'active')
-            ->where('end_date', '>=', Carbon::today())
-            ->latest()
-            ->first();
+        [$message, $type] = match ($result->status) {
+            CheckInResult::OK => ['✅ تم تسجيل الحضور بنجاح لـ '.$result->member->full_name, 'success'],
+            CheckInResult::NOT_FOUND => ['⚠️ العضو غير موجود في النظام', 'warning'],
+            CheckInResult::MEMBER_BLOCKED => ['⛔ حساب العضو موقوف — راجع الإدارة', 'error'],
+            CheckInResult::FROZEN => ['❄️ اشتراك العضو مجمد حالياً', 'error'],
+            CheckInResult::NO_SUBSCRIPTION => ['⛔ لا يوجد اشتراك ساري لهذا العضو', 'error'],
+            CheckInResult::ALREADY_CHECKED_IN => ['ℹ️ العضو سجل حضوره اليوم الساعة '.$result->attendance->checkin_at->format('h:i A'), 'info'],
+        };
 
-        if (!$subscription) {
-            $this->showOnce('⛔ لا يوجد اشتراك ساري لهذا العضو', 'error');
-            // ✅ نعرض بيانات العضو دائماً
-            $this->loadMemberData($member, null);
-            $this->member_code = '';
-            
-            // ✅ لو في Global component، أرسل البيانات للكومبوننت الظاهر
-            if ($this->isGlobal) {
-                $this->emitTo('gym.quick-check-in', 'memberDataLoaded', [
-                    'member' => $this->member
-                ]);
-            }
-            return;
-        }
+        $this->showOnce($message, $type);
 
-        $todayAttendance = Attendance::where('member_id', $member->id)
-            ->whereDate('checkin_at', Carbon::today())
-            ->first();
-
-        if ($todayAttendance) {
-            $time = $todayAttendance->checkin_at->format('h:i A');
-            $this->showOnce("ℹ️ العضو سجل حضوره اليوم الساعة {$time}", 'info');
-            // ✅ نعرض بيانات العضو دائماً
-            $this->loadMemberData($member, $subscription);
-            $this->member_code = '';
-            
-            // ✅ لو في Global component، أرسل البيانات للكومبوننت الظاهر
-            if ($this->isGlobal) {
-                $this->emitTo('gym.quick-check-in', 'memberDataLoaded', [
-                    'member' => $this->member
-                ]);
-            }
-            return;
-        }
-
-        try {
-            Attendance::create([
-                'member_id' => $member->id,
-                'checkin_at' => Carbon::now(),
-                'source' => 'barcode',
-            ]);
-
-            // ✅ نعرض بيانات العضو دائماً
-            $this->loadMemberData($member, $subscription);
-            
-            $this->showOnce('✅ تم تسجيل الحضور بنجاح لـ ' . $member->first_name . ' ' . $member->last_name, 'success');
+        if ($result->successful()) {
             $this->loadStats();
-            $this->member_code = '';
             $this->emit('attendanceRecorded');
-            
-            // ✅ لو في Global component، أرسل البيانات للكومبوننت الظاهر
-            if ($this->isGlobal) {
-                $this->emitTo('gym.quick-check-in', 'memberDataLoaded', [
-                    'member' => $this->member
-                ]);
-            }
-            
-            Log::info('✅ Attendance recorded for: ' . $member->code);
+        }
 
-        } catch (\Exception $e) {
-            $this->showOnce('❌ حدث خطأ أثناء تسجيل الحضور', 'error');
-            Log::error('Attendance Error: ' . $e->getMessage());
+        if ($this->isGlobal && $result->member) {
+            $this->emitTo('gym.quick-check-in', 'memberDataLoaded', ['member' => $this->member]);
         }
     }
-
     private function loadMemberData($member, $subscription)
     {
         $daysLeft = 0;
@@ -172,7 +123,7 @@ class QuickCheckIn extends Component
             'end_date' => $subscription ? Carbon::parse($subscription->end_date)->format('Y-m-d') : '-',
             'days_left' => $daysLeft,
             'subscription_status' => $subscriptionStatus,
-            'trainer' => $subscription && isset($subscription->trainer) ? $subscription->trainer->name : 'لا يوجد',
+            'trainer' => $subscription && $subscription->trainer ? trim($subscription->trainer->first_name.' '.$subscription->trainer->last_name) : 'لا يوجد',
             'phone' => $member->phone ?? '-',
             'last_visit' => $lastVisit ? $lastVisit->checkin_at->format('Y-m-d h:i A') : 'لا توجد زيارات سابقة',
         ];
@@ -208,7 +159,7 @@ class QuickCheckIn extends Component
         
         try {
             $this->stats = [
-                'today' => Attendance::whereDate('checkin_at', $today)->count(),
+                'today' => Attendance::whereBetween('checkin_at', [$today->copy()->startOfDay(), $today->copy()->endOfDay()])->count(),
                 'active_members' => Member::where('status', 'active')->count(),
                 'active_subscriptions' => MemberSubscription::where('status', 'active')
                     ->where('end_date', '>=', $today)
@@ -249,7 +200,7 @@ class QuickCheckIn extends Component
             HTML;
         }
         
-        $recentAttendances = Attendance::with('member:id,first_name,last_name,code,photo,phone,status,gender,balance_due')
+        $recentAttendances = Attendance::with('member:id,first_name,last_name,code,photo,phone,status,gender')
             ->latest('checkin_at')
             ->take(8)
             ->get();

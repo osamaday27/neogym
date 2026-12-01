@@ -9,6 +9,10 @@ use Illuminate\Support\Str;
 
 class Coupons extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::SUBSCRIPTIONS;
+
     public $coupons;
     public $code, $name, $discount_type = 'percentage', $discount_value = 0;
     public $min_amount, $usage_limit, $usage_per_user = 1;

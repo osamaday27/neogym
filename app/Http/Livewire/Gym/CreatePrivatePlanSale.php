@@ -12,6 +12,10 @@ use Carbon\Carbon;
 
 class CreatePrivatePlanSale extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::TRAINERS;
+
     public $member_id, $plan_id, $trainer_id, $sales_user_id;
     public $price = 0, $discount = 0, $total = 0, $paid_amount = 0, $remaining_amount = 0;
     public $payment_status = 'unpaid', $payment_method = 'cash';

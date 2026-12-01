@@ -9,9 +9,16 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use App\Services\Gym\LookupCache;
+use App\Services\Gym\SubscriptionService;
 
 class CreateSubscriptionSale extends Component
 {
+    use \App\Http\Livewire\Concerns\AuthorizesGymAccess;
+
+    public const PERMISSION = \App\Support\GymPermissions::SUBSCRIPTIONS;
+
     public $member_id, $plan_id, $trainer_id, $offer_id, $sales_user_id;
     public $price = 0,
         $discount = 0,
@@ -275,88 +282,40 @@ class CreateSubscriptionSale extends Component
             'message' => '✅ تم تأكيد تمديد الاشتراك، يمكنك الآن حفظ العملية.',
         ]);
     }
-public function save()
+public function save(SubscriptionService $service)
 {
+    $this->validate();
+
     try {
-        $this->validate();
-
-        DB::beginTransaction();
-
-        $subscription = MemberSubscription::create([
+        // Totals, discounts and payment status are recomputed server-side from the plan/offer/coupon;
+        // client-side values on this component are display-only and never persisted.
+        $invoice = $service->sell([
             'member_id' => $this->member_id,
             'plan_id' => $this->plan_id,
-            'trainer_id' => $this->trainer_id,
+            'trainer_id' => $this->trainer_id ?: null,
+            'offer_id' => $this->offer_id ?: null,
+            'coupon_code' => $this->appliedCoupon ? $this->coupon_code : null,
             'start_date' => $this->start_date,
-            'end_date' => $this->end_date,
-            'price' => $this->price,
-            'discount' => $this->discount,
-            'total' => $this->total,
-            'paid_amount' => $this->paid_amount,
-            'remaining_amount' => $this->remaining_amount,
-            'payment_status' => $this->payment_status,
+            'payments' => $this->enableMultiplePayments ? $this->payments : [],
+            'paid_amount' => (float) $this->paid_amount,
             'payment_method' => $this->payment_method,
-            'status' => $this->status,
-            'auto_renew' => $this->auto_renew,
+            'auto_renew' => (bool) $this->auto_renew,
             'notes' => $this->notes,
-            'user_id' => $this->sales_user_id,
-        ]);
-
-        $invoice = SalesTransaction::create([
-            'subscription_id' => $subscription->id,
-            'member_id' => $this->member_id,
-            'offer_id' => $this->offer_id,
-            'sales_user_id' => $this->sales_user_id,
-            'total' => $this->total,
-            'paid_amount' => $this->paid_amount,
-            'remaining_amount' => $this->remaining_amount,
-            'payment_status' => $this->payment_status,
-            'payment_method' => $this->payment_method,
-            'discount_value' => $this->discount,
-            'coupon_code' => $this->coupon_code,
-            'coupon_discount' => $this->coupon_discount,
-            'invoice_number' => 'INV-' . date('Ymd') . '-' . strtoupper(Str::random(6)),
-            'notes' => $this->notes,
-            'type' => 'new',
-        ]);
-
-        if ($this->appliedCoupon) {
-            DB::table('gym_coupon_usages')->insert([
-                'coupon_id' => $this->appliedCoupon->id,
-                'member_id' => $this->member_id,
-                'transaction_id' => $invoice->id,
-                'discount_amount' => $this->coupon_discount,
-                'applied_at' => now(),
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
-
-            Coupon::where('id', $this->appliedCoupon->id)->increment('used_count');
-        }
-
-        DB::commit();
+        ], Auth::id());
 
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'success',
-            'message' => '✅ تم حفظ الاشتراك والفاتورة بنجاح، جاري فتح الفاتورة...'
+            'message' => '✅ تم حفظ الاشتراك والفاتورة بنجاح، جاري فتح الفاتورة...',
         ]);
-
-        // ✅ افتح الفاتورة في نافذة جديدة
-        $invoiceUrl = route('gym.invoice.print', ['id' => $invoice->id]);
-        $this->dispatchBrowserEvent('open-new-window', ['url' => $invoiceUrl]);
-
-        // ✅ نظّف الشاشة بعد الحفظ
+        $this->dispatchBrowserEvent('open-new-window', ['url' => route('gym.invoice.print', ['id' => $invoice->id])]);
         $this->resetForm();
-
-    } catch (\Exception $e) {
-        DB::rollBack();
-        Log::error('Error saving subscription', [
-            'error' => $e->getMessage(),
-            'trace' => $e->getTraceAsString(),
-        ]);
-
+    } catch (ValidationException $e) {
+        throw $e;
+    } catch (\Throwable $e) {
+        Log::error('Error saving subscription', ['error' => $e->getMessage()]);
         $this->dispatchBrowserEvent('show-toast', [
             'type' => 'error',
-            'message' => 'حدث خطأ: ' . $e->getMessage(),
+            'message' => 'حدث خطأ أثناء حفظ الاشتراك. برجاء المحاولة مرة أخرى.',
         ]);
     }
 }
@@ -422,10 +381,10 @@ public function resetForm()
     public function render()
     {
         return view('livewire.gym.create-subscription-sale', [
-            'plans' => SubscriptionPlan::where('status', 'active')->get(),
-            'trainers' => Trainer::where('status', 'active')->get(),
-            'offers' => Offer::where('status', 'active')->get(),
-            'salesUsers' => \App\User::all(),
+            'plans' => LookupCache::activePlans(),
+            'trainers' => LookupCache::activeTrainers(),
+            'offers' => LookupCache::activeOffers(),
+            'salesUsers' => LookupCache::staff(),
         ]);
     }
 }
