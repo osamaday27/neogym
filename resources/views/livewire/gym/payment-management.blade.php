@@ -259,9 +259,7 @@
                         </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center text-muted py-3">
-                                    {{ __('gym_trans.no_payments_found') }}
-                                </td>
+                                <td colspan="8" class="p-0"><x-irondesk.empty-state icon="money" title="{{ __('gym_trans.no_payments_found') }}" /></td>
                             </tr>
                         @endforelse
                     </tbody>

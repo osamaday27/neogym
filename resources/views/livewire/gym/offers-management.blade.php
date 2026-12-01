@@ -79,7 +79,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="8" class="text-muted">لا توجد عروض</td></tr>
+                            <tr><td colspan="8" class="p-0"><x-irondesk.empty-state icon="ri-price-tag-3-line" title="لا توجد عروض" /></td></tr>
                         @endforelse
                     </tbody>
                 </table>

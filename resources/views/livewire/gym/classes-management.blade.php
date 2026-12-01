@@ -322,9 +322,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="text-center text-muted py-3">
-                                {{ __('gym_trans.no_classes_found') }}
-                            </td>
+                            <td colspan="9" class="p-0"><x-irondesk.empty-state icon="calendar" title="{{ __('gym_trans.no_classes_found') }}" /></td>
                         </tr>
                     @endforelse
                 </tbody>

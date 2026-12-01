@@ -139,7 +139,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="text-muted">لا توجد كوبونات حالياً</td>
+                            <td colspan="8" class="p-0"><x-irondesk.empty-state icon="ri-ticket-2-line" title="لا توجد كوبونات حالياً" /></td>
                         </tr>
                     @endforelse
                 </tbody>

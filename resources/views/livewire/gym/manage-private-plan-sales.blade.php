@@ -194,24 +194,10 @@
                             <td class="text-success">{{ number_format($sale->paid_amount, 2) }} ج</td>
                             <td class="text-danger">{{ number_format($sale->remaining_amount, 2) }} ج</td>
                             <td>
-                                @if($sale->payment_status == 'paid')
-                                    <span class="badge bg-success">✅ مدفوع كاملاً</span>
-                                @elseif($sale->payment_status == 'partial')
-                                    <span class="badge bg-warning">⚠️ دفع جزئي</span>
-                                @else
-                                    <span class="badge bg-danger">❌ غير مدفوع</span>
-                                @endif
+                                <x-irondesk.status-badge :status="$sale->payment_status" />
                             </td>
                             <td>
-                                @if($sale->status == 'active')
-                                    <span class="badge bg-success">🟢 نشط</span>
-                                @elseif($sale->status == 'stopped')
-                                    <span class="badge bg-secondary">⏸️ متوقف</span>
-                                @elseif($sale->status == 'frozen')
-                                    <span class="badge bg-info">❄️ مجمد</span>
-                                @else
-                                    <span class="badge bg-danger">❌ ملغي</span>
-                                @endif
+                                <x-irondesk.status-badge :status="$sale->status === 'stopped' ? 'inactive' : $sale->status" />
                             </td>
                             <td>
                                 <small class="text-muted">

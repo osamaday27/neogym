@@ -68,4 +68,10 @@ class Trainer extends Model
     {
         return $this->belongsTo(\App\User::class, 'user_id');
     }
+
+    /** Display name used by dropdowns / invoices (table has first_name + last_name only). */
+    public function getNameAttribute(): string
+    {
+        return trim(($this->first_name ?? '').' '.($this->last_name ?? ''));
+    }
 }

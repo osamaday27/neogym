@@ -210,14 +210,7 @@
                                             @endif
                                         </td>
                                         <td>
-                                            <span
-                                                class="badge rounded-pill 
-                                                @if ($m->status == 'active') bg-success 
-                                                @elseif($m->status == 'inactive') bg-secondary 
-                                                @else bg-warning @endif"
-                                                style="font-size: 0.75rem;">
-                                                {{ __('gym_trans.' . $m->status) }}
-                                            </span>
+                                            <x-irondesk.status-badge :status="$m->status" :label="__('gym_trans.' . $m->status)" />
                                         </td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm" role="group">
@@ -242,9 +235,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="8" class="text-center py-4">
-                                            <i class="ri-user-unfollow-line fs-2 text-muted d-block mb-2"></i>
-                                            <p class="mb-0 text-muted">{{ __('gym_trans.no_members_found') }}</p>
+                                        <td colspan="8" class="p-0"><x-irondesk.empty-state icon="users" title="{{ __('gym_trans.no_members_found') }}" />
                                         </td>
                                     </tr>
                                 @endforelse
@@ -477,13 +468,7 @@
                                 style="object-fit: cover; border: 3px solid #e0e0e0;">
                             <h6 class="fw-bold mb-0">{{ $viewMember->first_name }} {{ $viewMember->last_name }}</h6>
                             <small class="text-muted d-block">{{ $viewMember->code }}</small>
-                            <span
-                                class="badge rounded-pill mt-2
-                                @if ($viewMember->status == 'active') bg-success 
-                                @elseif($viewMember->status == 'inactive') bg-secondary 
-                                @else bg-warning @endif">
-                                {{ __('gym_trans.' . $viewMember->status) }}
-                            </span>
+                            <x-irondesk.status-badge class="mt-2" :status="$viewMember->status" :label="__('gym_trans.' . $viewMember->status)" />
                         </div>
 
                         {{-- المعلومات --}}
@@ -695,13 +680,7 @@
                                                     @endif
                                                 </td>
                                                 <td>
-                                                    <span
-                                                        class="badge 
-                                                        @if ($sub->status == 'active') bg-success
-                                                        @elseif($sub->status == 'expired') bg-secondary
-                                                        @else bg-warning @endif">
-                                                        {{ $sub->status }}
-                                                    </span>
+                                                    <x-irondesk.status-badge :status="$sub->status" />
                                                 </td>
                                             </tr>
                                         @empty
@@ -737,7 +716,7 @@
                                                     <select wire:model="session_trainer_id"
                                                         class="form-select form-select-sm" required>
                                                         <option value="">اختر المدرب</option>
-                                                        @foreach (\App\Models\Gym\Trainer::where('status', 'active')->get() as $trainer)
+                                                        @foreach (\App\Services\Gym\LookupCache::activeTrainers() as $trainer)
                                                             <option value="{{ $trainer->id }}">{{ $trainer->name }}
                                                             </option>
                                                         @endforeach
@@ -802,14 +781,7 @@
                                                 <td>{{ $session->trainer->name ?? 'N/A' }}</td>
                                                 <td><strong>{{ $session->price ?? 0 }} جنيه</strong></td>
                                                 <td>
-                                                    <span
-                                                        class="badge 
-                                                        @if ($session->status == 'completed') bg-success
-                                                        @elseif($session->status == 'scheduled') bg-primary
-                                                        @elseif($session->status == 'canceled') bg-danger
-                                                        @else bg-warning @endif">
-                                                        {{ $session->status }}
-                                                    </span>
+                                                    <x-irondesk.status-badge :status="$session->status === 'scheduled' ? 'pending' : ($session->status === 'canceled' ? 'cancelled' : $session->status)" />
                                                 </td>
                                             </tr>
                                         @empty
