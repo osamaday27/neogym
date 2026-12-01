@@ -185,7 +185,7 @@ class DemoDataSeeder extends Seeder
                 'start_date' => $created, 'end_date' => $created->copy()->addDays($plan->duration_days), 'invoice_number' => sprintf('PT-%s-%03d', $created->format('Ymd'), $i + 1),
             ]);
             $sale->forceFill(['created_at' => $created, 'updated_at' => $created])->save();
-            Payment::create(['member_id' => $member->id, 'amount' => $paid, 'method' => 'cash', 'date' => $created->toDateString(), 'notes' => 'PT sale #'.$sale->id, 'user_id' => $sale->sales_user_id]);
+            Payment::create(['member_id' => $member->id, 'amount' => $paid, 'method' => 'cash', 'date' => $created->toDateString(), 'notes' => 'PT-#'.$sale->id, 'user_id' => $sale->sales_user_id]);
         }
 
         // Private sessions

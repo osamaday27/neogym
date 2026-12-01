@@ -296,7 +296,7 @@
                             <td>{{ $classes->firstItem() + $index }}</td>
                             <td>{{ $c->name }}</td>
                             <td>{{ $c->trainer?->first_name . ' ' . $c->trainer?->last_name }}</td>
-                            <td>{{ $c->weekday }}</td>
+                            <td>{{ $c->weekday ? __('gym_trans.' . strtolower($c->weekday)) : '-' }}</td>
                             <td>{{ $c->start_time }}</td>
                             <td>{{ $c->end_time }}</td>
                             <td>{{ $c->room }}</td>

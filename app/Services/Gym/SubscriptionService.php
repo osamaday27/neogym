@@ -257,7 +257,7 @@ class SubscriptionService
                 'amount' => $amount,
                 'method' => self::LEDGER_METHODS[$line['method']] ?? 'cash',
                 'date' => today()->toDateString(),
-                'notes' => 'Invoice '.$invoice->invoice_number,
+                'notes' => $invoice->invoice_number,
                 'user_id' => $userId,
             ]);
         }

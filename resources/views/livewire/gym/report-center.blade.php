@@ -73,7 +73,7 @@
             <x-irondesk.report-card :title="$t('تقرير المصروفات', 'Expenses report')" icon="ri-wallet-3-line" :subtitle="$t('حسب التصنيف', 'By category')" export="expenses">
                 @forelse ($r['expenses']['byCategory'] as $row)
                     <div class="id-hbar">
-                        <div class="id-hbar__row"><span>{{ __('gym_trans.' . $row->category) !== 'gym_trans.' . $row->category ? __('gym_trans.' . $row->category) : $row->category }} <span class="text-muted">({{ $row->n }})</span></span><span>{{ $money($row->total) }}</span></div>
+                        <div class="id-hbar__row"><span>{{ trim(\Illuminate\Support\Str::before(__('gym_trans.expense_cat_' . $row->category), '(')) }} <span class="text-muted">({{ $row->n }})</span></span><span>{{ $money($row->total) }}</span></div>
                         <div class="id-hbar__track"><div class="id-hbar__fill id-hbar__fill--ink" style="width: {{ $row->total / $maxCat * 100 }}%"></div></div>
                     </div>
                 @empty

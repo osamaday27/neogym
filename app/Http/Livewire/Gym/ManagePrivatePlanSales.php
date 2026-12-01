@@ -405,7 +405,7 @@ class ManagePrivatePlanSales extends Component
                 'amount' => $this->payment_amount,
                 'method' => $this->payment_method,
                 'date' => now()->toDateString(),
-                'notes' => trim('PT sale #'.$this->selectedSale->id.' '.($this->payment_note ?? '')),
+                'notes' => trim('PT-#'.$this->selectedSale->id.' '.($this->payment_note ?? '')),
                 'user_id' => Auth::id(),
             ]);
 

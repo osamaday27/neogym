@@ -48,5 +48,10 @@
     "Verify Your Email Address": "تأكيد البريد الإلكتروني",
     "Previous": "السابق",
     "Next": "التالي",
-    "Go to page :page": "انتقل إلى الصفحة :page"
+    "Go to page :page": "انتقل إلى الصفحة :page",
+    "Owner": "المالك",
+    "Receptionist": "موظف استقبال",
+    "Accountant": "محاسب",
+    "Trainer": "مدرب",
+    "Staff": "موظف"
 }

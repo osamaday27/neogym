@@ -39,7 +39,7 @@
         <div class="id-avatar">{{ mb_substr(Auth::user()->name ?? 'U', 0, 1) }}</div>
         <div class="min-w-0">
             <div class="id-sidebar__user">{{ Auth::user()->name }}</div>
-            <div class="id-sidebar__role">{{ Auth::user()->getRoleNames()->first() ?? 'staff' }}</div>
+            <div class="id-sidebar__role">{{ __(ucfirst(Auth::user()->getRoleNames()->first() ?? 'staff')) }}</div>
         </div>
     </div>
 </aside>

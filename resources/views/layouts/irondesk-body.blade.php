@@ -5,7 +5,7 @@
         <main class="id-content">
             @yield('content')
         </main>
-        <footer class="id-footer">© {{ date('Y') }} IronDesk · Gym management</footer>
+        <footer class="id-footer">© {{ date('Y') }} IronDesk · {{ app()->getLocale() === 'ar' ? 'نظام إدارة الصالات الرياضية' : 'Gym management' }}</footer>
     </div>
     @include('layouts.javascript')
     <script>

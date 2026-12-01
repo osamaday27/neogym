@@ -17,7 +17,7 @@
     </div>
 
     <div class="id-topbar__actions">
-        <span class="id-chip d-none d-md-inline-flex"><i class="ri-calendar-line"></i>{{ now()->translatedFormat('l، d F Y') }}</span>
+        <span class="id-chip d-none d-md-inline-flex"><i class="ri-calendar-line"></i>{{ now()->translatedFormat($idLocale === 'ar' ? 'l، d F Y' : 'l, d F Y') }}</span>
 
         @foreach (LaravelLocalization::getSupportedLocales() as $code => $locale)
             @continue($code === $idLocale)

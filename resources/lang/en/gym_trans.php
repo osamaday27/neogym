@@ -342,4 +342,5 @@ return array (
   'latest_expenses' => 'Latest expenses',
   'latest_attendance' => 'Latest attendance',
   'expense_notes' => 'Expense description',
+  'vacation' => 'On vacation',
 );
