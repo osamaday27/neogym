@@ -504,10 +504,14 @@ IronDesk - Login
                 
                 <button type="submit" class="irondesk-btn">Sign In</button>
                 
+                @if (Route::has('register'))
+                
                 <div class="signup-text">
                     Don't have an account?
                     <a href="{{ route('register') }}" class="signup-link">Create an account</a>
                 </div>
+                
+                @endif
             </form>
         </div>
     </div>
