@@ -16,6 +16,15 @@ final class GymPermissions
 
     public const SUPER_ROLE = 'owner';
 
+    /** Roles that bypass every Gate check (legacy names kept for existing installs). */
+    public const SUPER_ROLES = ['owner', 'admin', 'super-admin', 'Admin', 'Super Admin'];
+
+    /** Every permission key referenced by routes, views, components and policies. */
+    public static function all(): array
+    {
+        return array_values(array_unique(array_merge([self::DASHBOARD, self::SETTINGS], array_keys(self::DEFINITIONS))));
+    }
+
     /** Dashboard tab key => required permission. */
     public const TABS = [
         'overview' => self::ATTENDANCE,

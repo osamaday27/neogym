@@ -18,9 +18,16 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        // Owners bypass all checks; everyone else goes through Spatie permissions / policies.
+        // Super-admins bypass every ability. Checks the Spatie role and the legacy
+        // users.roles_name JSON column so an admin is never locked out by a missing pivot row.
         Gate::before(function ($user) {
-            return method_exists($user, 'hasRole') && $user->hasRole(GymPermissions::SUPER_ROLE) ? true : null;
+            if (method_exists($user, 'hasAnyRole') && $user->hasAnyRole(GymPermissions::SUPER_ROLES)) {
+                return true;
+            }
+
+            $legacy = array_map('strtolower', (array) ($user->roles_name ?? []));
+
+            return array_intersect($legacy, array_map('strtolower', GymPermissions::SUPER_ROLES)) ? true : null;
         });
     }
 }

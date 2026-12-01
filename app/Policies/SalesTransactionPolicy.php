@@ -8,10 +8,17 @@ use App\User;
 
 class SalesTransactionPolicy
 {
-    /** Invoices may be viewed by finance staff, or by the salesperson who issued them. */
+    /**
+     * Finance staff see every invoice. Subscription sellers see invoices they issued,
+     * plus legacy invoices with no recorded salesperson (sales_user_id NULL).
+     */
     public function view(User $user, SalesTransaction $invoice): bool
     {
-        return $user->can(GymPermissions::FINANCE)
-            || ($user->can(GymPermissions::SUBSCRIPTIONS) && (int) $invoice->sales_user_id === (int) $user->id);
+        if ($user->can(GymPermissions::FINANCE)) {
+            return true;
+        }
+
+        return $user->can(GymPermissions::SUBSCRIPTIONS)
+            && ($invoice->sales_user_id === null || (int) $invoice->sales_user_id === (int) $user->id);
     }
 }

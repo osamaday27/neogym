@@ -13,7 +13,7 @@ class StoreBlogPost extends FormRequest
      */
     public function authorize()
     {
-        return false;
+        return true; // unused legacy request; authorization is enforced by route middleware
     }
 
     /**
