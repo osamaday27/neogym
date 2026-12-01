@@ -1,541 +1,146 @@
-@extends('layouts.master2')
-@section('title')
-IronDesk - Login
-@stop
+@php $ar = app()->getLocale() === 'ar'; $t = fn ($a, $e) => $ar ? $a : $e; @endphp
+<!doctype html>
+<html lang="{{ app()->getLocale() }}" dir="{{ $ar ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $t('تسجيل الدخول', 'Sign in') }} | IronDesk</title>
+    <link rel="icon" href="{{ asset('assets/images/irondesk-logo.svg') }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet">
+    <style>
+        :root { --p: #F97316; --p6: #EA580C; --ink: #0F172A; --sec: #1E293B; --bg: #F8FAFC; --mut: #64748B; --bd: #E2E8F0; --r: 8px; }
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; font-family: 'Cairo', 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--ink); display: grid; grid-template-columns: 1.05fr 1fr; }
+        .brand { position: relative; overflow: hidden; background: var(--ink); color: #E2E8F0; padding: 3rem clamp(2rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: space-between; }
+        .brand::before, .brand::after { content: ''; position: absolute; border-radius: 50%; filter: blur(10px); animation: float 9s ease-in-out infinite; }
+        .brand::before { width: 420px; height: 420px; inset-inline-end: -140px; top: -120px; background: radial-gradient(circle, rgba(249,115,22,.35), transparent 65%); }
+        .brand::after { width: 320px; height: 320px; inset-inline-start: -120px; bottom: -120px; background: radial-gradient(circle, rgba(249,115,22,.2), transparent 65%); animation-delay: -4s; }
+        .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+        .brand > * { position: relative; z-index: 1; }
+        .logo { display: inline-flex; align-items: center; gap: .75rem; direction: ltr; }
+        .logo b { font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; color: #F8FAFC; }
+        .logo b span { color: var(--p); }
+        .hero h1 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.2; margin: 0 0 1rem; color: #F8FAFC; font-weight: 800; }
+        .hero h1 em { font-style: normal; color: var(--p); }
+        .hero p { color: #94A3B8; max-width: 30rem; line-height: 1.8; margin: 0 0 2rem; }
+        .feats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 34rem; }
+        .feats li { display: flex; align-items: center; gap: .65rem; padding: .75rem .85rem; border: 1px solid rgba(255,255,255,.08); border-radius: var(--r); background: rgba(255,255,255,.03); font-weight: 600; font-size: .9rem; animation: up .6s cubic-bezier(.22,.61,.36,1) both; }
+        .feats li:nth-child(2) { animation-delay: .08s } .feats li:nth-child(3) { animation-delay: .16s } .feats li:nth-child(4) { animation-delay: .24s }
+        .feats i { width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 6px; background: rgba(249,115,22,.15); color: var(--p); font-size: 1.05rem; flex: 0 0 auto; }
+        .brand small { color: #64748B; }
 
-@section('content')
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
-    
-    .irondesk-wrapper {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #1a1a2e 0%, #2B2D42 50%, #3a2a2a 100%);
-        position: relative;
-        overflow: hidden;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .particles-bg {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-    }
-    
-    .particle {
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        background: radial-gradient(circle, rgba(255, 107, 53, 0.8), transparent);
-        border-radius: 50%;
-        animation: floatParticle 8s infinite ease-in-out;
-    }
-    
-    @keyframes floatParticle {
-        0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
-        10% { opacity: 1; }
-        90% { opacity: 1; }
-        100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
-    }
-    
-    .energy-ring {
-        position: absolute;
-        border: 2px solid rgba(255, 107, 53, 0.3);
-        border-radius: 50%;
-        animation: pulseRing 4s infinite ease-in-out;
-    }
-    
-    .ring-1 {
-        width: 500px;
-        height: 500px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-    }
-    
-    .ring-2 {
-        width: 700px;
-        height: 700px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        animation-delay: 1s;
-    }
-    
-    .ring-3 {
-        width: 900px;
-        height: 900px;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        animation-delay: 2s;
-    }
-    
-    @keyframes pulseRing {
-        0%, 100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
-        50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.5; }
-    }
-    
-    .dumbbell-decoration {
-        position: absolute;
-        width: 200px;
-        height: 200px;
-        opacity: 0.15;
-        filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.6));
-        animation: floatSide 6s infinite ease-in-out;
-    }
-    
-    .dumbbell-left {
-        left: 5%;
-        top: 30%;
-    }
-    
-    .dumbbell-right {
-        right: 5%;
-        top: 60%;
-        animation-delay: 3s;
-    }
-    
-    @keyframes floatSide {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-30px); }
-    }
-    
-    .irondesk-content {
-        position: relative;
-        z-index: 10;
-        width: 100%;
-        max-width: 1200px;
-        padding: 20px;
-    }
-    
-    .logo-bg {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        opacity: 0.8;
-        width: 100%;
-        max-width: 1200px;
-        z-index: 1;
-        pointer-events: none;
-        filter: blur(0px);
-    }
-    
-    .logo-container {
-        text-align: center;
-        margin-bottom: 40px;
-        animation: logoGlow 3s infinite ease-in-out;
-        position: relative;
-        z-index: 10;
-    }
-    
-    @keyframes logoGlow {
-        0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.6)); }
-        50% { filter: drop-shadow(0 0 30px rgba(255, 107, 53, 0.9)); }
-    }
-    
-    .logo-text {
-        font-family: 'Orbitron', sans-serif;
-        font-size: 64px;
-        font-weight: 900;
-        background: linear-gradient(135deg, #FF6B35 0%, #E63946 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        text-transform: uppercase;
-        letter-spacing: 4px;
-    }
-    
-    .logo-subtitle {
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 14px;
-        color: #06D6A0;
-        letter-spacing: 3px;
-        margin-top: 5px;
-        text-transform: uppercase;
-    }
-    
-    .irondesk-card {
-        background: rgba(43, 45, 66, 0.85);
-        backdrop-filter: blur(30px);
-        border-radius: 24px;
-        border: 1px solid rgba(255, 107, 53, 0.4);
-        padding: 50px 40px;
-        max-width: 440px;
-        margin: 0 auto;
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-        animation: cardEntry 0.8s ease-out;
-        position: relative;
-        z-index: 20;
-    }
-    
-    @keyframes cardEntry {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-    
-    .welcome-title {
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 32px;
-        font-weight: 700;
-        color: #fff;
-        margin-bottom: 10px;
-        text-align: center;
-    }
-    
-    .welcome-subtitle {
-        color: rgba(255, 255, 255, 0.6);
-        text-align: center;
-        margin-bottom: 35px;
-        font-size: 14px;
-    }
-    
-    .form-group {
-        margin-bottom: 25px;
-    }
-    
-    .irondesk-label {
-        display: block;
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        color: rgba(255, 255, 255, 0.8);
-        margin-bottom: 8px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
-    
-    .irondesk-input {
-        width: 100%;
-        padding: 14px 18px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 107, 53, 0.3);
-        border-radius: 12px;
-        color: #fff;
-        font-size: 15px;
-        transition: all 0.3s ease;
-        outline: none;
-    }
-    
-    .irondesk-input:focus {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: #FF6B35;
-        box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
-    }
-    
-    .irondesk-input::placeholder {
-        color: rgba(255, 255, 255, 0.3);
-    }
-    
-    .remember-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 30px;
-    }
-    
-    .checkbox-wrapper {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    
-    .checkbox-wrapper input[type="checkbox"] {
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-        accent-color: #FF6B35;
-    }
-    
-    .checkbox-wrapper label {
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 14px;
-        cursor: pointer;
-        margin: 0;
-    }
-    
-    .forgot-link {
-        color: #06D6A0;
-        text-decoration: none;
-        font-size: 14px;
-        transition: all 0.3s ease;
-    }
-    
-    .forgot-link:hover {
-        color: #08ffb8;
-        text-shadow: 0 0 10px rgba(6, 214, 160, 0.6);
-    }
-    
-    .irondesk-btn {
-        width: 100%;
-        padding: 16px;
-        background: linear-gradient(135deg, #FF6B35 0%, #E63946 100%);
-        border: none;
-        border-radius: 12px;
-        color: #fff;
-        font-family: 'Rajdhani', sans-serif;
-        font-size: 18px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
-    }
-    
-    .irondesk-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 25px rgba(255, 107, 53, 0.6);
-        color: #fff;
-    }
-    
-    .irondesk-btn:active {
-        transform: translateY(0);
-    }
-    
-    .signup-text {
-        text-align: center;
-        margin-top: 25px;
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 14px;
-    }
-    
-    .signup-link {
-        color: #06D6A0;
-        text-decoration: none;
-        font-weight: 600;
-        margin-left: 5px;
-        transition: all 0.3s ease;
-    }
-    
-    .signup-link:hover {
-        color: #08ffb8;
-        text-shadow: 0 0 10px rgba(6, 214, 160, 0.6);
-    }
-    
-    .irondesk-footer {
-        position: absolute;
-        bottom: 20px;
-        width: 100%;
-        text-align: center;
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 12px;
-        z-index: 10;
-    }
-    
-    .invalid-feedback {
-        color: #E63946;
-        font-size: 13px;
-        margin-top: 5px;
-        display: block;
-    }
-    
-    .is-invalid {
-        border-color: #E63946 !important;
-        box-shadow: 0 0 15px rgba(230, 57, 70, 0.3) !important;
-    }
-    
-    @media (max-width: 768px) {
-        .logo-text {
-            font-size: 48px;
+        .panel { display: grid; place-items: center; padding: 2rem 1.25rem; }
+        .card { width: 100%; max-width: 410px; animation: up .5s cubic-bezier(.22,.61,.36,1) both; }
+        .card .mobile-logo { display: none; margin-bottom: 1.5rem; }
+        .card h2 { margin: 0 0 .35rem; font-size: 1.6rem; font-weight: 800; }
+        .card .sub { color: var(--mut); margin: 0 0 1.75rem; }
+        label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: .4rem; }
+        .field { position: relative; margin-bottom: 1.1rem; }
+        .field > i { position: absolute; inset-inline-start: .85rem; top: 50%; transform: translateY(-50%); color: var(--mut); font-size: 1.1rem; pointer-events: none; }
+        .input { width: 100%; height: 2.9rem; border: 1px solid var(--bd); border-radius: var(--r); background: #fff; padding-inline: 2.6rem 2.75rem; font: inherit; font-size: .95rem; color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+        .input:focus { outline: 0; border-color: var(--p); box-shadow: 0 0 0 3px rgba(249,115,22,.2); }
+        .input.is-invalid { border-color: #DC2626; }
+        .toggle { position: absolute; inset-inline-end: .5rem; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--mut); width: 2rem; height: 2rem; border-radius: 6px; cursor: pointer; font-size: 1.1rem; }
+        .toggle:hover { background: var(--bg); color: var(--ink); }
+        .err { color: #DC2626; font-size: .8rem; margin-top: .35rem; font-weight: 600; display: flex; gap: .3rem; align-items: center; }
+        .row { display: flex; align-items: center; justify-content: space-between; margin: .25rem 0 1.5rem; font-size: .87rem; }
+        .row label { margin: 0; display: inline-flex; gap: .45rem; align-items: center; font-weight: 600; cursor: pointer; }
+        .row input { accent-color: var(--p); width: 1rem; height: 1rem; }
+        a { color: var(--p6); font-weight: 700; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .btn { width: 100%; height: 3rem; border: 0; border-radius: var(--r); background: var(--p); color: #fff; font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; transition: background .15s, transform .1s, box-shadow .15s; }
+        .btn:hover { background: var(--p6); box-shadow: 0 8px 20px -8px rgba(249,115,22,.7); }
+        .btn:active { transform: translateY(1px); }
+        .btn[disabled] { opacity: .75; cursor: progress; }
+        .alert { padding: .75rem 1rem; border-radius: var(--r); background: #FEE2E2; color: #991B1B; font-weight: 600; font-size: .87rem; margin-bottom: 1.25rem; display: flex; gap: .5rem; align-items: center; }
+        .foot { margin-top: 2rem; text-align: center; color: var(--mut); font-size: .8rem; }
+        .lang { position: absolute; top: 1.25rem; inset-inline-end: 1.25rem; }
+        .lang a { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .7rem; border: 1px solid var(--bd); border-radius: 6px; color: var(--ink); background: #fff; font-size: .8rem; }
+        @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+        @keyframes float { 50% { transform: translate(20px, 25px) scale(1.06); } }
+        @media (max-width: 900px) {
+            body { grid-template-columns: 1fr; }
+            .brand { display: none; }
+            .card .mobile-logo { display: inline-flex; }
         }
-        
-        .irondesk-card {
-            padding: 40px 30px;
-        }
-        
-        .dumbbell-decoration {
-            display: none;
-        }
-        
-        .logo-bg {
-            width: 100%;
-            opacity: 0.35;
-        }
-    }
-</style>
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+    </style>
+</head>
+<body>
+    <aside class="brand">
+        <div class="grid-bg"></div>
+        <span class="logo">
+            <img src="{{ asset('assets/images/irondesk-logo.svg') }}" width="44" height="44" alt="">
+            <b>Iron<span>Desk</span></b>
+        </span>
 
-<div class="irondesk-wrapper">
-    <!-- Animated Background -->
-    <div class="particles-bg" id="particlesBg"></div>
-    
-    <!-- Energy Rings -->
-    <div class="energy-ring ring-1"></div>
-    <div class="energy-ring ring-2"></div>
-    <div class="energy-ring ring-3"></div>
-    
-    <!-- Dumbbell Decorations -->
-    <svg class="dumbbell-decoration dumbbell-left" viewBox="0 0 200 200">
-        <defs>
-            <linearGradient id="gradLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#E63946;stop-opacity:1" />
-            </linearGradient>
-        </defs>
-        <rect x="40" y="85" width="15" height="30" fill="url(#gradLeft)" rx="3"/>
-        <rect x="145" y="85" width="15" height="30" fill="url(#gradLeft)" rx="3"/>
-        <rect x="55" y="95" width="90" height="10" fill="url(#gradLeft)" rx="2"/>
-        <circle cx="47.5" cy="100" r="20" fill="url(#gradLeft)"/>
-        <circle cx="152.5" cy="100" r="20" fill="url(#gradLeft)"/>
-    </svg>
-    
-    <svg class="dumbbell-decoration dumbbell-right" viewBox="0 0 200 200">
-        <defs>
-            <linearGradient id="gradRight" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#E63946;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#FF6B35;stop-opacity:1" />
-            </linearGradient>
-        </defs>
-        <rect x="40" y="85" width="15" height="30" fill="url(#gradRight)" rx="3"/>
-        <rect x="145" y="85" width="15" height="30" fill="url(#gradRight)" rx="3"/>
-        <rect x="55" y="95" width="90" height="10" fill="url(#gradRight)" rx="2"/>
-        <circle cx="47.5" cy="100" r="20" fill="url(#gradRight)"/>
-        <circle cx="152.5" cy="100" r="20" fill="url(#gradRight)"/>
-    </svg>
-    
-    <!-- Logo Background (Watermark) -->
-    <svg class="logo-bg" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="bgNeoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#FF6B35;stop-opacity:1" />
-                <stop offset="50%" style="stop-color:#FF4433;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#E63946;stop-opacity:1" />
-            </linearGradient>
-            
-            <linearGradient id="bgDarkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#2B2D42;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#1A1B26;stop-opacity:1" />
-            </linearGradient>
-            
-            <linearGradient id="bgAccentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#06D6A0;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#04AA7A;stop-opacity:1" />
-            </linearGradient>
-        </defs>
-        
-        <circle cx="200" cy="200" r="85" fill="none" stroke="#FF6B35" stroke-width="2" opacity="0.15"/>
-        <circle cx="200" cy="200" r="95" fill="none" stroke="#06D6A0" stroke-width="1" opacity="0.1"/>
-        
-        <rect x="110" y="170" width="35" height="60" rx="8" fill="url(#bgDarkGradient)"/>
-        <rect x="118" y="178" width="19" height="44" rx="4" fill="url(#bgNeoGradient)" opacity="0.9"/>
-        
-        <rect x="255" y="170" width="35" height="60" rx="8" fill="url(#bgDarkGradient)"/>
-        <rect x="263" y="178" width="19" height="44" rx="4" fill="url(#bgNeoGradient)" opacity="0.9"/>
-        
-        <rect x="145" y="193" width="110" height="14" rx="7" fill="url(#bgDarkGradient)"/>
-        
-        <line x1="160" y1="200" x2="170" y2="200" stroke="#06D6A0" stroke-width="2.5" opacity="0.9"/>
-        <circle cx="173" cy="200" r="2.5" fill="#06D6A0"/>
-        <line x1="176" y1="200" x2="186" y2="200" stroke="#06D6A0" stroke-width="2.5" opacity="0.9"/>
-        
-        <line x1="214" y1="200" x2="224" y2="200" stroke="#06D6A0" stroke-width="2.5" opacity="0.9"/>
-        <circle cx="227" cy="200" r="2.5" fill="#06D6A0"/>
-        <line x1="230" y1="200" x2="240" y2="200" stroke="#06D6A0" stroke-width="2.5" opacity="0.9"/>
-        
-        <circle cx="200" cy="165" r="4" fill="#06D6A0" opacity="0.8"/>
-        <circle cx="200" cy="235" r="4" fill="#06D6A0" opacity="0.8"/>
-        
-        <text x="340" y="185" font-family="'Rajdhani', 'Arial Black', sans-serif" font-size="76" font-weight="900" fill="url(#bgDarkGradient)">Neo</text>
-        <text x="490" y="185" font-family="'Rajdhani', 'Arial Black', sans-serif" font-size="76" font-weight="900" fill="url(#bgNeoGradient)">Gym</text>
-        
-        <line x1="340" y1="200" x2="640" y2="200" stroke="url(#bgAccentGradient)" stroke-width="4" opacity="0.6"/>
-        
-        <text x="340" y="230" font-family="'Segoe UI', 'Arial', sans-serif" font-size="18" font-weight="600" fill="#fff" letter-spacing="2">NEXT GENERATION</text>
-        <text x="340" y="255" font-family="'Segoe UI', 'Arial', sans-serif" font-size="18" font-weight="400" fill="#FF6B35" letter-spacing="2">GYM MANAGEMENT</text>
-        
-        <circle cx="625" cy="175" r="4" fill="#06D6A0"/>
-        <circle cx="637" cy="175" r="4" fill="#FF6B35"/>
-        <circle cx="649" cy="175" r="4" fill="#E63946"/>
-        
-        <rect x="340" y="270" width="35" height="8" rx="4" fill="#2B2D42" opacity="0.3"/>
-        <rect x="340" y="270" width="28" height="8" rx="4" fill="url(#bgAccentGradient)"/>
-    </svg>
-    
-    <!-- Main Content -->
-    <div class="irondesk-content">
-        <!-- Logo Text -->
-        <div class="logo-container">
-            <div class="logo-text">IRONDESK</div>
-            <div class="logo-subtitle">Power • Performance • Precision</div>
+        <div class="hero">
+            <h1>{!! $ar ? 'أدِر صالتك الرياضية<br>بـ<em>قوة</em> ووضوح.' : 'Run your gym with<br><em>strength</em> and clarity.' !!}</h1>
+            <p>{{ $t('الأعضاء، الاشتراكات، الحضور، المدربين، المبيعات والتقارير — كل ما تحتاجه في لوحة واحدة سريعة وآمنة.', 'Members, memberships, check-ins, trainers, sales and reports — everything in one fast, secure workspace.') }}</p>
+            <ul class="feats">
+                <li><i class="ri-qr-scan-2-line"></i>{{ $t('تسجيل دخول بالباركود', 'Barcode check-in') }}</li>
+                <li><i class="ri-vip-crown-line"></i>{{ $t('تجديد وتجميد الاشتراكات', 'Renew & freeze plans') }}</li>
+                <li><i class="ri-shopping-bag-3-line"></i>{{ $t('نقطة بيع وفواتير', 'POS & invoices') }}</li>
+                <li><i class="ri-bar-chart-box-line"></i>{{ $t('مؤشرات وتقارير لحظية', 'Live KPIs & reports') }}</li>
+            </ul>
         </div>
-        
-        <!-- Login Card -->
-        <div class="irondesk-card">
-            <h2 class="welcome-title">Welcome Back</h2>
-            <p class="welcome-subtitle">Sign in to continue your fitness journey</p>
-            
-            <form method="POST" action="{{ route('login') }}">
+
+        <small>© {{ date('Y') }} IronDesk</small>
+    </aside>
+
+    <main class="panel" style="position: relative">
+        @php $other = $ar ? 'en' : 'ar'; @endphp
+        @if (class_exists(\Mcamara\LaravelLocalization\Facades\LaravelLocalization::class))
+            <div class="lang"><a href="{{ LaravelLocalization::getLocalizedURL($other, null, [], true) }}"><i class="ri-translate-2"></i>{{ $ar ? 'English' : 'العربية' }}</a></div>
+        @endif
+
+        <div class="card">
+            <span class="logo mobile-logo"><img src="{{ asset('assets/images/irondesk-logo.svg') }}" width="40" height="40" alt=""><b style="color: var(--ink)">Iron<span>Desk</span></b></span>
+            <h2>{{ $t('أهلاً بعودتك', 'Welcome back') }}</h2>
+            <p class="sub">{{ $t('سجّل الدخول لمتابعة إدارة صالتك.', 'Sign in to continue to your gym workspace.') }}</p>
+
+            @if ($errors->any() && ! $errors->has('email') && ! $errors->has('password'))
+                <div class="alert"><i class="ri-error-warning-line"></i>{{ $errors->first() }}</div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}" onsubmit="this.querySelector('.btn').disabled = true">
                 @csrf
-                
-                <div class="form-group">
-                    <label class="irondesk-label">Email or Username</label>
-                    <input id="email" name="email" type="text" placeholder="Enter your email or username" 
-                           class="irondesk-input @error('email') is-invalid @enderror" 
-                           value="{{ old('email') }}" required autocomplete="email" autofocus>
-                    @error('email')
-                    <span class="invalid-feedback" role="alert">
-                        <strong>{{ $message }}</strong>
-                    </span>
-                    @enderror
-                </div>
-                
-                <div class="form-group">
-                    <label class="irondesk-label">Password</label>
-                    <input id="password" type="password" placeholder="Enter your password" 
-                           class="irondesk-input @error('password') is-invalid @enderror" 
-                           name="password" required autocomplete="current-password">
-                    @error('password')
-                    <span class="invalid-feedback" role="alert">
-                        <strong>{{ $message }}</strong>
-                    </span>
-                    @enderror
-                </div>
-                
-                <div class="remember-row">
-                    <div class="checkbox-wrapper">
-                        <input type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                        <label for="remember">Remember me</label>
+                <div class="field-wrap">
+                    <label for="email">{{ $t('البريد الإلكتروني', 'Email') }}</label>
+                    <div class="field">
+                        <i class="ri-mail-line"></i>
+                        <input id="email" name="email" type="email" class="input @error('email') is-invalid @enderror" value="{{ old('email') }}"
+                               placeholder="name@gym.com" required autocomplete="email" autofocus dir="ltr">
                     </div>
-                    <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
+                    @error('email')<div class="err" style="margin-top:-.7rem;margin-bottom:1rem"><i class="ri-error-warning-line"></i>{{ $message }}</div>@enderror
                 </div>
-                
-                <button type="submit" class="irondesk-btn">Sign In</button>
-                
-                @if (Route::has('register'))
-                
-                <div class="signup-text">
-                    Don't have an account?
-                    <a href="{{ route('register') }}" class="signup-link">Create an account</a>
+
+                <label for="password">{{ $t('كلمة المرور', 'Password') }}</label>
+                <div class="field">
+                    <i class="ri-lock-2-line"></i>
+                    <input id="password" name="password" type="password" class="input @error('password') is-invalid @enderror"
+                           placeholder="••••••••" required autocomplete="current-password" dir="ltr">
+                    <button type="button" class="toggle" aria-label="{{ $t('إظهار كلمة المرور', 'Show password') }}"
+                            onclick="var i=document.getElementById('password');i.type=i.type==='password'?'text':'password';this.firstElementChild.className=i.type==='password'?'ri-eye-line':'ri-eye-off-line'">
+                        <i class="ri-eye-line"></i>
+                    </button>
                 </div>
-                
-                @endif
+                @error('password')<div class="err" style="margin-top:-.7rem;margin-bottom:1rem"><i class="ri-error-warning-line"></i>{{ $message }}</div>@enderror
+
+                <div class="row">
+                    <label><input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}>{{ $t('تذكرني', 'Remember me') }}</label>
+                    @if (Route::has('password.request'))
+                        <a href="{{ route('password.request') }}">{{ $t('نسيت كلمة المرور؟', 'Forgot password?') }}</a>
+                    @endif
+                </div>
+
+                <button type="submit" class="btn"><i class="ri-login-box-line"></i>{{ $t('تسجيل الدخول', 'Sign in') }}</button>
             </form>
+
+            <div class="foot"><i class="ri-shield-check-line"></i> {{ $t('الحسابات يتم إنشاؤها بواسطة مدير الصالة', 'Accounts are created by your gym administrator') }}</div>
         </div>
-    </div>
-    
-    <!-- Footer -->
-    <div class="irondesk-footer">
-        &copy; <span id="currentYear"></span> IronDesk. All rights reserved.
-    </div>
-</div>
-
-<script>
-    // Generate particles
-    const particlesBg = document.getElementById('particlesBg');
-    for (let i = 0; i < 50; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.animationDelay = Math.random() * 8 + 's';
-        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
-        particlesBg.appendChild(particle);
-    }
-    
-    // Set current year
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
-</script>
-
-@endsection
+    </main>
+</body>
+</html>
