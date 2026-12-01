@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>C M S</title>
+		<title>IronDesk</title>
 	    <link rel="icon" href="{{URL::asset('assets/images/logo.png')}}" type="image/x-icon" /> 
 		<!-- Layout config Js -->
 		<script src="{{URL::asset('ssets/js/layout.js')}}"></script>

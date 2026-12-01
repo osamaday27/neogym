@@ -1,13 +1,13 @@
 @extends('layouts.master2')
 @section('title')
-NeoGym - Login
+IronDesk - Login
 @stop
 
 @section('content')
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap');
     
-    .neogym-wrapper {
+    .irondesk-wrapper {
         min-height: 100vh;
         background: linear-gradient(135deg, #1a1a2e 0%, #2B2D42 50%, #3a2a2a 100%);
         position: relative;
@@ -103,7 +103,7 @@ NeoGym - Login
         50% { transform: translateY(-30px); }
     }
     
-    .neogym-content {
+    .irondesk-content {
         position: relative;
         z-index: 10;
         width: 100%;
@@ -158,7 +158,7 @@ NeoGym - Login
         text-transform: uppercase;
     }
     
-    .neogym-card {
+    .irondesk-card {
         background: rgba(43, 45, 66, 0.85);
         backdrop-filter: blur(30px);
         border-radius: 24px;
@@ -197,7 +197,7 @@ NeoGym - Login
         margin-bottom: 25px;
     }
     
-    .neogym-label {
+    .irondesk-label {
         display: block;
         font-family: 'Rajdhani', sans-serif;
         font-size: 14px;
@@ -208,7 +208,7 @@ NeoGym - Login
         letter-spacing: 1px;
     }
     
-    .neogym-input {
+    .irondesk-input {
         width: 100%;
         padding: 14px 18px;
         background: rgba(255, 255, 255, 0.05);
@@ -220,13 +220,13 @@ NeoGym - Login
         outline: none;
     }
     
-    .neogym-input:focus {
+    .irondesk-input:focus {
         background: rgba(255, 255, 255, 0.08);
         border-color: #FF6B35;
         box-shadow: 0 0 20px rgba(255, 107, 53, 0.3);
     }
     
-    .neogym-input::placeholder {
+    .irondesk-input::placeholder {
         color: rgba(255, 255, 255, 0.3);
     }
     
@@ -269,7 +269,7 @@ NeoGym - Login
         text-shadow: 0 0 10px rgba(6, 214, 160, 0.6);
     }
     
-    .neogym-btn {
+    .irondesk-btn {
         width: 100%;
         padding: 16px;
         background: linear-gradient(135deg, #FF6B35 0%, #E63946 100%);
@@ -286,13 +286,13 @@ NeoGym - Login
         box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
     }
     
-    .neogym-btn:hover {
+    .irondesk-btn:hover {
         transform: translateY(-2px);
         box-shadow: 0 6px 25px rgba(255, 107, 53, 0.6);
         color: #fff;
     }
     
-    .neogym-btn:active {
+    .irondesk-btn:active {
         transform: translateY(0);
     }
     
@@ -316,7 +316,7 @@ NeoGym - Login
         text-shadow: 0 0 10px rgba(6, 214, 160, 0.6);
     }
     
-    .neogym-footer {
+    .irondesk-footer {
         position: absolute;
         bottom: 20px;
         width: 100%;
@@ -343,7 +343,7 @@ NeoGym - Login
             font-size: 48px;
         }
         
-        .neogym-card {
+        .irondesk-card {
             padding: 40px 30px;
         }
         
@@ -358,7 +358,7 @@ NeoGym - Login
     }
 </style>
 
-<div class="neogym-wrapper">
+<div class="irondesk-wrapper">
     <!-- Animated Background -->
     <div class="particles-bg" id="particlesBg"></div>
     
@@ -455,15 +455,15 @@ NeoGym - Login
     </svg>
     
     <!-- Main Content -->
-    <div class="neogym-content">
+    <div class="irondesk-content">
         <!-- Logo Text -->
         <div class="logo-container">
-            <div class="logo-text">NEOGYM</div>
+            <div class="logo-text">IRONDESK</div>
             <div class="logo-subtitle">Power • Performance • Precision</div>
         </div>
         
         <!-- Login Card -->
-        <div class="neogym-card">
+        <div class="irondesk-card">
             <h2 class="welcome-title">Welcome Back</h2>
             <p class="welcome-subtitle">Sign in to continue your fitness journey</p>
             
@@ -471,9 +471,9 @@ NeoGym - Login
                 @csrf
                 
                 <div class="form-group">
-                    <label class="neogym-label">Email or Username</label>
+                    <label class="irondesk-label">Email or Username</label>
                     <input id="email" name="email" type="text" placeholder="Enter your email or username" 
-                           class="neogym-input @error('email') is-invalid @enderror" 
+                           class="irondesk-input @error('email') is-invalid @enderror" 
                            value="{{ old('email') }}" required autocomplete="email" autofocus>
                     @error('email')
                     <span class="invalid-feedback" role="alert">
@@ -483,9 +483,9 @@ NeoGym - Login
                 </div>
                 
                 <div class="form-group">
-                    <label class="neogym-label">Password</label>
+                    <label class="irondesk-label">Password</label>
                     <input id="password" type="password" placeholder="Enter your password" 
-                           class="neogym-input @error('password') is-invalid @enderror" 
+                           class="irondesk-input @error('password') is-invalid @enderror" 
                            name="password" required autocomplete="current-password">
                     @error('password')
                     <span class="invalid-feedback" role="alert">
@@ -502,7 +502,7 @@ NeoGym - Login
                     <a href="{{ route('password.request') }}" class="forgot-link">Forgot password?</a>
                 </div>
                 
-                <button type="submit" class="neogym-btn">Sign In</button>
+                <button type="submit" class="irondesk-btn">Sign In</button>
                 
                 <div class="signup-text">
                     Don't have an account?
@@ -513,8 +513,8 @@ NeoGym - Login
     </div>
     
     <!-- Footer -->
-    <div class="neogym-footer">
-        &copy; <span id="currentYear"></span> NeoGym. All rights reserved.
+    <div class="irondesk-footer">
+        &copy; <span id="currentYear"></span> IronDesk. All rights reserved.
     </div>
 </div>
 

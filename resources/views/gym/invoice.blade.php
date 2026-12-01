@@ -124,7 +124,7 @@
 
         <!-- Header -->
         <div class="invoice-header">
-            <h1>Neo Gym</h1>
+            <h1>IronDesk</h1>
             <small>مركزك الرياضي المتكامل</small>
             <div style="position:absolute; top:40px; left:40px; text-align:left;">
                 <h2>فاتورة</h2>
@@ -288,7 +288,7 @@
 
         <!-- Footer -->
         <div class="footer">
-            شكراً لاختيارك <strong>Neo Gym</strong> 💪<br>
+            شكراً لاختيارك <strong>IronDesk</strong> 💪<br>
             نتمنى لك تجربة رياضية ممتعة وصحة دائمة.<br><br>
             <small>تم إنشاء الفاتورة في {{ $invoice->created_at?->format('Y-m-d h:i A') ?? now()->format('Y-m-d h:i A') }}</small>
         </div>

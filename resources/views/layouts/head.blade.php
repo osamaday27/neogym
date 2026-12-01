@@ -1,5 +1,5 @@
 <!-- Title -->
-<title> @yield('title') </title>
+<title>@yield('title') | IronDesk</title>
 <!-- Favicon -->
 <link rel="icon" href="{{ asset('assets/images/logo-sm.png') }}" type="image/x-icon" />
 <link href="{{ asset('assets/css/select2.min.css') }}" rel="stylesheet" />
