@@ -20,7 +20,7 @@
     {{-- Welcome strip --}}
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 id-anim">
         <div>
-            <h2 class="h5 fw-bold mb-1">{{ $t('مرحباً', 'Welcome back') }}، {{ Auth::user()->name }} 👋</h2>
+            <h2 class="h5 fw-bold mb-1">{{ $t('مرحباً', 'Welcome back') }}، {{ Auth::user()->name }}</h2>
             <div class="text-muted small d-flex align-items-center gap-2"><span class="id-live-dot"></span>{{ $t('بيانات مباشرة — تحديث كل دقيقة', 'Live data — refreshes every minute') }}</div>
         </div>
         <div class="d-flex gap-2 id-no-print">
