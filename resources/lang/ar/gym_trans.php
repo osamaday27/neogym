@@ -547,11 +547,9 @@ return [
     // لو مش موجود أصلاً
     'form_errors_title'      => 'برجاء مراجعة الأخطاء التالية',
         'expense_notes' => 'وصف المصروف',
-
-
-
-
-
-
-
+    'capacity_integer' => 'السعة يجب أن تكون رقماً صحيحاً',
+    'weekday_invalid' => 'اليوم المحدد غير صحيح',
+    'start_time_format' => 'صيغة الوقت غير صحيحة',
+    'saved_success' => 'تم الحفظ بنجاح',
+    'deleted_success' => 'تم الحذف بنجاح',
 ];

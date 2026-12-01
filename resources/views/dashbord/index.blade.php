@@ -1,7 +1,7 @@
 @extends('layouts.masterliveware')
 
 @section('title')
-    {{ trans('bank_trans.reconciliation') }}
+    {{ __('gym_trans.dashboard') }}
 @stop
 
 @section('content')
