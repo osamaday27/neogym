@@ -1,35 +1,44 @@
 <?php
- namespace Database\Seeders;
-use Illuminate\Database\Seeder;
+
+namespace Database\Seeders;
+
+use App\Support\GymPermissions;
 use App\User;
-use Spatie\Permission\Models\Role;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+
 class CreateAdminUserSeeder extends Seeder
 {
-/**
-* Run the database seeds.
-*
-* @return void
-*/
-public function run()
-{
-    
-         $user = User::create([
-        'name' => 'mohamed shendy', 
-        'email' => 'mohamedshendy448@gmail.com',
-        'password' => bcrypt('123456'),
-        'roles_name' => ["owner"],
-        'Status' => 'Enabled',
-        ]);
-  
-        $role = Role::create(['name' => 'owner']);
-   
-        $permissions = Permission::pluck('id','id')->all();
-  
-        $role->syncPermissions($permissions);
-   
-        $user->assignRole([$role->id]);
+    /**
+     * Creates (or updates) the IronDesk owner account.
+     * Credentials come from ADMIN_EMAIL / ADMIN_PASSWORD; when no password is set a
+     * random one is generated and printed once — no credentials live in source control.
+     */
+    public function run()
+    {
+        $email = env('ADMIN_EMAIL', 'admin@irondesk.local');
+        $password = env('ADMIN_PASSWORD') ?: Str::random(16);
 
+        $user = User::firstOrNew(['email' => $email]);
+        if (! $user->exists) {
+            $user->fill([
+                'name' => env('ADMIN_NAME', 'IronDesk Owner'),
+                'password' => Hash::make($password),
+                'roles_name' => [GymPermissions::SUPER_ROLE],
+                'Status' => 'Enabled',
+            ])->save();
+            $user->forceFill(['email_verified_at' => now()])->save();
 
-}
+            if (! env('ADMIN_PASSWORD')) {
+                $this->command?->warn("Owner account {$email} created with generated password: {$password}");
+            }
+        }
+
+        $role = Role::firstOrCreate(['name' => GymPermissions::SUPER_ROLE, 'guard_name' => 'web']);
+        $role->syncPermissions(Permission::where('guard_name', 'web')->pluck('id')->all());
+        $user->assignRole($role);
+    }
 }

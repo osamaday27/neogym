@@ -1,7 +1,9 @@
 <?php
 namespace Database\Seeders;
 use Illuminate\Database\Seeder;
+use App\Support\GymPermissions;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 class PermissionTableSeeder extends Seeder
 {
     /**
@@ -107,14 +109,23 @@ class PermissionTableSeeder extends Seeder
       
         ];
 
+        foreach (GymPermissions::DEFINITIONS as $name => [$en, $ar]) {
+            $permissions[] = [
+                'name' => $name,
+                'title' => ['en' => $en, 'ar' => $ar],
+                'category' => ['en' => 'IronDesk', 'ar' => 'IronDesk'],
+            ];
+        }
+
         foreach ($permissions as $permissionData) {
             $permission = Permission::where('name', $permissionData['name'])->first();
 
             if (!$permission) {
                 Permission::create([
                     'name' => $permissionData['name'],
-                    'title' => $permissionData['title'],
-                    'category' => $permissionData['category'],
+                    'guard_name' => 'web',
+                    'title' => json_encode($permissionData['title'], JSON_UNESCAPED_UNICODE),
+                    'category' => json_encode($permissionData['category'], JSON_UNESCAPED_UNICODE),
                 ]);
             }
         }

@@ -642,7 +642,7 @@
                 <div class="card-body">
                     {{-- Placeholder للرسوم البيانية أو الجداول الناتجة --}}
                     @if (!empty($reportHtml))
-                        {!! $reportHtml !!}
+                        {{ $reportHtml }}
                     @else
                         <div class="text-muted">{{ __('gym_trans.no_report_yet') }}</div>
                     @endif
