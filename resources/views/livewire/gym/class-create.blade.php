@@ -22,7 +22,7 @@
         </div>
     @endif
 
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-2">
         <div class="card-header bg-light d-flex justify-content-between align-items-center">
             <h5 class="mb-0 fw-bold">
                 <i class="ri-add-circle-line me-1"></i>

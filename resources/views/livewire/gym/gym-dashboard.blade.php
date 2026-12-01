@@ -83,8 +83,8 @@
 
     .global-toast {
         padding: 16px 20px;
-        border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        box-shadow: 0 4px 16px -6px rgba(15, 23, 42, .14);
         display: flex;
         align-items: center;
         gap: 12px;
@@ -100,7 +100,7 @@
     }
 
     .global-toast-success {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
     }
 
@@ -115,7 +115,7 @@
     }
 
     .global-toast-info {
-        background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+        background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
         color: white;
     }
 

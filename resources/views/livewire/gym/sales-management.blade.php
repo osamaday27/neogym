@@ -2,13 +2,13 @@
 
     {{-- ✅ التنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-3">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3">
             <i class="ri-check-double-line me-2"></i> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
     @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-3 mb-3">
+        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-2 mb-3">
             <i class="ri-error-warning-line me-2"></i> {{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -20,7 +20,7 @@
     </style>
     {{-- 🎯 الفلاتر (تظهر فقط لو مش في تبويب البيع الجديد) --}}
     @if ($innerTab !== 'create_subscription')
-        <div class="card mb-3 border-0 shadow-sm rounded-4">
+        <div class="card mb-3 border-0 shadow-sm rounded-2">
             <div class="card-body">
                 <div class="row g-2 align-items-end">
                     <div class="col-md-3">
@@ -92,7 +92,7 @@
 
     {{-- 🧱 محتوى التبويبات --}}
     @if ($innerTab === 'create_subscription')
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card shadow-sm border-0 rounded-2">
             <div class="card-header bg-success text-white rounded-top">
                 <h5 class="mb-0"><i class="ri-hand-coin-line me-2"></i> {{ __('gym_trans.create_subscription_tab') }}
                 </h5>
@@ -102,13 +102,13 @@
             </div>
         </div>
     @elseif ($innerTab === 'manage_private_plan')
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card shadow-sm border-0 rounded-2">
             <div class="card-body">
                 @livewire('gym.manage-private-plan-sales', [], key('manage-private-plan-sales'))
             </div>
         </div>
     @elseif ($innerTab === 'create_PrivatePlanSale')
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card shadow-sm border-0 rounded-2">
             <div class="card-header bg-success text-white rounded-top">
                 <h5 class="mb-0"><i class="ri-hand-coin-line me-2"></i>
                     {{ __('gym_trans.create_PrivatePlanSale_tab') }}
@@ -120,7 +120,7 @@
         </div>
     @else
         {{-- 📋 عرض البيانات --}}
-        <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card shadow-sm border-0 rounded-2 mb-4">
             <div
                 class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top">
                 <h5 class="mb-0">

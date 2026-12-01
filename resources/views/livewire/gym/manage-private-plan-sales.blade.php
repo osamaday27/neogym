@@ -2,14 +2,14 @@
 
     {{-- ✅ تنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-4 mb-3 shadow-sm">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm">
             <i class="ri-check-double-line me-2"></i> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-4 mb-3 shadow-sm">
+        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm">
             <i class="ri-error-warning-line me-2"></i> {{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
@@ -18,7 +18,7 @@
     {{-- 📊 الإحصائيات --}}
     <div class="row g-3 mb-4">
         <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-gradient-primary text-white">
+            <div class="card border-0 shadow-sm rounded-2 bg-gradient-primary text-white">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-shrink-0">
@@ -34,7 +34,7 @@
         </div>
 
         <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-gradient-success text-white">
+            <div class="card border-0 shadow-sm rounded-2 bg-gradient-success text-white">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-shrink-0">
@@ -50,7 +50,7 @@
         </div>
 
         <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-gradient-info text-white">
+            <div class="card border-0 shadow-sm rounded-2 bg-gradient-info text-white">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-shrink-0">
@@ -66,7 +66,7 @@
         </div>
 
         <div class="col-md-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 bg-gradient-warning text-white">
+            <div class="card border-0 shadow-sm rounded-2 bg-gradient-warning text-white">
                 <div class="card-body">
                     <div class="d-flex align-items-center">
                         <div class="flex-shrink-0">
@@ -83,7 +83,7 @@
     </div>
 
     {{-- 🔍 البحث والفلترة --}}
-    <div class="card shadow-sm border-0 rounded-4 mb-3">
+    <div class="card shadow-sm border-0 rounded-2 mb-3">
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
@@ -146,7 +146,7 @@
     </div>
 
     {{-- 📋 الجدول --}}
-    <div class="card shadow-sm border-0 rounded-4">
+    <div class="card shadow-sm border-0 rounded-2">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center rounded-top">
             <h5 class="mb-0"><i class="ri-settings-3-line me-2"></i> إدارة بيع الخطط الخاصة</h5>
             <span class="badge bg-white text-primary">{{ $sales->total() }} اشتراك</span>
@@ -290,7 +290,7 @@
     {{-- 👁️ مودال عرض التفاصيل --}}
     <div wire:ignore.self class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-info text-white rounded-top">
                     <h5 class="modal-title"><i class="ri-information-line me-2"></i> تفاصيل الاشتراك</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -412,7 +412,7 @@
     {{-- ✏️ مودال التعديل --}}
     <div wire:ignore.self class="modal fade" id="editModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-primary text-white rounded-top">
                     <h5 class="modal-title"><i class="ri-edit-line me-2"></i> تعديل الاشتراك</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -434,7 +434,7 @@
                         <div class="mb-3">
                             <label class="form-label fw-bold">ملاحظات</label>
                             <textarea wire:model="notes"
-                                      class="form-control rounded-3 shadow-sm"
+                                      class="form-control rounded-2 shadow-sm"
                                       rows="4"
                                       placeholder="أضف ملاحظات إضافية..."></textarea>
                             @error('notes')
@@ -466,7 +466,7 @@
     {{-- 💰 مودال الدفع --}}
     <div wire:ignore.self class="modal fade" id="addPaymentModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-success text-white rounded-top">
                     <h5 class="modal-title"><i class="ri-wallet-3-line me-2"></i> إضافة دفعة جديدة</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -474,7 +474,7 @@
 
                 <div class="modal-body">
                     @if ($selectedSale)
-                        <div class="alert alert-info border-0 rounded-3 mb-3">
+                        <div class="alert alert-info border-0 rounded-2 mb-3">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <strong><i class="ri-user-line me-1"></i> {{ $selectedSale->member->full_name ?? '-' }}</strong>
@@ -536,7 +536,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-bold">ملاحظات</label>
                         <textarea wire:model="payment_note" 
-                                  class="form-control rounded-3" 
+                                  class="form-control rounded-2" 
                                   rows="2"
                                   placeholder="ملاحظات اختيارية..."></textarea>
                     </div>
@@ -557,7 +557,7 @@
     {{-- ❄️ مودال التجميد --}}
     <div wire:ignore.self class="modal fade" id="freezeModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-info text-white rounded-top">
                     <h5 class="modal-title"><i class="ri-snowflake-line me-2"></i> تجميد الاشتراك</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -565,7 +565,7 @@
 
                 <div class="modal-body">
                     @if($selectedSale)
-                        <div class="alert alert-warning border-0 rounded-3 mb-3">
+                        <div class="alert alert-warning border-0 rounded-2 mb-3">
                             <i class="ri-information-line me-2"></i>
                             سيتم تجميد اشتراك: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
                         </div>
@@ -587,7 +587,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-bold">سبب التجميد <span class="text-danger">*</span></label>
                         <textarea wire:model="freeze_reason" 
-                                  class="form-control rounded-3" 
+                                  class="form-control rounded-2" 
                                   rows="3"
                                   placeholder="أدخل سبب التجميد..."></textarea>
                         @error('freeze_reason')
@@ -611,7 +611,7 @@
     {{-- ❌ مودال الإلغاء --}}
     <div wire:ignore.self class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-content border-0 rounded-2 shadow-lg">
                 <div class="modal-header bg-danger text-white rounded-top">
                     <h5 class="modal-title"><i class="ri-close-circle-line me-2"></i> إلغاء الاشتراك</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
@@ -619,7 +619,7 @@
 
                 <div class="modal-body">
                     @if($selectedSale)
-                        <div class="alert alert-danger border-0 rounded-3 mb-3">
+                        <div class="alert alert-danger border-0 rounded-2 mb-3">
                             <i class="ri-alarm-warning-line me-2"></i>
                             <strong>تحذير!</strong> سيتم إلغاء اشتراك: <strong>{{ $selectedSale->member->full_name ?? '-' }}</strong>
                             <br>
@@ -630,7 +630,7 @@
                     <div class="mb-3">
                         <label class="form-label fw-bold">سبب الإلغاء <span class="text-danger">*</span></label>
                         <textarea wire:model="cancellation_reason" 
-                                  class="form-control rounded-3" 
+                                  class="form-control rounded-2" 
                                   rows="4"
                                   placeholder="يرجى تحديد سبب إلغاء الاشتراك..."></textarea>
                         @error('cancellation_reason')
@@ -800,7 +800,7 @@
     }
 
     .bg-gradient-primary {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
     }
 
     .bg-gradient-success {
@@ -828,13 +828,13 @@
  
 
     .form-control:focus, .form-select:focus {
-        border-color: #667eea;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
     }
 
     .btn-check:checked + .btn-outline-primary {
-        background-color: #667eea;
-        border-color: #667eea;
+        background-color: #F97316;
+        border-color: #F97316;
     }
 
     @media print {

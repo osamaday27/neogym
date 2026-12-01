@@ -282,14 +282,14 @@
 
 <style>
     .member-card-top {
-        border-radius: 16px;
+        border-radius: 8px;
         padding: 20px;
         box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
         transition: all 0.3s ease;
     }
 
     .member-card-active {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
     }
 
     .member-card-warning {
@@ -331,7 +331,7 @@
         align-items: center;
         gap: 5px;
         padding: 5px 12px;
-        border-radius: 20px;
+        border-radius: 8px;
         font-size: 12px;
         font-weight: 600;
         margin-top: 5px;
@@ -398,7 +398,7 @@
     }
 
     .status-inactive {
-        background: #9ca3af;
+        background: #94A3B8;
     }
 
     .member-main-info {
@@ -427,7 +427,7 @@
         gap: 15px;
         background: rgba(255, 255, 255, 0.15);
         padding: 15px;
-        border-radius: 12px;
+        border-radius: 8px;
         backdrop-filter: blur(10px);
     }
 
@@ -474,7 +474,7 @@
 
     .stat-card-compact {
         background: white;
-        border-radius: 12px;
+        border-radius: 8px;
         padding: 15px;
         display: flex;
         align-items: center;
@@ -492,7 +492,7 @@
     .stat-icon-compact {
         width: 50px;
         height: 50px;
-        border-radius: 10px;
+        border-radius: 8px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -500,12 +500,12 @@
     }
 
     .stat-today .stat-icon-compact {
-        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
         color: white;
     }
 
     .stat-members .stat-icon-compact {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
         color: white;
     }
 
@@ -523,13 +523,13 @@
 
     .stat-info-compact p {
         margin: 0;
-        color: #6b7280;
+        color: #64748B;
         font-size: 13px;
     }
 
     .scanner-card-compact {
         background: white;
-        border-radius: 16px;
+        border-radius: 8px;
         padding: 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         border: 2px solid var(--border);
@@ -555,7 +555,7 @@
     }
 
     .scanner-header-compact small {
-        color: #6b7280;
+        color: #64748B;
         font-size: 12px;
     }
 
@@ -570,7 +570,7 @@
         top: 50%;
         transform: translateY(-50%);
         font-size: 20px;
-        color: #9ca3af;
+        color: #94A3B8;
         z-index: 2;
     }
 
@@ -578,7 +578,7 @@
         width: 100%;
         padding: 14px 40px 14px 14px;
         border: 2px solid var(--border);
-        border-radius: 10px;
+        border-radius: 8px;
         font-size: 15px;
         font-weight: 600;
         text-align: center;
@@ -599,7 +599,7 @@
         gap: 15px;
         justify-content: center;
         font-size: 12px;
-        color: #6b7280;
+        color: #64748B;
     }
 
     .shortcuts-info kbd {
@@ -613,7 +613,7 @@
 
     .attendance-card-compact {
         background: white;
-        border-radius: 16px;
+        border-radius: 8px;
         padding: 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
         border: 2px solid var(--border);
@@ -675,12 +675,12 @@
 
     .attendance-list-compact::-webkit-scrollbar-track {
         background: var(--light);
-        border-radius: 10px;
+        border-radius: 8px;
     }
 
     .attendance-list-compact::-webkit-scrollbar-thumb {
         background: #d1d5db;
-        border-radius: 10px;
+        border-radius: 8px;
     }
 
     .attendance-item-compact {
@@ -689,7 +689,7 @@
         gap: 10px;
         padding: 12px;
         background: var(--light);
-        border-radius: 10px;
+        border-radius: 8px;
         transition: all 0.3s ease;
     }
 
@@ -720,7 +720,7 @@
 
     .attendance-info-compact small {
         font-size: 11px;
-        color: #9ca3af;
+        color: #94A3B8;
         font-family: monospace;
     }
 
@@ -738,7 +738,7 @@
     }
 
     .attendance-time-compact small {
-        color: #9ca3af;
+        color: #94A3B8;
         font-size: 10px;
     }
 
@@ -749,7 +749,7 @@
     .empty-state-compact {
         text-align: center;
         padding: 40px 20px;
-        color: #9ca3af;
+        color: #94A3B8;
     }
 
     .empty-state-compact i {

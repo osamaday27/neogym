@@ -2,9 +2,9 @@
 
     {{-- ✅ التنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-3" style="background: #d1f4e0;">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3" style="background: #DCFCE7;">
             <div class="d-flex align-items-center">
-                <i class="ri-check-double-line fs-5 me-2" style="color: #28a745;"></i>
+                <i class="ri-check-double-line fs-5 me-2" style="color: #16A34A;"></i>
                 <div style="color: #155724;">
                     <strong>تم!</strong> {{ session('success') }}
                 </div>
@@ -14,7 +14,7 @@
     @endif
 
     @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-3 mb-3">
+        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-2 mb-3">
             <div class="d-flex align-items-center">
                 <i class="ri-error-warning-line fs-5 me-2"></i>
                 <div>
@@ -28,56 +28,56 @@
     {{-- 📊 إحصائيات مدمجة --}}
     <div class="row g-2 mb-3">
         <div class="col-6 col-md-3">
-            <div class="card border-0 rounded-3 h-100" style="background: #e3f2fd;">
+            <div class="card border-0 rounded-2 h-100" style="background: #FFF7ED;">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #1976d2;">{{ \App\Models\Gym\Member::count() }}</h4>
+                            <h4 class="fw-bold mb-0" style="color: #1E293B;">{{ \App\Models\Gym\Member::count() }}</h4>
                             <small style="color: #0d47a1;">إجمالي الأعضاء</small>
                         </div>
-                        <i class="ri-team-line fs-3" style="color: #1976d2; opacity: 0.3;"></i>
+                        <i class="ri-team-line fs-3" style="color: #1E293B; opacity: 0.3;"></i>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card border-0 rounded-3 h-100" style="background: #e8f5e9;">
+            <div class="card border-0 rounded-2 h-100" style="background: #DCFCE7;">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #388e3c;">
+                            <h4 class="fw-bold mb-0" style="color: #16A34A;">
                                 {{ \App\Models\Gym\Member::where('status', 'active')->count() }}</h4>
                             <small style="color: #1b5e20;">نشط</small>
                         </div>
-                        <i class="ri-checkbox-circle-line fs-3" style="color: #388e3c; opacity: 0.3;"></i>
+                        <i class="ri-checkbox-circle-line fs-3" style="color: #16A34A; opacity: 0.3;"></i>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card border-0 rounded-3 h-100" style="background: #fff3e0;">
+            <div class="card border-0 rounded-2 h-100" style="background: #FFF7ED;">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #f57c00;">
+                            <h4 class="fw-bold mb-0" style="color: #EA580C;">
                                 {{ \App\Models\Gym\Member::whereMonth('created_at', now()->month)->count() }}</h4>
                             <small style="color: #e65100;">هذا الشهر</small>
                         </div>
-                        <i class="ri-user-add-line fs-3" style="color: #f57c00; opacity: 0.3;"></i>
+                        <i class="ri-user-add-line fs-3" style="color: #EA580C; opacity: 0.3;"></i>
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-6 col-md-3">
-            <div class="card border-0 rounded-3 h-100" style="background: #fce4ec;">
+            <div class="card border-0 rounded-2 h-100" style="background: #FEE2E2;">
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #c2185b;">
+                            <h4 class="fw-bold mb-0" style="color: #DC2626;">
                                 {{ \App\Models\Gym\Member::where('status', 'inactive')->count() }}</h4>
                             <small style="color: #880e4f;">غير نشط</small>
                         </div>
-                        <i class="ri-user-unfollow-line fs-3" style="color: #c2185b; opacity: 0.3;"></i>
+                        <i class="ri-user-unfollow-line fs-3" style="color: #DC2626; opacity: 0.3;"></i>
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@
     </div>
 
     {{-- 🔹 Tabs --}}
-    <ul class="nav nav-pills mb-3 bg-white rounded-3 p-1 shadow-sm" role="tablist" style="border: 1px solid #e0e0e0;">
+    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid #E2E8F0;">
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} rounded-2 w-100"
                 wire:click="setTab('list')" style="padding: 0.5rem;">
@@ -112,11 +112,11 @@
 
         {{-- 📋 تاب القائمة --}}
         @if ($activeTab === 'list')
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header bg-white border-0 py-2">
                     <div class="row align-items-center g-2">
                         <div class="col-md-4">
-                            <h6 class="mb-0 fw-bold" style="color: #424242;">
+                            <h6 class="mb-0 fw-bold" style="color: #1E293B;">
                                 <i class="ri-list-check me-1 text-primary"></i>{{ __('gym_trans.member_records') }}
                             </h6>
                         </div>
@@ -142,7 +142,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
-                            <thead style="background: #f5f5f5;">
+                            <thead style="background: #F1F5F9;">
                                 <tr>
                                     <th class="border-0 px-3 py-2" style="width: 50px;">#</th>
                                     <th class="border-0 py-2" style="width: 50px;">صورة</th>
@@ -169,18 +169,18 @@
                                         <td>
                                             <img src="{{ $m->photo ? asset($m->photo) : asset('assets/images/default-avatar.png') }}"
                                                 class="rounded-circle" width="40" height="40"
-                                                style="object-fit: cover; border: 2px solid #e0e0e0;">
+                                                style="object-fit: cover; border: 2px solid #E2E8F0;">
                                         </td>
                                         <td>
                                             <strong class="d-block" style="color: #212529;">{{ $m->first_name }}
                                                 {{ $m->last_name }}</strong>
                                             <small class="text-muted">{{ $m->code ?? 'N/A' }}</small>
                                         </td>
-                                        <td style="color: #616161;">
+                                        <td style="color: #475569;">
                                             <i class="ri-phone-line text-primary me-1"></i>{{ $m->phone ?? '-' }}
                                         </td>
                                         <td>
-                                            <span class="badge bg-light text-dark" style="border: 1px solid #e0e0e0;">
+                                            <span class="badge bg-light text-dark" style="border: 1px solid #E2E8F0;">
                                                 {{ $m->branch->name ?? '-' }}
                                             </span>
                                         </td>
@@ -251,9 +251,9 @@
 
         {{-- ➕ تاب الإضافة/التعديل --}}
         @if ($activeTab === 'form')
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header border-0 py-2"
-                    style="background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);">
+                    style="background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);">
                     <h6 class="mb-0 text-white fw-bold">
                         <i class="ri-user-add-line me-1"></i>
                         {{ $selected_id ? __('gym_trans.edit_member') : __('gym_trans.add_member') }}
@@ -264,7 +264,7 @@
 
                         {{-- الصورة --}}
                         <div class="col-12 text-center mb-2">
-                            <label class="form-label fw-semibold d-block mb-2" style="color: #424242;">
+                            <label class="form-label fw-semibold d-block mb-2" style="color: #1E293B;">
                                 <i class="ri-image-add-line me-1"></i>{{ __('gym_trans.member_photo') }}
                             </label>
 
@@ -272,14 +272,14 @@
                                 @if (is_object($photo))
                                     <img src="{{ $photo->temporaryUrl() }}" class="rounded-circle mb-2"
                                         width="100" height="100"
-                                        style="object-fit: cover; border: 3px solid #e0e0e0;">
+                                        style="object-fit: cover; border: 3px solid #E2E8F0;">
                                 @elseif(is_string($photo))
                                     <img src="{{ asset($photo) }}" class="rounded-circle mb-2" width="100"
-                                        height="100" style="object-fit: cover; border: 3px solid #e0e0e0;">
+                                        height="100" style="object-fit: cover; border: 3px solid #E2E8F0;">
                                 @endif
                             @else
                                 <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-2"
-                                    style="width: 100px; height: 100px; border: 3px solid #e0e0e0;">
+                                    style="width: 100px; height: 100px; border: 3px solid #E2E8F0;">
                                     <i class="ri-user-line fs-2 text-muted"></i>
                                 </div>
                             @endif
@@ -291,8 +291,8 @@
 
                         {{-- البيانات الأساسية --}}
                         <div class="col-12">
-                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #5e72e4 !important;">
-                                <small class="fw-bold" style="color: #424242;"><i
+                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #F97316 !important;">
+                                <small class="fw-bold" style="color: #1E293B;"><i
                                         class="ri-user-3-line me-1"></i>البيانات الأساسية</small>
                             </div>
                         </div>
@@ -348,8 +348,8 @@
 
                         {{-- معلومات الاتصال --}}
                         <div class="col-12 mt-3">
-                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #2dce89 !important;">
-                                <small class="fw-bold" style="color: #424242;"><i
+                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #16A34A !important;">
+                                <small class="fw-bold" style="color: #1E293B;"><i
                                         class="ri-phone-line me-1"></i>معلومات الاتصال</small>
                             </div>
                         </div>
@@ -380,8 +380,8 @@
 
                         {{-- المعلومات الصحية --}}
                         <div class="col-12 mt-3">
-                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #fb6340 !important;">
-                                <small class="fw-bold" style="color: #424242;"><i
+                            <div class="border-start border-3 ps-2 mb-2" style="border-color: #F97316 !important;">
+                                <small class="fw-bold" style="color: #1E293B;"><i
                                         class="ri-heart-pulse-line me-1"></i>المعلومات الصحية</small>
                             </div>
                         </div>
@@ -445,9 +445,9 @@
 
         {{-- 👁️ تاب التفاصيل --}}
         @if ($activeTab === 'details' && $viewMember)
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header border-0 py-2"
-                    style="background: linear-gradient(135deg, #11cdef 0%, #1171ef 100%);">
+                    style="background: linear-gradient(135deg, #F97316 0%, #1E293B 100%);">
                     <div class="d-flex justify-content-between align-items-center">
                         <h6 class="mb-0 text-white fw-bold">
                             <i class="ri-eye-line me-1"></i>تفاصيل العضو: {{ $viewMember->first_name }}
@@ -465,7 +465,7 @@
                         <div class="col-md-3 text-center">
                             <img src="{{ $viewMember->photo ? asset($viewMember->photo) : asset('assets/images/default-avatar.png') }}"
                                 class="rounded-circle mb-2" width="120" height="120"
-                                style="object-fit: cover; border: 3px solid #e0e0e0;">
+                                style="object-fit: cover; border: 3px solid #E2E8F0;">
                             <h6 class="fw-bold mb-0">{{ $viewMember->first_name }} {{ $viewMember->last_name }}</h6>
                             <small class="text-muted d-block">{{ $viewMember->code }}</small>
                             <x-irondesk.status-badge class="mt-2" :status="$viewMember->status" :label="__('gym_trans.' . $viewMember->status)" />
@@ -478,8 +478,8 @@
                                 {{-- قسم المعلومات الشخصية --}}
                                 <div class="col-12">
                                     <div class="border-start border-3 ps-2 mb-2"
-                                        style="border-color: #5e72e4 !important;">
-                                        <small class="fw-bold" style="color: #424242;">المعلومات الشخصية</small>
+                                        style="border-color: #F97316 !important;">
+                                        <small class="fw-bold" style="color: #1E293B;">المعلومات الشخصية</small>
                                     </div>
                                 </div>
 
@@ -502,8 +502,8 @@
                                 {{-- قسم معلومات الاتصال --}}
                                 <div class="col-12 mt-2">
                                     <div class="border-start border-3 ps-2 mb-2"
-                                        style="border-color: #2dce89 !important;">
-                                        <small class="fw-bold" style="color: #424242;">معلومات الاتصال</small>
+                                        style="border-color: #16A34A !important;">
+                                        <small class="fw-bold" style="color: #1E293B;">معلومات الاتصال</small>
                                     </div>
                                 </div>
 
@@ -525,8 +525,8 @@
                                 {{-- قسم المعلومات الصحية --}}
                                 <div class="col-12 mt-2">
                                     <div class="border-start border-3 ps-2 mb-2"
-                                        style="border-color: #fb6340 !important;">
-                                        <small class="fw-bold" style="color: #424242;">المعلومات الصحية</small>
+                                        style="border-color: #F97316 !important;">
+                                        <small class="fw-bold" style="color: #1E293B;">المعلومات الصحية</small>
                                     </div>
                                 </div>
 
@@ -558,9 +558,9 @@
                                     <div class="col-12 mt-2">
                                         <div class="border-start border-3 ps-2 mb-2"
                                             style="border-color: #f5365c !important;">
-                                            <small class="fw-bold" style="color: #424242;">ملاحظات</small>
+                                            <small class="fw-bold" style="color: #1E293B;">ملاحظات</small>
                                         </div>
-                                        <p class="mb-0" style="font-size: 0.9rem; color: #616161;">
+                                        <p class="mb-0" style="font-size: 0.9rem; color: #475569;">
                                             {{ $viewMember->notes }}</p>
                                     </div>
                                 @endif
@@ -571,7 +571,7 @@
                         <div class="col-12 mt-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="border-start border-3 ps-2" style="border-color: #f5b700 !important;">
-                                    <strong style="color: #424242;"><i class="ri-vip-crown-line me-1"></i>الاشتراكات
+                                    <strong style="color: #1E293B;"><i class="ri-vip-crown-line me-1"></i>الاشتراكات
                                         ({{ $subscriptions->count() }})</strong>
                                 </div>
                              
@@ -636,7 +636,7 @@
 
                             <div class="table-responsive">
                                 <table class="table table-sm table-bordered mb-0" style="font-size: 0.85rem;">
-                                    <thead style="background: #f8f9fa;">
+                                    <thead style="background: #F8FAFC;">
                                         <tr>
                                             <th class="py-1">الخطة</th>
                                             <th class="py-1">من - إلى</th>
@@ -697,8 +697,8 @@
                         {{-- الحصص الخاصة --}}
                         <div class="col-12 mt-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <div class="border-start border-3 ps-2" style="border-color: #5e72e4 !important;">
-                                    <strong style="color: #424242;"><i class="ri-user-star-line me-1"></i>الحصص الخاصة
+                                <div class="border-start border-3 ps-2" style="border-color: #F97316 !important;">
+                                    <strong style="color: #1E293B;"><i class="ri-user-star-line me-1"></i>الحصص الخاصة
                                         ({{ $privateSessions->count() }})</strong>
                                 </div>
                               
@@ -763,7 +763,7 @@
 
                             <div class="table-responsive">
                                 <table class="table table-sm table-bordered mb-0" style="font-size: 0.85rem;">
-                                    <thead style="background: #f8f9fa;">
+                                    <thead style="background: #F8FAFC;">
                                         <tr>
                                             <th class="py-1">التاريخ</th>
                                             <th class="py-1">الوقت</th>
@@ -817,17 +817,17 @@
 <style>
     .nav-pills .nav-link {
         transition: all 0.2s ease;
-        color: #616161;
+        color: #475569;
         font-size: 0.9rem;
     }
 
     .nav-pills .nav-link.active {
-        background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
         color: white;
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background-color: #f5f5f5;
+        background-color: #F1F5F9;
     }
 
     .table tbody tr {
@@ -835,7 +835,7 @@
     }
 
     .table tbody tr:hover {
-        background-color: #f9f9f9;
+        background-color: #F8FAFC;
     }
 
     .btn-group .btn {
@@ -844,7 +844,7 @@
 
     .form-control:focus,
     .form-select:focus {
-        border-color: #5e72e4;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.1rem rgba(94, 114, 228, 0.25);
     }
 </style>

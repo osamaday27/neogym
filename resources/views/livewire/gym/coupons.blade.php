@@ -8,7 +8,7 @@
     <h4 class="fw-bold mb-3"><i class="ri-ticket-2-line text-primary"></i> إدارة الكوبونات والعروض المتقدمة</h4>
 
     {{-- 🧾 النموذج --}}
-    <div class="card shadow-sm mb-4 border-0 rounded-4">
+    <div class="card shadow-sm mb-4 border-0 rounded-2">
         <div class="card-body">
             <div class="row g-3">
                 <div class="col-md-3">
@@ -99,7 +99,7 @@
     </div>
 
     {{-- 📋 الجدول --}}
-    <div class="card shadow-sm border-0 rounded-4">
+    <div class="card shadow-sm border-0 rounded-2">
         <div class="card-body table-responsive">
             <table class="table table-hover align-middle text-center">
                 <thead class="table-light">

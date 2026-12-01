@@ -23,7 +23,7 @@
     @endif
 
     {{-- ===== شريط الفلاتر (يشبه شريط البحث في صورة المبيعات) ===== --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card border-0 shadow-sm rounded-2 mb-3">
         <div class="card-body py-3">
 
             <form class="row g-2 align-items-end">
@@ -98,7 +98,7 @@
 
     {{-- ===== كارت الفورم (إضافة / تعديل حصة) ===== --}}
     @if ($showForm)
-        <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card border-0 shadow-sm rounded-2 mb-3">
             <div class="card-header bg-light d-flex justify-content-between align-items-center">
                 <h6 class="mb-0 fw-bold">
                     <i class="ri-calendar-check-line me-1"></i>
@@ -261,7 +261,7 @@
     @endif
 
     {{-- ===== عنوان الجدول الأزرق (مثل "نظرة عامة على المبيعات") ===== --}}
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-2">
         <div class="card-header bg-primary text-white rounded-top-4 d-flex justify-content-between align-items-center">
             <h6 class="mb-0 fw-bold text-white">
                 <i class="ri-calendar-check-line me-1"></i>
@@ -346,8 +346,8 @@
             text:  '{{ __('gym_trans.delete_confirm_text')  ?? 'هل أنت متأكد من حذف هذه الحصة؟ هذا الإجراء لا يمكن التراجع عنه.' }}',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#198754',
-            cancelButtonColor: '#0d6efd',
+            confirmButtonColor: '#16A34A',
+            cancelButtonColor: '#F97316',
             confirmButtonText: '{{ __('gym_trans.yes_delete') ?? 'نعم، احذف' }}',
             cancelButtonText:  '{{ __('gym_trans.cancel') ?? 'إلغاء' }}'
         }).then((result) => {

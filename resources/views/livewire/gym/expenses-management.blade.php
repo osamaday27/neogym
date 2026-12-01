@@ -23,7 +23,7 @@
     @endif
 
     {{-- شريط علوي (فلتر + زر إضافة) بنفس روح صفحة المبيعات --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card border-0 shadow-sm rounded-2 mb-3">
         <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
 
             <div class="flex-grow-1 w-100">
@@ -99,7 +99,7 @@
 
     {{-- فورم إضافة / تعديل --}}
     @if ($showForm)
-        <div class="card border-0 shadow-sm rounded-4 mb-3">
+        <div class="card border-0 shadow-sm rounded-2 mb-3">
             <div class="card-header bg-light d-flex justify-content-between align-items-center">
                 <h5 class="mb-0 fw-bold">
                     <i class="ri-edit-box-line me-1"></i>
@@ -216,7 +216,7 @@
     @endif
 
     {{-- جدول المصروفات --}}
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-2">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <span class="fw-semibold">
                 <i class="ri-wallet-3-line me-1"></i>
@@ -329,8 +329,8 @@
                 text: '⚠️ هل أنت متأكد أنك تريد حذف هذا الإجراء لا يمكن التراجع عنه!',
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#198754',
-                cancelButtonColor: '#0d6efd',
+                confirmButtonColor: '#16A34A',
+                cancelButtonColor: '#F97316',
                 confirmButtonText: 'نعم، احذفها',
                 cancelButtonText: 'إلغاء'
             }).then((result) => {

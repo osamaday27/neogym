@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-    <div class="card shadow-sm border-0 rounded-4">
+    <div class="card shadow-sm border-0 rounded-2">
         <div class="card-body p-4">
             <h5 class="fw-bold mb-4"><i class="ri-gift-line text-primary"></i> إدارة العروض</h5>
 

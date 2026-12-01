@@ -23,7 +23,7 @@
     @endif
 
     {{-- ================== شريط الفلاتر العلوي (نفس ستايل المبيعات) ================== --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card border-0 shadow-sm rounded-2 mb-3">
         <div class="card-body">
             <div class="row g-2 align-items-end">
 
@@ -85,7 +85,7 @@
     </div>
 
     {{-- ================== كارد أزرق + جدول الحضور ================== --}}
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-2">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
 
             <h5 class="mb-0 fw-bold text-white">
@@ -104,7 +104,7 @@
 
         {{-- ================== فورم إضافة حضور يدوي (Collapse تحت الجدول) ================== --}}
         <div class="collapse mt-3" id="attendanceCreateCollapse">
-            <div class="card border-0 shadow-sm rounded-4 mb-3">
+            <div class="card border-0 shadow-sm rounded-2 mb-3">
                 <div class="card-header bg-light d-flex justify-content-between align-items-center">
                     <div>
                         <h6 class="mb-0 fw-semibold">

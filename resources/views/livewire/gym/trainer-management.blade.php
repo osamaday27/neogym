@@ -2,7 +2,7 @@
 
     {{-- ✅ تنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-3 shadow-sm">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm">
             <div class="d-flex align-items-center">
                 <i class="ri-check-double-line fs-5 me-2"></i>
                 <div><strong>تم!</strong> {{ session('success') }}</div>
@@ -14,7 +14,7 @@
     {{-- 📊 كروت إحصائيات --}}
     <div class="row g-3 mb-3">
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-4 shadow-sm" style="background:#e3f2fd;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background:#FFF7ED;">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-primary mb-0">{{ \App\Models\Gym\Trainer::count() }}</h4>
@@ -25,7 +25,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-4 shadow-sm" style="background:#e8f5e9;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background:#DCFCE7;">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-success mb-0">
@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-4 shadow-sm" style="background:#fff3e0;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background:#FFF7ED;">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-warning mb-0">
@@ -49,7 +49,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-4 shadow-sm" style="background:#fce4ec;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background:#FEE2E2;">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-danger mb-0">
@@ -63,7 +63,7 @@
     </div>
 
     {{-- 🧭 التبويبات --}}
-    <ul class="nav nav-pills bg-white rounded-3 p-1 shadow-sm mb-3" role="tablist">
+    <ul class="nav nav-pills bg-white rounded-2 p-1 shadow-sm mb-3" role="tablist">
         <li class="nav-item flex-fill">
             <button class="nav-link w-100 {{ $activeTab === 'list' ? 'active' : '' }}" wire:click="setTab('list')">
                 <i class="ri-list-check me-1"></i> قائمة المدربين
@@ -87,7 +87,7 @@
     <div class="tab-content">
         {{-- 📋 قائمة المدربين --}}
         @if ($activeTab === 'list')
-            <div class="card border-0 shadow-sm rounded-4">
+            <div class="card border-0 shadow-sm rounded-2">
                 <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center py-2">
                     <div class="d-flex gap-2 align-items-center">
                         <i class="ri-user-star-line text-primary fs-5"></i>
@@ -107,7 +107,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size:0.9rem;">
-                            <thead style="background:#f5f5f5;">
+                            <thead style="background:#F1F5F9;">
                                 <tr>
                                     <th class="px-3">#</th>
                                     <th>الصورة</th>
@@ -178,8 +178,8 @@
 
         {{-- ➕ نموذج الإضافة / التعديل --}}
         @if ($activeTab === 'form')
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-header text-white" style="background:linear-gradient(135deg,#5e72e4 0%,#825ee4 100%);">
+            <div class="card border-0 shadow-sm rounded-2">
+                <div class="card-header text-white" style="background:linear-gradient(135deg,#F97316 0%,#EA580C 100%);">
                     <h6 class="mb-0 fw-bold">
                         <i class="ri-user-add-line me-1"></i>
                         {{ $selected_id ? 'تعديل بيانات المدرب' : 'إضافة مدرب جديد' }}
@@ -294,9 +294,9 @@
 
         {{-- 👁️ عرض التفاصيل --}}
         @if ($activeTab === 'details' && $viewTrainer)
-            <div class="card border-0 shadow-sm rounded-4">
+            <div class="card border-0 shadow-sm rounded-2">
                 <div class="card-header text-white d-flex justify-content-between align-items-center"
-                    style="background:linear-gradient(135deg,#11cdef 0%,#1171ef 100%);">
+                    style="background:linear-gradient(135deg,#F97316 0%,#1E293B 100%);">
                     <h6 class="mb-0 fw-bold"><i class="ri-eye-line me-1"></i>تفاصيل المدرب</h6>
                     <button wire:click="setTab('list')" class="btn btn-sm btn-light rounded-pill">
                         <i class="ri-close-line"></i> إغلاق
@@ -342,21 +342,21 @@
 
 <style>
     .nav-pills .nav-link.active {
-        background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
         color: #fff;
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background: #f5f5f5;
+        background: #F1F5F9;
     }
 
     .table tbody tr:hover {
-        background: #fafafa;
+        background: #F8FAFC;
     }
 
     .form-control:focus,
     .form-select:focus {
-        border-color: #5e72e4;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.1rem rgba(94, 114, 228, 0.25);
     }
 </style>

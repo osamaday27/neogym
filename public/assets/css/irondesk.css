@@ -345,3 +345,8 @@ body.id-app { color: var(--id-ink-2); font-family: 'Cairo', 'Inter', system-ui, 
     .id-content .card, .id-anim, .id-stagger > * { animation: none !important; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Module cards: subtle lift on hover for every card inside modules */
+.id-content .card { transition: transform .2s var(--id-ease), box-shadow .2s var(--id-ease); }
+.id-content .card:hover { box-shadow: var(--id-shadow-md) !important; }
+.id-content .row > [class*="col"] > .card:only-child:hover { transform: translateY(-2px); }

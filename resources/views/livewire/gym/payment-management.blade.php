@@ -23,7 +23,7 @@
     @endif
 
     {{-- ================== فلاتر أعلى الصفحة (نفس فكرة صفحة المبيعات) ================== --}}
-    <div class="card border-0 shadow-sm rounded-4 mb-3">
+    <div class="card border-0 shadow-sm rounded-2 mb-3">
         <div class="card-body">
             <div class="row g-2 align-items-end">
 
@@ -94,7 +94,7 @@
     </div>
 
     {{-- ================== كارد أزرق + جدول المدفوعات ================== --}}
-    <div class="card border-0 shadow-sm rounded-4">
+    <div class="card border-0 shadow-sm rounded-2">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
 
             <h5 class="mb-0 fw-bold text-white">
@@ -113,7 +113,7 @@
 
         {{-- ================== فورم إضافة دفعة (Collapse تحت الجدول) ================== --}}
         <div class="collapse mt-3" id="paymentCreateCollapse">
-            <div class="card border-0 shadow-sm rounded-4">
+            <div class="card border-0 shadow-sm rounded-2">
                 <div class="card-header bg-light">
                     <h6 class="mb-0 fw-semibold">
                         <i class="ri-add-circle-line me-1"></i>

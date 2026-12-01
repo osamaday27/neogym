@@ -2,28 +2,28 @@
 
     {{-- ✅ Alerts --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-4 mb-3 shadow-sm" role="alert">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm" role="alert">
             <i class="ri-check-double-line me-2"></i> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-4 mb-3 shadow-sm" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm" role="alert">
             <i class="ri-error-warning-line me-2"></i> {{ session('error') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     {{-- 🧾 Main Card --}}
-    <div class="card border-0 rounded-4 shadow-lg">
+    <div class="card border-0 rounded-2 shadow-lg">
         <div class="card-body p-4">
             <form wire:submit.prevent="save">
 
                 {{-- 🔍 Member Search --}}
                 <div class="row g-4 mb-4">
                     <div class="col-md-6">
-                        <div class="card border-primary border-2 rounded-4 h-100">
+                        <div class="card border-primary border-2 rounded-2 h-100">
                             <div class="card-body">
                                 <label class="form-label fw-bold text-dark">
                                     <i class="ri-user-search-line me-1"></i>البحث عن العضو
@@ -79,7 +79,7 @@
                     {{-- Member Details --}}
                     @if ($selectedMember)
                         <div class="col-md-6">
-                            <div class="card border-info border-2 rounded-4 h-100">
+                            <div class="card border-info border-2 rounded-2 h-100">
                                 <div class="card-body">
                                     <h6 class="text-info fw-bold mb-3">
                                         <i class="ri-information-line me-1"></i>تفاصيل العضو
@@ -109,7 +109,7 @@
                 </div>
 
                 {{-- 💼 Private Plan Details --}}
-                <div class="card bg-light border-0 rounded-4 mb-4">
+                <div class="card bg-light border-0 rounded-2 mb-4">
                     <div class="card-body">
                         <h5 class="fw-bold text-dark mb-3"><i class="ri-vip-crown-line me-2"></i>تفاصيل الخطة الخاصة</h5>
                         <div class="row g-3">
@@ -159,7 +159,7 @@
                 {{-- 🎁 Offers and Coupons --}}
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <div class="card border-warning border-2 rounded-4">
+                        <div class="card border-warning border-2 rounded-2">
                             <div class="card-body">
                                 <label class="form-label fw-bold text-warning">
                                     <i class="ri-percent-line me-1"></i>العرض الحالي
@@ -182,7 +182,7 @@
                     </div>
 
                     <div class="col-md-6">
-                        <div class="card border-success border-2 rounded-4">
+                        <div class="card border-success border-2 rounded-2">
                             <div class="card-body">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <label class="form-label fw-bold text-success mb-0">
@@ -214,7 +214,7 @@
                                 </div>
 
                                 @if ($coupon_discount > 0 && $appliedCoupon)
-                                    <div class="alert alert-success mt-3 mb-0 py-2 rounded-3 shadow-sm">
+                                    <div class="alert alert-success mt-3 mb-0 py-2 rounded-2 shadow-sm">
                                         <small>
                                             <i class="ri-information-line"></i>
                                             <strong>{{ $appliedCoupon->code }}</strong> -
@@ -228,7 +228,7 @@
                 </div>
 
                 {{-- 💰 Payment Section --}}
-                <div class="card bg-gradient-light border-0 rounded-4 mb-4">
+                <div class="card bg-gradient-light border-0 rounded-2 mb-4">
                     <div class="card-body">
                         <h5 class="fw-bold text-dark mb-3"><i class="ri-money-dollar-circle-line me-2"></i>تفاصيل الدفع</h5>
 
@@ -275,10 +275,10 @@
                 </div>
 
                 {{-- 🗒️ Notes --}}
-                <div class="card bg-light border-0 rounded-4 mb-4">
+                <div class="card bg-light border-0 rounded-2 mb-4">
                     <div class="card-body">
                         <label class="form-label fw-bold"><i class="ri-file-text-line me-1"></i>ملاحظات إضافية</label>
-                        <textarea wire:model="notes" rows="3" class="form-control shadow-sm rounded-4"
+                        <textarea wire:model="notes" rows="3" class="form-control shadow-sm rounded-2"
                             placeholder="اكتب أي ملاحظات هنا..."></textarea>
                     </div>
                 </div>
@@ -340,17 +340,17 @@
 {{-- ✅ Styles --}}
 <style>
     .bg-gradient-light {
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
     }
 
     .form-control:focus,
     .form-select:focus {
-        border-color: #667eea;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
     }
 
     .list-group-item-action:hover {
-        background-color: #f8f9fa;
+        background-color: #F8FAFC;
         transform: translateX(-5px);
         transition: all 0.2s;
     }

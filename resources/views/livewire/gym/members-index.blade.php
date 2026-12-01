@@ -53,7 +53,7 @@
     {{-- 📊 كروت إحصائية سريعة --}}
     <div class="row g-3 mb-4">
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -67,7 +67,7 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -81,7 +81,7 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -95,7 +95,7 @@
             </div>
         </div>
         <div class="col-md-3">
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
@@ -166,7 +166,7 @@
 
         {{-- 🧩 تبويب: نظرة عامة --}}
         @if ($activeTab === 'overview')
-            <div class="card shadow-sm border-0 rounded-4 mb-3">
+            <div class="card shadow-sm border-0 rounded-2 mb-3">
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-4">
@@ -205,7 +205,7 @@
 
         {{-- 👥 تبويب: الأعضاء --}}
         @if ($activeTab === 'members')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-team-line me-1"></i> {{ __('gym_trans.members_list') }}</h5>
                     <div class="d-flex gap-2">
@@ -303,7 +303,7 @@
 
         {{-- 🎟️ تبويب: الاشتراكات --}}
         @if ($activeTab === 'subscriptions')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-vip-line me-1"></i> {{ __('gym_trans.subscriptions_list') }}</h5>
                     <div class="d-flex gap-2">
@@ -320,7 +320,7 @@
                     <div class="row g-3">
                         @forelse($plans ?? [] as $plan)
                             <div class="col-md-4">
-                                <div class="card border-0 shadow-sm rounded-4 h-100">
+                                <div class="card border-0 shadow-sm rounded-2 h-100">
                                     <div class="card-body d-flex flex-column">
                                         <h5 class="mb-1">{{ $plan->name }}</h5>
                                         <div class="text-muted small mb-2">{{ $plan->duration_days }}
@@ -358,7 +358,7 @@
 
         {{-- 🗓️ تبويب: الحصص --}}
         @if ($activeTab === 'classes')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-calendar-check-line me-1"></i>
                         {{ __('gym_trans.classes_schedule') }}</h5>
@@ -433,7 +433,7 @@
 
         {{-- 🧑‍🏫 تبويب: المدربون --}}
         @if ($activeTab === 'trainers')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-user-star-line me-1"></i> {{ __('gym_trans.trainers_list') }}
                     </h5>
@@ -451,7 +451,7 @@
                     <div class="row g-3">
                         @forelse($trainers ?? [] as $tr)
                             <div class="col-md-4">
-                                <div class="card border-0 shadow-sm rounded-4 h-100">
+                                <div class="card border-0 shadow-sm rounded-2 h-100">
                                     <div class="card-body d-flex flex-column">
                                         <div class="d-flex align-items-center justify-content-between">
                                             <h5 class="mb-0">{{ $tr->name }}</h5>
@@ -483,7 +483,7 @@
 
         {{-- ✅ تبويب: الحضور --}}
         @if ($activeTab === 'attendance')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-door-open-line me-1"></i> {{ __('gym_trans.attendance_today') }}
                     </h5>
@@ -544,7 +544,7 @@
 
         {{-- 💳 تبويب: المدفوعات --}}
         @if ($activeTab === 'payments')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-bank-card-line me-1"></i> {{ __('gym_trans.payments_list') }}
                     </h5>
@@ -618,7 +618,7 @@
 
         {{-- 📈 تبويب: التقارير --}}
         @if ($activeTab === 'reports')
-            <div class="card shadow-sm border-0 rounded-4">
+            <div class="card shadow-sm border-0 rounded-2">
                 <div class="card-header bg-light d-flex align-items-center justify-content-between">
                     <h5 class="mb-0"><i class="ri-bar-chart-2-line me-1"></i> {{ __('gym_trans.reports_center') }}
                     </h5>
@@ -657,7 +657,7 @@
     <div class="modal fade @if ($modal === 'member') show d-block @endif" tabindex="-1"
         style="@if ($modal === 'member') display:block; background:rgba(0,0,0,.5) @endif">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
-            <div class="modal-content rounded-4">
+            <div class="modal-content rounded-2">
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="ri-user-add-line me-1"></i>
@@ -731,7 +731,7 @@
     <div class="modal fade @if ($modal === 'subscription') show d-block @endif" tabindex="-1"
         style="@if ($modal === 'subscription') display:block; background:rgba(0,0,0,.5) @endif">
         <div class="modal-dialog">
-            <div class="modal-content rounded-4">
+            <div class="modal-content rounded-2">
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="ri-vip-crown-line me-1"></i>
@@ -796,7 +796,7 @@
     <div class="modal fade @if ($modal === 'class') show d-block @endif" tabindex="-1"
         style="@if ($modal === 'class') display:block; background:rgba(0,0,0,.5) @endif">
         <div class="modal-dialog">
-            <div class="modal-content rounded-4">
+            <div class="modal-content rounded-2">
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="ri-calendar-event-line me-1"></i>
@@ -866,7 +866,7 @@
     <div class="modal fade @if ($modal === 'payment') show d-block @endif" tabindex="-1"
         style="@if ($modal === 'payment') display:block; background:rgba(0,0,0,.5) @endif">
         <div class="modal-dialog">
-            <div class="modal-content rounded-4">
+            <div class="modal-content rounded-2">
                 <div class="modal-header">
                     <h5 class="modal-title">
                         <i class="ri-bank-card-line me-1"></i> {{ __('gym_trans.record_payment') }}
@@ -943,7 +943,7 @@
     <div class="modal fade @if ($confirmingDelete) show d-block @endif" tabindex="-1"
         style="@if ($confirmingDelete) display:block; background:rgba(0,0,0,.5) @endif">
         <div class="modal-dialog">
-            <div class="modal-content rounded-4">
+            <div class="modal-content rounded-2">
                 <div class="modal-header">
                     <h5 class="modal-title text-danger">
                         <i class="ri-error-warning-line me-1"></i> {{ __('gym_trans.confirm_delete') }}

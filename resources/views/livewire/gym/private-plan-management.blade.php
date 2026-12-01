@@ -2,14 +2,14 @@
 
     {{-- ✅ التنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-3 shadow-sm">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3 shadow-sm">
             <i class="ri-check-double-line me-2"></i> {{ session('success') }}
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
 
     {{-- 🔹 Tabs --}}
-    <ul class="nav nav-pills mb-3 bg-white rounded-3 p-1 shadow-sm" role="tablist" style="border: 1px solid #e0e0e0;">
+    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid #E2E8F0;">
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} w-100 rounded-2"
                 wire:click="setTab('list')">
@@ -28,7 +28,7 @@
     <div class="tab-content">
         {{-- 🧾 قائمة الجلسات --}}
         @if ($activeTab === 'list')
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header bg-white py-2">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-4">
@@ -55,7 +55,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
-                            <thead style="background: #f5f5f5;">
+                            <thead style="background: #F1F5F9;">
                                 <tr>
                                     <th>#</th>
                                     <th>اسم الخطة</th>
@@ -119,9 +119,9 @@
 
         {{-- 🧩 نموذج الإضافة والتعديل --}}
         @if ($activeTab === 'form')
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header border-0 text-white fw-bold"
-                    style="background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);">
+                    style="background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);">
                     <i class="ri-add-circle-line me-1"></i>
                     {{ $selected_id ? 'تعديل خطة الجلسة الخاصة' : 'إضافة خطة جلسة جديدة' }}
                 </div>
@@ -220,22 +220,22 @@
 <style>
     .nav-pills .nav-link {
         transition: all 0.2s ease;
-        color: #616161;
+        color: #475569;
         font-size: 0.9rem;
     }
 
     .nav-pills .nav-link.active {
-        background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
         color: white;
     }
 
     .table tbody tr:hover {
-        background-color: #f9f9f9;
+        background-color: #F8FAFC;
     }
 
     .form-control:focus,
     .form-select:focus {
-        border-color: #5e72e4;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.1rem rgba(94, 114, 228, 0.25);
     }
 </style>

@@ -2,9 +2,9 @@
 
     {{-- ✅ تنبيهات --}}
     @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show border-0 rounded-3 mb-3" style="background: #d1f4e0;">
+        <div class="alert alert-success alert-dismissible fade show border-0 rounded-2 mb-3" style="background: #DCFCE7;">
             <div class="d-flex align-items-center">
-                <i class="ri-check-double-line fs-5 me-2" style="color: #28a745;"></i>
+                <i class="ri-check-double-line fs-5 me-2" style="color: #16A34A;"></i>
                 <div style="color: #155724;">
                     <strong>تم!</strong> {{ session('success') }}
                 </div>
@@ -16,7 +16,7 @@
     {{-- 📊 إحصائيات --}}
     <div class="row g-2 mb-3">
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-3" style="background:#e3f2fd;">
+            <div class="card border-0 rounded-2" style="background:#FFF7ED;">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-primary">{{ \App\Models\Gym\SubscriptionPlan::count() }}</h4>
@@ -27,7 +27,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-3" style="background:#e8f5e9;">
+            <div class="card border-0 rounded-2" style="background:#DCFCE7;">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-success">
@@ -39,7 +39,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-3" style="background:#fff3e0;">
+            <div class="card border-0 rounded-2" style="background:#FFF7ED;">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-warning">
@@ -53,7 +53,7 @@
     </div>
 
     {{-- 🔹 التبويبات --}}
-    <ul class="nav nav-pills mb-3 bg-white rounded-3 p-1 shadow-sm" role="tablist">
+    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist">
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} w-100 rounded-2"
                 wire:click="setTab('list')">
@@ -73,7 +73,7 @@
 
         {{-- 📋 قائمة الخطط --}}
         @if ($activeTab === 'list')
-            <div class="card border-0 shadow-sm rounded-3">
+            <div class="card border-0 shadow-sm rounded-2">
                 <div class="card-header bg-white border-0 py-2">
                     <div class="row g-2 align-items-center">
                         <div class="col-md-4">
@@ -100,7 +100,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead style="background:#f5f5f5;">
+                            <thead style="background:#F1F5F9;">
                                 <tr>
                                     <th>#</th>
                                     <th>اسم الخطة</th>
@@ -150,9 +150,9 @@
 
         {{-- ➕ نموذج الإضافة --}}
         @if ($activeTab === 'form')
-            <div class="card border-0 rounded-3 shadow-sm">
+            <div class="card border-0 rounded-2 shadow-sm">
                 <div class="card-header border-0 py-2"
-                    style="background: linear-gradient(135deg,#5e72e4 0%,#825ee4 100%);">
+                    style="background: linear-gradient(135deg,#F97316 0%,#EA580C 100%);">
                     <h6 class="text-white mb-0 fw-bold"><i
                             class="ri-add-line me-1"></i>{{ $selected_id ? 'تعديل خطة' : 'إضافة خطة جديدة' }}</h6>
                 </div>
@@ -249,21 +249,21 @@
 
 <style>
     .nav-pills .nav-link.active {
-        background: linear-gradient(135deg, #5e72e4 0%, #825ee4 100%);
+        background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
         color: white;
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background-color: #f5f5f5;
+        background-color: #F1F5F9;
     }
 
     .table tbody tr:hover {
-        background: #fafafa;
+        background: #F8FAFC;
     }
 
     .form-control:focus,
     .form-select:focus {
-        border-color: #5e72e4;
+        border-color: #F97316;
         box-shadow: 0 0 0 0.1rem rgba(94, 114, 228, 0.25);
     }
 </style>
