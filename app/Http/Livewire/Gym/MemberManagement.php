@@ -97,8 +97,8 @@ public $session_subscription_id, $session_trainer_id, $session_date,
             $viewMember = Member::with(['branch', 'subscriptions.plan', 'subscriptions.trainer', 'privateSessions.trainer'])->find($this->viewMemberId);
 
             if ($viewMember) {
-                $subscriptions = $viewMember->subscriptions()->latest('start_date')->get();
-                $privateSessions = $viewMember->privateSessions()->latest('session_date')->get();
+                $subscriptions = $viewMember->subscriptions->sortByDesc('start_date')->values();
+                $privateSessions = $viewMember->privateSessions->sortByDesc('session_date')->values();
             }
         }
 
