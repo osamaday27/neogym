@@ -35,6 +35,7 @@
 
 
 
+<link href="{{ asset('assets/css/irondesk.css') }}?v=1" rel="stylesheet" type="text/css" />
 @yield('css')
 
 <script>
