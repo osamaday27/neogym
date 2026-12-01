@@ -32,11 +32,19 @@ class MemberSubscription extends Model
         'auto_renew',
         'notification_sent',
         'notes',
+        'frozen_at',
+        'user_id',
     ];
 
     protected $casts = [
         'start_date' => 'date',
         'end_date' => 'date',
+        'frozen_at' => 'date',
+        'price' => 'decimal:2',
+        'discount' => 'decimal:2',
+        'total' => 'decimal:2',
+        'paid_amount' => 'decimal:2',
+        'remaining_amount' => 'decimal:2',
         'auto_renew' => 'boolean',
         'notification_sent' => 'boolean',
     ];
@@ -74,28 +82,31 @@ public function plan()
     // ⚙️ الدوال الذكية (Accessors & Helpers)
     // ============================
 
-    /** حساب عدد الجلسات المستخدمة */
-    public function getUsedSessionsAttribute()
+    /** Used PT sessions. Uses withCount('usedSessions') when eager-loaded to avoid N+1. */
+    public function usedSessions()
     {
-        return $this->privateSessions()
-            ->whereIn('status', ['completed', 'missed'])
-            ->count();
+        return $this->privateSessions()->whereIn('status', ['completed', 'missed']);
     }
 
-    /** حساب عدد الجلسات المتبقية (تلقائيًا) */
+    public function getUsedSessionsAttribute()
+    {
+        return $this->attributes['used_sessions_count'] ?? $this->usedSessions()->count();
+    }
+
+    /** Remaining sessions: stored column wins; otherwise derived from plan minus used. */
     public function getRemainingSessionsAttribute($value)
     {
-        $total = $this->plan->total_sessions ?? 0;
-        $used = $this->privateSessions()
-            ->whereIn('status', ['completed', 'missed'])
-            ->count();
-        return $total - $used;
+        if ($value !== null) {
+            return (int) $value;
+        }
+
+        return max((int) ($this->plan->total_sessions ?? 0) - $this->used_sessions, 0);
     }
 
     /** هل الاشتراك ساري الآن؟ */
     public function getIsActiveAttribute()
     {
-        return $this->status === 'active' && $this->end_date->isFuture();
+        return $this->status === 'active' && $this->end_date->endOfDay()->isFuture();
     }
 
     /** التحقق من الانتهاء */
