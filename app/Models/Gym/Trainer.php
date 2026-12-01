@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\gym;
+namespace App\Models\Gym;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -66,6 +66,6 @@ class Trainer extends Model
 
     public function user()
     {
-        return $this->belongsTo(\App\Models\User::class, 'user_id');
+        return $this->belongsTo(\App\User::class, 'user_id');
     }
 }

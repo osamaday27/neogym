@@ -32,7 +32,7 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #1976d2;">{{ \App\Models\gym\Member::count() }}</h4>
+                            <h4 class="fw-bold mb-0" style="color: #1976d2;">{{ \App\Models\Gym\Member::count() }}</h4>
                             <small style="color: #0d47a1;">إجمالي الأعضاء</small>
                         </div>
                         <i class="ri-team-line fs-3" style="color: #1976d2; opacity: 0.3;"></i>
@@ -46,7 +46,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h4 class="fw-bold mb-0" style="color: #388e3c;">
-                                {{ \App\Models\gym\Member::where('status', 'active')->count() }}</h4>
+                                {{ \App\Models\Gym\Member::where('status', 'active')->count() }}</h4>
                             <small style="color: #1b5e20;">نشط</small>
                         </div>
                         <i class="ri-checkbox-circle-line fs-3" style="color: #388e3c; opacity: 0.3;"></i>
@@ -60,7 +60,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h4 class="fw-bold mb-0" style="color: #f57c00;">
-                                {{ \App\Models\gym\Member::whereMonth('created_at', now()->month)->count() }}</h4>
+                                {{ \App\Models\Gym\Member::whereMonth('created_at', now()->month)->count() }}</h4>
                             <small style="color: #e65100;">هذا الشهر</small>
                         </div>
                         <i class="ri-user-add-line fs-3" style="color: #f57c00; opacity: 0.3;"></i>
@@ -74,7 +74,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h4 class="fw-bold mb-0" style="color: #c2185b;">
-                                {{ \App\Models\gym\Member::where('status', 'inactive')->count() }}</h4>
+                                {{ \App\Models\Gym\Member::where('status', 'inactive')->count() }}</h4>
                             <small style="color: #880e4f;">غير نشط</small>
                         </div>
                         <i class="ri-user-unfollow-line fs-3" style="color: #c2185b; opacity: 0.3;"></i>
@@ -604,7 +604,7 @@
                                                     <select wire:model="sub_plan_id"
                                                         class="form-select form-select-sm" required>
                                                         <option value="">اختر الخطة</option>
-                                                        @foreach (\App\Models\gym\MembershipPlan::where('is_active', true)->get() as $plan)
+                                                        @foreach (\App\Models\Gym\MembershipPlan::where('is_active', true)->get() as $plan)
                                                             <option value="{{ $plan->id }}">{{ $plan->name }} -
                                                                 {{ $plan->price }} جنيه</option>
                                                         @endforeach
@@ -737,7 +737,7 @@
                                                     <select wire:model="session_trainer_id"
                                                         class="form-select form-select-sm" required>
                                                         <option value="">اختر المدرب</option>
-                                                        @foreach (\App\Models\gym\Trainer::where('status', 'active')->get() as $trainer)
+                                                        @foreach (\App\Models\Gym\Trainer::where('status', 'active')->get() as $trainer)
                                                             <option value="{{ $trainer->id }}">{{ $trainer->name }}
                                                             </option>
                                                         @endforeach

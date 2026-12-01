@@ -3,7 +3,7 @@
 namespace App\Http\Livewire\Gym;
 
 use Livewire\Component;
-use App\Models\gym\{MemberSubscription, PrivatePlan};
+use App\Models\Gym\{MemberSubscription, PrivatePlan};
 use App\User;
 use Illuminate\Support\Facades\DB;
 

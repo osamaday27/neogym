@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\gym;
+namespace App\Models\Gym;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -33,6 +33,6 @@ class TrainerCommission extends Model
     // 🔗 العلاقة مع المستخدم الذي اعتمد العمولة
     public function approver()
     {
-        return $this->belongsTo(\App\Models\User::class, 'approved_by');
+        return $this->belongsTo(\App\User::class, 'approved_by');
     }
 }

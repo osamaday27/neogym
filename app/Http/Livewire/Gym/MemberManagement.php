@@ -5,8 +5,8 @@ namespace App\Http\Livewire\Gym;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
-use App\Models\gym\Member;
-use App\Models\gym\Branch;
+use App\Models\Gym\Member;
+use App\Models\Gym\Branch;
 use Illuminate\Support\Facades\Storage;
 use App\Traits\web\file_storage;
 
@@ -252,7 +252,7 @@ public $session_subscription_id, $session_trainer_id, $session_date,
             $total = $this->sub_price - $this->sub_discount;
             $remaining = $total - $this->sub_paid_amount;
 
-            \App\Models\gym\MemberSubscription::create([
+            \App\Models\Gym\MemberSubscription::create([
                 'member_id' => $this->viewMemberId,
                 'plan_id' => $this->sub_plan_id,
                 'trainer_id' => $this->sub_trainer_id,
@@ -304,7 +304,7 @@ public $session_subscription_id, $session_trainer_id, $session_date,
         ]);
 
         try {
-            \App\Models\gym\PrivateSession::create([
+            \App\Models\Gym\PrivateSession::create([
                 'member_id' => $this->viewMemberId,
                 'trainer_id' => $this->session_trainer_id,
                 'subscription_id' => $this->session_subscription_id,

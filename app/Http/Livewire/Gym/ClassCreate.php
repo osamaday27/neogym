@@ -4,7 +4,7 @@ namespace App\Http\Livewire\Gym;
 
 use Livewire\Component;
 use App\Models\Gym\GymClass;
-use App\Models\gym\Trainer;
+use App\Models\Gym\Trainer;
 
 class ClassCreate extends Component
 {

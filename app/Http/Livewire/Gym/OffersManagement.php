@@ -4,7 +4,7 @@ namespace App\Http\Livewire\Gym;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\gym\Offer;
+use App\Models\Gym\Offer;
 use Illuminate\Support\Facades\Auth;
 
 class OffersManagement extends Component

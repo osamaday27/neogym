@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Gym;
 
 use App\Http\Controllers\Controller;
-use App\Models\gym\SalesTransaction;
+use App\Models\Gym\SalesTransaction;
 use Mpdf\Mpdf;
 
 class InvoiceController extends Controller

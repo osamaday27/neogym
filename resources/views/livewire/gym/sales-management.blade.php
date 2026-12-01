@@ -147,7 +147,7 @@
                                 <td>{{ $index + 1 }}</td>
                                 <td>
                                     @if (isset($record->member_id))
-                                        {{ \App\Models\gym\Member::find($record->member_id)?->full_name ?? '-' }}
+                                        {{ \App\Models\Gym\Member::find($record->member_id)?->full_name ?? '-' }}
                                     @else
                                         -
                                     @endif
@@ -155,7 +155,7 @@
                                 <td>{{ $record->sales_person ?? '-' }}</td>
                                 <td>
                                     @if (isset($record->plan_id))
-                                        {{ \App\Models\gym\SubscriptionPlan::find($record->plan_id)?->getNameTrans() ?? '-' }}
+                                        {{ \App\Models\Gym\SubscriptionPlan::find($record->plan_id)?->getNameTrans() ?? '-' }}
                                     @else
                                         -
                                     @endif

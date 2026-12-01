@@ -38,7 +38,7 @@ class PrivatePlanSale extends Model
     public function member() { return $this->belongsTo(Member::class, 'member_id'); }
     public function plan() { return $this->belongsTo(PrivatePlan::class, 'plan_id'); }
     public function trainer() { return $this->belongsTo(Trainer::class, 'trainer_id'); }
-    public function salesperson() { return $this->belongsTo(\App\Models\User::class, 'sales_user_id'); }
+    public function salesperson() { return $this->belongsTo(\App\User::class, 'sales_user_id'); }
      public function payments()
     {
         return $this->hasMany(GymPayment::class, 'transaction_id');

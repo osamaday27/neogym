@@ -4,8 +4,8 @@ namespace App\Http\Livewire\Gym;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\gym\PrivatePlan;
-use App\Models\gym\Trainer;
+use App\Models\Gym\PrivatePlan;
+use App\Models\Gym\Trainer;
 use Illuminate\Support\Facades\Auth;
 
 class PrivatePlanManagement extends Component
@@ -56,7 +56,7 @@ class PrivatePlanManagement extends Component
         ->orderBy('id', 'desc') // ✅ استبدال orderBy('name') إلى id أو أي عمود حقيقي
         ->paginate(10);
 
-    $trainers = \App\Models\gym\Trainer::select('id', 'first_name', 'last_name')->get();
+    $trainers = \App\Models\Gym\Trainer::select('id', 'first_name', 'last_name')->get();
 
     return view('livewire.gym.private-plan-management', compact('plans', 'trainers'));
 }

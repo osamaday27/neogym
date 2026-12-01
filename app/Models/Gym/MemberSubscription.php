@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\gym;
+namespace App\Models\Gym;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -54,7 +54,7 @@ class MemberSubscription extends Model
     /** خطة الاشتراك */
 public function plan()
 {
-    return $this->belongsTo(\App\Models\gym\SubscriptionPlan::class, 'plan_id');
+    return $this->belongsTo(\App\Models\Gym\SubscriptionPlan::class, 'plan_id');
 }
 
 

@@ -17,7 +17,7 @@
             <div class="card border-0 rounded-4 shadow-sm" style="background:#e3f2fd;">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
-                        <h4 class="fw-bold text-primary mb-0">{{ \App\Models\gym\Trainer::count() }}</h4>
+                        <h4 class="fw-bold text-primary mb-0">{{ \App\Models\Gym\Trainer::count() }}</h4>
                         <small class="text-muted">إجمالي المدربين</small>
                     </div>
                     <i class="ri-user-star-line fs-3 text-primary opacity-25"></i>
@@ -29,7 +29,7 @@
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-success mb-0">
-                            {{ \App\Models\gym\Trainer::where('status', 'active')->count() }}</h4>
+                            {{ \App\Models\Gym\Trainer::where('status', 'active')->count() }}</h4>
                         <small class="text-muted">نشط</small>
                     </div>
                     <i class="ri-checkbox-circle-line fs-3 text-success opacity-25"></i>
@@ -41,7 +41,7 @@
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-warning mb-0">
-                            {{ \App\Models\gym\Trainer::where('status', 'vacation')->count() }}</h4>
+                            {{ \App\Models\Gym\Trainer::where('status', 'vacation')->count() }}</h4>
                         <small class="text-muted">في إجازة</small>
                     </div>
                     <i class="ri-time-line fs-3 text-warning opacity-25"></i>
@@ -53,7 +53,7 @@
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-danger mb-0">
-                            {{ \App\Models\gym\Trainer::where('status', 'inactive')->count() }}</h4>
+                            {{ \App\Models\Gym\Trainer::where('status', 'inactive')->count() }}</h4>
                         <small class="text-muted">غير نشط</small>
                     </div>
                     <i class="ri-user-unfollow-line fs-3 text-danger opacity-25"></i>

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\gym;
+namespace App\Models\Gym;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -46,25 +46,25 @@ class member extends Model
     // علاقات اختيارية
     public function branch()
     {
-        return $this->belongsTo(\App\Models\gym\branch::class, 'branch_id');
+        return $this->belongsTo(\App\Models\Gym\Branch::class, 'branch_id');
     }
 
     public function createdBy()
     {
-        return $this->belongsTo(\App\Models\User::class, 'user_id');
+        return $this->belongsTo(\App\User::class, 'user_id');
     }
 
     public function updater()
     {
-        return $this->belongsTo(\App\Models\User::class, 'updated_by');
+        return $this->belongsTo(\App\User::class, 'updated_by');
     }
     public function privateSessions()
     {
-        return $this->hasMany(\App\Models\gym\PrivateSession::class, 'member_id');
+        return $this->hasMany(\App\Models\Gym\PrivateSession::class, 'member_id');
     }
    public function subscriptions()
 {
-    return $this->hasMany(\App\Models\gym\MemberSubscription::class, 'member_id');
+    return $this->hasMany(\App\Models\Gym\MemberSubscription::class, 'member_id');
 }
 
     public function attendances()

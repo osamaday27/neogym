@@ -5,8 +5,8 @@ namespace App\Http\Livewire\gym;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
-use App\Models\gym\Trainer;
-use App\Models\gym\Branch;
+use App\Models\Gym\Trainer;
+use App\Models\Gym\Branch;
 use App\Traits\web\file_storage;
 
 class TrainerManagement extends Component

@@ -19,7 +19,7 @@
             <div class="card border-0 rounded-3" style="background:#e3f2fd;">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
-                        <h4 class="fw-bold mb-0 text-primary">{{ \App\Models\gym\SubscriptionPlan::count() }}</h4>
+                        <h4 class="fw-bold mb-0 text-primary">{{ \App\Models\Gym\SubscriptionPlan::count() }}</h4>
                         <small class="text-primary">إجمالي الخطط</small>
                     </div>
                     <i class="ri-file-list-3-line fs-3 text-primary" style="opacity:.3"></i>
@@ -31,7 +31,7 @@
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-success">
-                            {{ \App\Models\gym\SubscriptionPlan::where('status', 'active')->count() }}</h4>
+                            {{ \App\Models\Gym\SubscriptionPlan::where('status', 'active')->count() }}</h4>
                         <small class="text-success">نشطة</small>
                     </div>
                     <i class="ri-check-line fs-3 text-success" style="opacity:.3"></i>
@@ -43,7 +43,7 @@
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-warning">
-                            {{ \App\Models\gym\SubscriptionPlan::where('status', 'inactive')->count() }}</h4>
+                            {{ \App\Models\Gym\SubscriptionPlan::where('status', 'inactive')->count() }}</h4>
                         <small class="text-warning">متوقفة</small>
                     </div>
                     <i class="ri-pause-circle-line fs-3 text-warning" style="opacity:.3"></i>

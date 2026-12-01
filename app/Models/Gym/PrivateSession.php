@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models\gym;
+namespace App\Models\Gym;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;

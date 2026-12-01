@@ -4,7 +4,7 @@ namespace App\Http\Livewire\Gym;
 
 use Livewire\Component;
 use Livewire\WithPagination;
-use App\Models\gym\SubscriptionPlan;
+use App\Models\Gym\SubscriptionPlan;
 use Illuminate\Validation\Rule;
 
 class SubscriptionPlanManagement extends Component

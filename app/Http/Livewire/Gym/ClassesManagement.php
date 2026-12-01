@@ -6,7 +6,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Illuminate\Validation\Rule;
 use App\Models\Gym\GymClass;
-use App\Models\gym\Trainer;
+use App\Models\Gym\Trainer;
 
 class ClassesManagement extends Component
 {
