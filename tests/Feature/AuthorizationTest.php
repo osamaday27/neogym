@@ -37,7 +37,8 @@ class AuthorizationTest extends TestCase
         $this->actingAs($this->staff([GymPermissions::DASHBOARD, GymPermissions::MEMBERS]));
 
         Livewire::test(GymDashboard::class)
-            ->assertSet('activeTab', 'members')
+            ->assertSet('activeTab', 'overview')
+            ->call('changeTab', 'members')->assertSet('activeTab', 'members')
             ->call('changeTab', 'reports')
             ->assertForbidden();
     }

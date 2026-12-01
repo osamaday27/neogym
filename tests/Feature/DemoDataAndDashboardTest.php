@@ -34,7 +34,7 @@ class DemoDataAndDashboardTest extends TestCase
         $this->actingAs($this->owner());
         $this->seed(DemoDataSeeder::class);
 
-        Livewire::test(OverviewDashboard::class)->assertOk()->assertSee('IRON', false);
+        Livewire::test(OverviewDashboard::class)->assertOk()->assertSee('DEMO', false);
         $reports = Livewire::test(ReportCenter::class)->assertOk();
         foreach (['today', 'week', 'quarter', 'year'] as $period) {
             $reports->call('setPeriod', $period)->assertOk();

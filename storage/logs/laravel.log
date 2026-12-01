@@ -98259,3 +98259,23 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 [2026-12-02 01:40:05] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:40:06] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 01:40:08] testing.INFO: IronDesk: expired 1 subscriptions  
+[2026-12-02 01:40:16] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-84adfc962c8ea126.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-84adfc962c8ea126.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-84adfc962c8ea126.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 01:40:17] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-e16124f16019cc7a.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-e16124f16019cc7a.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-e16124f16019cc7a.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 01:40:19] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-2af9d5f70b7301f6.php:114)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-2af9d5f70b7301f6.php(71): class@anonymous->bootPest()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-2af9d5f70b7301f6.php(294): class@anonymous->all()
+#2 {main}
+"} 
+[2026-12-02 01:40:23] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:40:23] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
