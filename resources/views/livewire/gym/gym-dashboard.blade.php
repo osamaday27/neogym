@@ -13,26 +13,41 @@
         </div>
     @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h4 class="fw-bold mb-0 text-dark">
-            <i class="ri-fitness-line text-primary"></i> {{ __('gym_trans.title') }}
-        </h4>
-        <span class="text-muted"><i class="ri-calendar-line"></i> {{ now()->translatedFormat('l, d F Y') }}</span>
+    <div class="id-page-head">
+        <h4><i class="ri-boxing-line"></i> {{ __('gym_trans.title') }}</h4>
+        <span class="text-muted d-inline-flex align-items-center gap-1">
+            <i class="ri-calendar-line"></i> {{ now()->translatedFormat('l, d F Y') }}
+        </span>
     </div>
 
-    <ul class="nav nav-tabs mb-4" id="gymTabs" role="tablist">
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3">
+            <x-irondesk.stat-card icon="ri-team-line" tone="primary" :label="__('Active members')" :value="number_format($stats['active_members'] ?? 0)" />
+        </div>
+        <div class="col-6 col-xl-3">
+            <x-irondesk.stat-card icon="ri-login-circle-line" tone="success" :label="__('Check-ins today')" :value="number_format($stats['today_checkins'] ?? 0)" />
+        </div>
+        <div class="col-6 col-xl-3">
+            <x-irondesk.stat-card icon="ri-money-dollar-circle-line" tone="warning" :label="__('Revenue this month')" :value="number_format($stats['month_revenue'] ?? 0, 2)" />
+        </div>
+        <div class="col-6 col-xl-3">
+            <x-irondesk.stat-card icon="ri-calendar-event-line" tone="info" :label="__('Classes today')" :value="number_format($stats['classes_today'] ?? 0)" />
+        </div>
+    </div>
+
+    <ul class="nav nav-tabs mb-4" id="gymTabs" role="tablist" aria-label="{{ __('Modules') }}">
         @php
             $tabs = [
-                'overview' => ['icon' => 'ri-dashboard-line', 'text' => __('gym_trans.overview_tab')],
-                'members' => ['icon' => 'ri-user-line', 'text' => __('gym_trans.members_tab')],
-                'sales' => ['icon' => 'ri-shopping-cart-line', 'text' => __('gym_trans.sales_tab')],
+                'overview' => ['icon' => 'ri-qr-scan-2-line', 'text' => __('gym_trans.overview_tab')],
+                'members' => ['icon' => 'ri-team-line', 'text' => __('gym_trans.members_tab')],
+                'sales' => ['icon' => 'ri-shopping-bag-3-line', 'text' => __('gym_trans.sales_tab')],
                 'subscriptions' => ['icon' => 'ri-vip-crown-line', 'text' => __('gym_trans.subscriptions_tab')],
-                'privateplan' => ['icon' => 'ri-run-line', 'text' => __('gym_trans.privateplan_tab')],
-                'classes' => ['icon' => 'ri-group-line', 'text' => __('gym_trans.classes_tab')],
+                'privateplan' => ['icon' => 'ri-boxing-line', 'text' => __('gym_trans.privateplan_tab')],
+                'classes' => ['icon' => 'ri-calendar-event-line', 'text' => __('gym_trans.classes_tab')],
                 'trainers' => ['icon' => 'ri-user-star-line', 'text' => __('gym_trans.trainers_tab')],
                 'attendance' => ['icon' => 'ri-calendar-check-line', 'text' => __('gym_trans.attendance_tab')],
                 'offers_management' => [
-                    'icon' => 'ri-hand-heart-line',
+                    'icon' => 'ri-price-tag-3-line',
                     'text' => __('gym_trans.offers_management_tab'),
                 ],
                 'coupons' => ['icon' => 'ri-ticket-2-line', 'text' => __('gym_trans.coupons_tab')],
@@ -128,29 +143,6 @@
 </div>
 
 <style>
-    .nav-tabs {
-        border-bottom: 2px solid #e5e7eb;
-    }
-
-    .nav-tabs .nav-link {
-        border: none;
-        color: #6b7280;
-        font-weight: 600;
-        padding: 10px 16px;
-        transition: all .2s;
-    }
-
-    .nav-tabs .nav-link.active {
-        border-bottom: 3px solid #3b82f6;
-        color: #111827;
-        background: #f9fafb;
-        pointer-events: none;
-        cursor: not-allowed;
-    }
-
-    .nav-tabs .disabled-tab {
-        opacity: 0.7;
-    }
 
     .global-toast-container {
         position: fixed;

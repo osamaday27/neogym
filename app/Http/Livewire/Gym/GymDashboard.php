@@ -20,6 +20,8 @@ class GymDashboard extends Component
     public $stats = [];
     public $componentKey = 'overview-1';
 
+    protected $queryString = ['activeTab' => ['as' => 'tab']];
+
     protected $listeners = [
         'globalBarcodeScanned' => 'handleGlobalBarcode',
     ];
@@ -27,7 +29,8 @@ class GymDashboard extends Component
     public function mount()
     {
         $allowed = $this->allowedTabs();
-        $this->activeTab = $allowed[0] ?? null;
+        $requested = request()->query('tab', $this->activeTab);
+        $this->activeTab = in_array($requested, $allowed, true) ? $requested : ($allowed[0] ?? null);
         $this->componentKey = $this->activeTab.'-1';
         $this->loadStats();
     }
