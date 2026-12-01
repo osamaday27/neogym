@@ -1,40 +1,64 @@
 <?php
 
-return [
-
-    /*
-    |--------------------------------------------------------------------------
-    | Pagination Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used by the paginator library to build
-    | the simple pagination links. You are free to change them to anything
-    | you want to customize your views to better match your application.
-    |
-    */
-    // Patient management
-    'system_settings' => 'اعدادات النظام',
-    'settings' => 'الاعدادات',
-    'Go_to_settings_now' => 'اذهب الان الي الاعدادات',
-    'Place_settings' => 'اعدادات الاماكن',
-    'specialization_settings' => 'اعدادات التخصصات',
-    'medical_settings' => 'اعدادات الطبية',
-    'currency_settings' => 'اعدادات العملاء',
-    'nationalities_settings' => 'اعدادات الجنسيات',
-    'contract_settings' => 'اعدادات التعاقدات',
-    'clinic_settings' => 'اعدادات العيادة',
-    'general_settings' => 'اعدادات عامة',
-    'scheduling_settings' => 'اعدادات الجدولة',
-
-
-    //Control buttons
-    'add' => 'اضافة',
-    'update' => 'تحديث',
-    'delete' => 'حذف',
-
-    
-    
-
-   
-    
-];
+return array (
+  'system_settings' => 'اعدادات النظام',
+  'settings' => 'الاعدادات',
+  'Go_to_settings_now' => 'اذهب الان الي الاعدادات',
+  'Place_settings' => 'اعدادات الاماكن',
+  'specialization_settings' => 'اعدادات التخصصات',
+  'medical_settings' => 'اعدادات الطبية',
+  'currency_settings' => 'اعدادات العملاء',
+  'nationalities_settings' => 'اعدادات الجنسيات',
+  'contract_settings' => 'اعدادات التعاقدات',
+  'clinic_settings' => 'اعدادات العيادة',
+  'general_settings' => 'اعدادات عامة',
+  'scheduling_settings' => 'اعدادات الجدولة',
+  'add' => 'اضافة',
+  'update' => 'تحديث',
+  'delete' => 'حذف',
+  'area' => 'إعدادات المناطق',
+  'add_new_area' => 'إضافة منطقة جديدة',
+  'sr_no' => 'م',
+  'id' => 'المعرف',
+  'name_ar' => 'الاسم بالعربية',
+  'name_en' => 'الاسم بالإنجليزية',
+  'name_Countries' => 'اسم الدولة',
+  'name_governmentes' => 'اسم المحافظة',
+  'name_city' => 'اسم المدينة',
+  'create_date' => 'تاريخ الإنشاء',
+  'action' => 'الإجراءات',
+  'update_area' => 'تعديل المنطقة',
+  'countries_select' => 'اختر الدولة',
+  'government_select' => 'اختر المحافظة',
+  'city_select' => 'اختر المدينة',
+  'submit' => 'حفظ',
+  'massagedelete_area' => 'حذف المنطقة',
+  'massagedelete_d' => 'أنت على وشك حذف البيانات الآن',
+  'massagedelete_p' => 'هل تريد حذف',
+  'name_ar_enter' => 'أدخل الاسم بالعربية',
+  'name_en_enter' => 'أدخل الاسم بالإنجليزية',
+  'city' => 'إعدادات المدن',
+  'add_new_city' => 'إضافة مدينة جديدة',
+  'update_city' => 'تعديل المدينة',
+  'massagedelete_city' => 'حذف المدينة',
+  'countries' => 'إعدادات الدول',
+  'add_new_Countries' => 'إضافة دولة جديدة',
+  'update_Countries' => 'تعديل الدولة',
+  'massagedelete' => 'حذف الدولة',
+  'add_new_currencies' => 'إضافة عملة جديدة',
+  'default' => 'افتراضي',
+  'status' => 'الحالة',
+  'default_true' => 'نشط',
+  'default_false' => 'غير نشط',
+  'massagedelete_currencies' => 'حذف العملة',
+  'add_new_government' => 'إضافة محافظة جديدة',
+  'massagedelete_Government' => 'حذف المحافظة',
+  'add_new_nationalities' => 'إضافة جنسية جديدة',
+  'massagedelete_nationalities' => 'حذف الجنسية',
+  'governorate' => 'إعدادات المحافظات',
+  'specialization' => 'إدارة التخصصات',
+  'add_new_specialization' => 'إضافة تخصص جديد',
+  'update_specialization' => 'تعديل التخصص',
+  'existes' => 'هذا السجل موجود بالفعل',
+  'savesuccess' => 'تم الحفظ بنجاح',
+);
