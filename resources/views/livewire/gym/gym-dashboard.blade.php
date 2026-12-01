@@ -1,147 +1,73 @@
-<div dir="rtl">
-
-    @if (session()->has('success'))
-        <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-pill px-4">
-            <i class="ri-check-double-line me-2"></i> {{ session('success') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-    @if (session()->has('error'))
-        <div class="alert alert-danger alert-dismissible fade show shadow-sm rounded-pill px-4">
-            <i class="ri-error-warning-line me-2"></i> {{ session('error') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="id-page-head">
-        <h4><i class="ri-boxing-line"></i> {{ __('gym_trans.title') }}</h4>
-        <span class="text-muted d-inline-flex align-items-center gap-1">
-            <i class="ri-calendar-line"></i> {{ now()->translatedFormat('l, d F Y') }}
-        </span>
-    </div>
-
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-xl-3">
-            <x-irondesk.stat-card icon="ri-team-line" tone="primary" :label="__('Active members')" :value="number_format($stats['active_members'] ?? 0)" />
-        </div>
-        <div class="col-6 col-xl-3">
-            <x-irondesk.stat-card icon="ri-login-circle-line" tone="success" :label="__('Check-ins today')" :value="number_format($stats['today_checkins'] ?? 0)" />
-        </div>
-        <div class="col-6 col-xl-3">
-            <x-irondesk.stat-card icon="ri-money-dollar-circle-line" tone="warning" :label="__('Revenue this month')" :value="number_format($stats['month_revenue'] ?? 0, 2)" />
-        </div>
-        <div class="col-6 col-xl-3">
-            <x-irondesk.stat-card icon="ri-calendar-event-line" tone="info" :label="__('Classes today')" :value="number_format($stats['classes_today'] ?? 0)" />
-        </div>
-    </div>
-
-    <ul class="nav nav-tabs mb-4" id="gymTabs" role="tablist" aria-label="{{ __('Modules') }}">
-        @php
-            $tabs = [
-                'overview' => ['icon' => 'ri-qr-scan-2-line', 'text' => __('gym_trans.overview_tab')],
-                'members' => ['icon' => 'ri-team-line', 'text' => __('gym_trans.members_tab')],
-                'sales' => ['icon' => 'ri-shopping-bag-3-line', 'text' => __('gym_trans.sales_tab')],
-                'subscriptions' => ['icon' => 'ri-vip-crown-line', 'text' => __('gym_trans.subscriptions_tab')],
-                'privateplan' => ['icon' => 'ri-boxing-line', 'text' => __('gym_trans.privateplan_tab')],
-                'classes' => ['icon' => 'ri-calendar-event-line', 'text' => __('gym_trans.classes_tab')],
-                'trainers' => ['icon' => 'ri-user-star-line', 'text' => __('gym_trans.trainers_tab')],
-                'attendance' => ['icon' => 'ri-calendar-check-line', 'text' => __('gym_trans.attendance_tab')],
-                'offers_management' => [
-                    'icon' => 'ri-price-tag-3-line',
-                    'text' => __('gym_trans.offers_management_tab'),
-                ],
-                'coupons' => ['icon' => 'ri-ticket-2-line', 'text' => __('gym_trans.coupons_tab')],
-                'payments' => ['icon' => 'ri-bank-card-line', 'text' => __('gym_trans.payments_tab')],
-                'expenses' => [
-                    'icon' => 'ri-wallet-3-line',
-                    'text' => __('gym_trans.expenses_tab'),
-                ],
-                'reports' => ['icon' => 'ri-bar-chart-2-line', 'text' => __('gym_trans.reports_tab')],
-            ];
-        @endphp
-
-        @foreach (array_intersect_key($tabs, array_flip($allowedTabs)) as $key => $tab)
-            <li class="nav-item">
-                <button class="nav-link {{ $activeTab === $key ? 'active disabled-tab' : '' }}"
-                    wire:click="changeTab('{{ $key }}')" @if ($activeTab === $key) disabled @endif>
-                    <i class="{{ $tab['icon'] }}"></i> {{ $tab['text'] }}
-                </button>
-            </li>
-        @endforeach
-    </ul>
-
-    {{-- ✅ QuickCheckIn مخفي دائماً - للباركود العام --}}
-    <div
-        style="position: fixed; left: -10000px; opacity: 0; pointer-events: none; width: 1px; height: 1px; overflow: hidden;">
-        @can(\App\Support\GymPermissions::ATTENDANCE)
-        @livewire('gym.quick-check-in', ['isGlobal' => true], key('global-barcode-handler'))
-        @endcan
-    </div>
-
-    {{-- المحتوى --}}
-    <div class="tab-content">
-        @if (! $activeTab)
-            <x-irondesk.empty-state icon="lock" title="{{ __('No modules assigned') }}"
-                text="{{ __('Ask an administrator to grant you access to a module.') }}" />
+<div>
+    @foreach (['success' => 'ri-check-double-line', 'error' => 'ri-error-warning-line'] as $flash => $flashIcon)
+        @if (session()->has($flash))
+            <div class="alert alert-{{ $flash === 'error' ? 'danger' : 'success' }} alert-dismissible fade show d-flex align-items-center gap-2">
+                <i class="{{ $flashIcon }}"></i> {{ session($flash) }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
         @endif
+    @endforeach
+
+    {{-- Hidden global barcode listener: scanning works from any module --}}
+    @can(\App\Support\GymPermissions::ATTENDANCE)
+        <div style="position: fixed; left: -10000px; opacity: 0; pointer-events: none; width: 1px; height: 1px; overflow: hidden;">
+            @livewire('gym.quick-check-in', ['isGlobal' => true], key('global-barcode-handler'))
+        </div>
+    @endcan
+
+    @if (! $activeTab)
+        <x-irondesk.empty-state icon="lock" title="{{ app()->getLocale() === 'ar' ? 'لا توجد صلاحيات' : 'No modules assigned' }}"
+            text="{{ app()->getLocale() === 'ar' ? 'اطلب من المسؤول منحك صلاحية على أحد الأقسام.' : 'Ask an administrator to grant you access to a module.' }}" />
+    @elseif ($group && $activeTab !== 'overview')
+        @php $current = $group['modules'][$activeTab]; @endphp
+        <div class="id-module-head id-anim">
+            <span class="id-module-head__icon"><i class="{{ $current['icon'] }}"></i></span>
+            <div>
+                <h2>{{ $current['label'] }}</h2>
+                <p>{{ $group['label'] }} · {{ $current['description'] }}</p>
+            </div>
+        </div>
+
+        @if (count($group['modules']) > 1)
+            <div class="id-features id-stagger" role="tablist">
+                @foreach ($group['modules'] as $key => $module)
+                    <button type="button" role="tab" aria-selected="{{ $activeTab === $key ? 'true' : 'false' }}"
+                        class="id-feature id-lift {{ $activeTab === $key ? 'is-active' : '' }}"
+                        wire:click="changeTab('{{ $key }}')">
+                        <span class="id-feature__icon"><i class="{{ $module['icon'] }}"></i></span>
+                        <span class="min-w-0">
+                            <span class="id-feature__title d-block">{{ $module['label'] }}</span>
+                            <span class="id-feature__desc d-block">{{ $module['description'] }}</span>
+                        </span>
+                    </button>
+                @endforeach
+            </div>
+        @endif
+    @endif
+
+    <div wire:loading.delay wire:target="changeTab" class="w-100 mb-3">
+        <div class="progress"><div class="progress-bar progress-bar-striped progress-bar-animated w-100"></div></div>
+    </div>
+
+    <div wire:loading.remove wire:target="changeTab">
         @switch($activeTab)
-            @case('overview')
-                <div id="overview-display">
-                    @livewire('gym.quick-check-in', ['isGlobal' => false], key($componentKey))
-                </div>
-            @break
-
-            @case('members')
-                @livewire('gym.member-management', [], key($componentKey))
-            @break
-
-            @case('sales')
-                @livewire('gym.sales-management', [], key($componentKey))
-            @break
-
-            @case('subscriptions')
-                @livewire('gym.subscription-plan-management', [], key($componentKey))
-            @break
-
-            @case('privateplan')
-                @livewire('gym.private-plan-management', [], key($componentKey))
-            @break
-
-            @case('classes')
-                @livewire('gym.classes-management', [], key($componentKey))
-            @break
-
-            @case('trainers')
-                @livewire('gym.trainer-management', [], key($componentKey))
-            @break
-
-            @case('attendance')
-                @livewire('gym.attendance-management')
-            @break
-
-            @case('offers_management')
-                @livewire('gym.offers-management', [], key($componentKey))
-            @break
-
-            @case('coupons')
-                @livewire('gym.coupons', [], key($componentKey))
-            @break
-
-            @case('payments')
-                @livewire('gym.payment-management', [], key($componentKey))
-            @break
-
-            @case('expenses')
-                @livewire('gym.expenses-management', [], key($componentKey))
-            @break
-
-            @case('reports')
-                @livewire('gym.report-center', [], key($componentKey))
-            @break
+            @case('overview') @livewire('gym.overview-dashboard', [], key($componentKey)) @break
+            @case('checkin') @livewire('gym.quick-check-in', ['isGlobal' => false], key($componentKey)) @break
+            @case('members') @livewire('gym.member-management', [], key($componentKey)) @break
+            @case('sales') @livewire('gym.sales-management', [], key($componentKey)) @break
+            @case('subscriptions') @livewire('gym.subscription-plan-management', [], key($componentKey)) @break
+            @case('privateplan') @livewire('gym.private-plan-management', [], key($componentKey)) @break
+            @case('classes') @livewire('gym.classes-management', [], key($componentKey)) @break
+            @case('trainers') @livewire('gym.trainer-management', [], key($componentKey)) @break
+            @case('attendance') @livewire('gym.attendance-management', [], key($componentKey)) @break
+            @case('offers_management') @livewire('gym.offers-management', [], key($componentKey)) @break
+            @case('coupons') @livewire('gym.coupons', [], key($componentKey)) @break
+            @case('payments') @livewire('gym.payment-management', [], key($componentKey)) @break
+            @case('expenses') @livewire('gym.expenses-management', [], key($componentKey)) @break
+            @case('reports') @livewire('gym.report-center', [], key($componentKey)) @break
         @endswitch
     </div>
 </div>
-
 <style>
 
     .global-toast-container {
