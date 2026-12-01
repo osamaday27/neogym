@@ -98128,3 +98128,8 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 #87 D:\\work\\neogym\\vendor\\bin\\phpunit(122): include('D:\\\\work\\\\neogym\\\\...')
 #88 {main}
 "} 
+[2026-12-02 01:01:14] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:01:17] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:01:17] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:01:17] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 01:01:18] testing.INFO: IronDesk: expired 1 subscriptions  
