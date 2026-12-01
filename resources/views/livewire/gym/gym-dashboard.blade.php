@@ -1,4 +1,4 @@
-<div>
+<div data-id-dashboard>
     @foreach (['success' => 'ri-check-double-line', 'error' => 'ri-error-warning-line'] as $flash => $flashIcon)
         @if (session()->has($flash))
             <div class="alert alert-{{ $flash === 'error' ? 'danger' : 'success' }} alert-dismissible fade show d-flex align-items-center gap-2">
