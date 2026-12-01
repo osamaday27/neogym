@@ -30,10 +30,13 @@ class QuickCheckIn extends Component
         'member_code' => 'required|string|min:5'
     ];
 
-    protected $messages = [
-        'member_code.required' => __('يرجى إدخال كود العضو'),
-        'member_code.min' => __('كود العضو يجب أن يكون 5 أحرف على الأقل'),
-    ];
+    protected function messages(): array
+    {
+        return [
+            'member_code.required' => __('يرجى إدخال كود العضو'),
+            'member_code.min' => __('كود العضو يجب أن يكون 5 أحرف على الأقل'),
+        ];
+    }
 
     protected $listeners = [
         'refreshStats',

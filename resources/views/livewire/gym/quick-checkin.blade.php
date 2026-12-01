@@ -253,7 +253,7 @@
                         @endphp
                         <span
                             class="badge {{ $days < 0 ? 'bg-danger' : ($days < 5 ? 'bg-warning text-dark' : 'bg-success') }}">
-                            {{ $days >= 0 ? "باقي $days يوم" : __('منتهي منذ ') . abs($days) . __(' يوم') }}
+                            {{ $days >= 0 ? __('باقي :days يوم', ['days' => $days]) : __('منتهي منذ ') . abs($days) . __(' يوم') }}
                         </span>
                     </div>
                 @endif
