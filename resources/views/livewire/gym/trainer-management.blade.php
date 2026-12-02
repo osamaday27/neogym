@@ -14,7 +14,7 @@
     {{-- 📊 كروت إحصائيات --}}
     <div class="row g-3 mb-3">
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-2 shadow-sm" style="background:#FFF7ED;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background: var(--id-primary-50);">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-primary mb-0">{{ \App\Models\Gym\Trainer::count() }}</h4>
@@ -37,7 +37,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-2 shadow-sm" style="background:#FFF7ED;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background: var(--id-primary-50);">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-warning mb-0">
@@ -49,7 +49,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-2 shadow-sm" style="background:#FEE2E2;">
+            <div class="card border-0 rounded-2 shadow-sm" style="background: var(--id-danger-bg);">
                 <div class="card-body d-flex justify-content-between align-items-center p-3">
                     <div>
                         <h4 class="fw-bold text-danger mb-0">

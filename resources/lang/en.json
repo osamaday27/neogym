@@ -466,5 +466,12 @@
     "🔁 تم تغيير الحالة إلى: ": "🔁 Status changed to: ",
     "🗑️ تم حذف الخطة بنجاح": "🗑️ Plan deleted",
     "🗑️ تم حذف الكوبون بنجاح": "🗑️ Coupon deleted",
-    "باقي :days يوم": ":days days left"
+    "باقي :days يوم": ":days days left",
+    "يوجد خطة بنفس الاسم لهذا المدرب": "This trainer already has a plan with this name",
+    "المدرب المحدد غير موجود أو غير نشط": "The selected trainer does not exist or is inactive",
+    "عدد الجلسات لا يمكن أن يزيد عن مدة الخطة بالأيام": "Sessions cannot exceed the plan duration in days",
+    "مدة التنبيه يجب أن تكون أقل من مدة الخطة": "The reminder period must be shorter than the plan duration",
+    "يرجى مراجعة الحقول المحددة باللون الأحمر": "Please review the fields highlighted in red",
+    "سعر الجلسة × عدد الجلسات": "Session price × number of sessions",
+    "لا يمكن حذف خطة لها اشتراكات نشطة — قم بإيقافها بدلاً من ذلك": "A plan with active sales cannot be deleted — set it to inactive instead"
 }

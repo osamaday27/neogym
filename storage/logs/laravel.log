@@ -98762,3 +98762,25 @@ Ensure that the [name, id, data] of the Livewire component wasn't tampered with 
 [2026-12-02 02:03:44] local.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 02:03:47] local.INFO: ✅ Global QuickCheckIn Component Mounted  
 [2026-12-02 02:03:51] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:25] local.ERROR: Failed opening required 'D:\work\neogym\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\xampp\php\PEAR') {"exception":"[object] (Error(code: 0): Failed opening required 'D:\\work\\neogym\\vendor/pestphp/pest/overrides/Runner/TestSuiteLoader.php' (include_path='C:\\xampp\\php\\PEAR') at D:\\work\\neogym\\storage\\framework\\lsp-acf0fd0815fe1495.php:70)
+[stacktrace]
+#0 D:\\work\\neogym\\storage\\framework\\lsp-acf0fd0815fe1495.php(59): class@anonymous->boot()
+#1 D:\\work\\neogym\\storage\\framework\\lsp-acf0fd0815fe1495.php(54): class@anonymous->__construct()
+#2 {main}
+"} 
+[2026-12-02 02:13:39] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:40] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:43] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:43] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:43] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:46] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:46] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:46] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:46] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:47] testing.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:49] testing.INFO: IronDesk: expired 1 subscriptions  
+[2026-12-02 02:13:49] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:13:50] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:15:54] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:16:50] local.INFO: ✅ Global QuickCheckIn Component Mounted  
+[2026-12-02 02:17:04] local.INFO: ✅ Global QuickCheckIn Component Mounted  

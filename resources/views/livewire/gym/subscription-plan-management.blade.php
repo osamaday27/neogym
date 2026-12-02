@@ -16,7 +16,7 @@
     {{-- 📊 إحصائيات --}}
     <div class="row g-2 mb-3">
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-2" style="background:#FFF7ED;">
+            <div class="card border-0 rounded-2" style="background: var(--id-primary-50);">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-primary">{{ \App\Models\Gym\SubscriptionPlan::count() }}</h4>
@@ -39,7 +39,7 @@
             </div>
         </div>
         <div class="col-md-3 col-6">
-            <div class="card border-0 rounded-2" style="background:#FFF7ED;">
+            <div class="card border-0 rounded-2" style="background: var(--id-primary-50);">
                 <div class="card-body p-3 d-flex justify-content-between align-items-center">
                     <div>
                         <h4 class="fw-bold mb-0 text-warning">
