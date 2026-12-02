@@ -107,7 +107,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size:0.9rem;">
-                            <thead style="background:#F1F5F9;">
+                            <thead style="background:var(--id-surface-2);">
                                 <tr>
                                     <th class="px-3">#</th>
                                     <th>{{ __('الصورة') }}</th>
@@ -347,11 +347,11 @@
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background: #F1F5F9;
+        background: var(--id-surface-2);
     }
 
     .table tbody tr:hover {
-        background: #F8FAFC;
+        background: var(--id-surface-2);
     }
 
     .form-control:focus,

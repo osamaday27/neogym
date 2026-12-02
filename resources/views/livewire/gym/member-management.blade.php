@@ -32,10 +32,10 @@
                 <div class="card-body p-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h4 class="fw-bold mb-0" style="color: #1E293B;">{{ \App\Models\Gym\Member::count() }}</h4>
+                            <h4 class="fw-bold mb-0" style="color: var(--id-ink);">{{ \App\Models\Gym\Member::count() }}</h4>
                             <small style="color: #0d47a1;">{{ __('إجمالي الأعضاء') }}</small>
                         </div>
-                        <i class="ri-team-line fs-3" style="color: #1E293B; opacity: 0.3;"></i>
+                        <i class="ri-team-line fs-3" style="color: var(--id-ink); opacity: 0.3;"></i>
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@
     </div>
 
     {{-- 🔹 Tabs --}}
-    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid #E2E8F0;">
+    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid var(--id-border);">
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} rounded-2 w-100"
                 wire:click="setTab('list')" style="padding: 0.5rem;">
@@ -116,7 +116,7 @@
                 <div class="card-header bg-white border-0 py-2">
                     <div class="row align-items-center g-2">
                         <div class="col-md-4">
-                            <h6 class="mb-0 fw-bold" style="color: #1E293B;">
+                            <h6 class="mb-0 fw-bold" style="color: var(--id-ink);">
                                 <i class="ri-list-check me-1 text-primary"></i>{{ __('gym_trans.member_records') }}
                             </h6>
                         </div>
@@ -142,7 +142,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
-                            <thead style="background: #F1F5F9;">
+                            <thead style="background: var(--id-surface-2);">
                                 <tr>
                                     <th class="border-0 px-3 py-2" style="width: 50px;">#</th>
                                     <th class="border-0 py-2" style="width: 50px;">{{ __('صورة') }}</th>
@@ -169,18 +169,18 @@
                                         <td>
                                             <img src="{{ $m->photo ? asset($m->photo) : asset('assets/images/default-avatar.png') }}"
                                                 class="rounded-circle" width="40" height="40"
-                                                style="object-fit: cover; border: 2px solid #E2E8F0;">
+                                                style="object-fit: cover; border: 2px solid var(--id-border);">
                                         </td>
                                         <td>
-                                            <strong class="d-block" style="color: #212529;">{{ $m->first_name }}
+                                            <strong class="d-block" style="color: var(--id-ink);">{{ $m->first_name }}
                                                 {{ $m->last_name }}</strong>
                                             <small class="text-muted">{{ $m->code ?? 'N/A' }}</small>
                                         </td>
-                                        <td style="color: #475569;">
+                                        <td style="color: var(--id-muted);">
                                             <i class="ri-phone-line text-primary me-1"></i>{{ $m->phone ?? '-' }}
                                         </td>
                                         <td>
-                                            <span class="badge bg-light text-dark" style="border: 1px solid #E2E8F0;">
+                                            <span class="badge bg-light text-dark" style="border: 1px solid var(--id-border);">
                                                 {{ $m->branch->name ?? '-' }}
                                             </span>
                                         </td>
@@ -264,7 +264,7 @@
 
                         {{-- الصورة --}}
                         <div class="col-12 text-center mb-2">
-                            <label class="form-label fw-semibold d-block mb-2" style="color: #1E293B;">
+                            <label class="form-label fw-semibold d-block mb-2" style="color: var(--id-ink);">
                                 <i class="ri-image-add-line me-1"></i>{{ __('gym_trans.member_photo') }}
                             </label>
 
@@ -272,14 +272,14 @@
                                 @if (is_object($photo))
                                     <img src="{{ $photo->temporaryUrl() }}" class="rounded-circle mb-2"
                                         width="100" height="100"
-                                        style="object-fit: cover; border: 3px solid #E2E8F0;">
+                                        style="object-fit: cover; border: 3px solid var(--id-border);">
                                 @elseif(is_string($photo))
                                     <img src="{{ asset($photo) }}" class="rounded-circle mb-2" width="100"
-                                        height="100" style="object-fit: cover; border: 3px solid #E2E8F0;">
+                                        height="100" style="object-fit: cover; border: 3px solid var(--id-border);">
                                 @endif
                             @else
                                 <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center mb-2"
-                                    style="width: 100px; height: 100px; border: 3px solid #E2E8F0;">
+                                    style="width: 100px; height: 100px; border: 3px solid var(--id-border);">
                                     <i class="ri-user-line fs-2 text-muted"></i>
                                 </div>
                             @endif
@@ -292,7 +292,7 @@
                         {{-- البيانات الأساسية --}}
                         <div class="col-12">
                             <div class="border-start border-3 ps-2 mb-2" style="border-color: #F97316 !important;">
-                                <small class="fw-bold" style="color: #1E293B;"><i
+                                <small class="fw-bold" style="color: var(--id-ink);"><i
                                         class="ri-user-3-line me-1"></i>{{ __('البيانات الأساسية') }}</small>
                             </div>
                         </div>
@@ -349,7 +349,7 @@
                         {{-- معلومات الاتصال --}}
                         <div class="col-12 mt-3">
                             <div class="border-start border-3 ps-2 mb-2" style="border-color: #16A34A !important;">
-                                <small class="fw-bold" style="color: #1E293B;"><i
+                                <small class="fw-bold" style="color: var(--id-ink);"><i
                                         class="ri-phone-line me-1"></i>{{ __('معلومات الاتصال') }}</small>
                             </div>
                         </div>
@@ -381,7 +381,7 @@
                         {{-- المعلومات الصحية --}}
                         <div class="col-12 mt-3">
                             <div class="border-start border-3 ps-2 mb-2" style="border-color: #F97316 !important;">
-                                <small class="fw-bold" style="color: #1E293B;"><i
+                                <small class="fw-bold" style="color: var(--id-ink);"><i
                                         class="ri-heart-pulse-line me-1"></i>{{ __('المعلومات الصحية') }}</small>
                             </div>
                         </div>
@@ -464,7 +464,7 @@
                         <div class="col-md-3 text-center">
                             <img src="{{ $viewMember->photo ? asset($viewMember->photo) : asset('assets/images/default-avatar.png') }}"
                                 class="rounded-circle mb-2" width="120" height="120"
-                                style="object-fit: cover; border: 3px solid #E2E8F0;">
+                                style="object-fit: cover; border: 3px solid var(--id-border);">
                             <h6 class="fw-bold mb-0">{{ $viewMember->first_name }} {{ $viewMember->last_name }}</h6>
                             <small class="text-muted d-block">{{ $viewMember->code }}</small>
                             <x-irondesk.status-badge class="mt-2" :status="$viewMember->status" :label="__('gym_trans.' . $viewMember->status)" />
@@ -478,7 +478,7 @@
                                 <div class="col-12">
                                     <div class="border-start border-3 ps-2 mb-2"
                                         style="border-color: #F97316 !important;">
-                                        <small class="fw-bold" style="color: #1E293B;">{{ __('المعلومات الشخصية') }}</small>
+                                        <small class="fw-bold" style="color: var(--id-ink);">{{ __('المعلومات الشخصية') }}</small>
                                     </div>
                                 </div>
 
@@ -502,7 +502,7 @@
                                 <div class="col-12 mt-2">
                                     <div class="border-start border-3 ps-2 mb-2"
                                         style="border-color: #16A34A !important;">
-                                        <small class="fw-bold" style="color: #1E293B;">{{ __('معلومات الاتصال') }}</small>
+                                        <small class="fw-bold" style="color: var(--id-ink);">{{ __('معلومات الاتصال') }}</small>
                                     </div>
                                 </div>
 
@@ -525,7 +525,7 @@
                                 <div class="col-12 mt-2">
                                     <div class="border-start border-3 ps-2 mb-2"
                                         style="border-color: #F97316 !important;">
-                                        <small class="fw-bold" style="color: #1E293B;">{{ __('المعلومات الصحية') }}</small>
+                                        <small class="fw-bold" style="color: var(--id-ink);">{{ __('المعلومات الصحية') }}</small>
                                     </div>
                                 </div>
 
@@ -557,9 +557,9 @@
                                     <div class="col-12 mt-2">
                                         <div class="border-start border-3 ps-2 mb-2"
                                             style="border-color: #f5365c !important;">
-                                            <small class="fw-bold" style="color: #1E293B;">{{ __('ملاحظات') }}</small>
+                                            <small class="fw-bold" style="color: var(--id-ink);">{{ __('ملاحظات') }}</small>
                                         </div>
-                                        <p class="mb-0" style="font-size: 0.9rem; color: #475569;">
+                                        <p class="mb-0" style="font-size: 0.9rem; color: var(--id-muted);">
                                             {{ $viewMember->notes }}</p>
                                     </div>
                                 @endif
@@ -570,7 +570,7 @@
                         <div class="col-12 mt-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="border-start border-3 ps-2" style="border-color: #f5b700 !important;">
-                                    <strong style="color: #1E293B;"><i class="ri-vip-crown-line me-1"></i>{{ __('الاشتراكات') }}
+                                    <strong style="color: var(--id-ink);"><i class="ri-vip-crown-line me-1"></i>{{ __('الاشتراكات') }}
                                         ({{ $subscriptions->count() }})</strong>
                                 </div>
                              
@@ -635,7 +635,7 @@
 
                             <div class="table-responsive">
                                 <table class="table table-sm table-bordered mb-0" style="font-size: 0.85rem;">
-                                    <thead style="background: #F8FAFC;">
+                                    <thead style="background: var(--id-surface-2);">
                                         <tr>
                                             <th class="py-1">{{ __('الخطة') }}</th>
                                             <th class="py-1">{{ __('من - إلى') }}</th>
@@ -696,7 +696,7 @@
                         <div class="col-12 mt-3">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <div class="border-start border-3 ps-2" style="border-color: #F97316 !important;">
-                                    <strong style="color: #1E293B;"><i class="ri-user-star-line me-1"></i>{{ __('الحصص الخاصة') }}
+                                    <strong style="color: var(--id-ink);"><i class="ri-user-star-line me-1"></i>{{ __('الحصص الخاصة') }}
                                         ({{ $privateSessions->count() }})</strong>
                                 </div>
                               
@@ -761,7 +761,7 @@
 
                             <div class="table-responsive">
                                 <table class="table table-sm table-bordered mb-0" style="font-size: 0.85rem;">
-                                    <thead style="background: #F8FAFC;">
+                                    <thead style="background: var(--id-surface-2);">
                                         <tr>
                                             <th class="py-1">{{ __('التاريخ') }}</th>
                                             <th class="py-1">{{ __('الوقت') }}</th>
@@ -814,7 +814,7 @@
 <style>
     .nav-pills .nav-link {
         transition: all 0.2s ease;
-        color: #475569;
+        color: var(--id-muted);
         font-size: 0.9rem;
     }
 
@@ -824,7 +824,7 @@
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background-color: #F1F5F9;
+        background-color: var(--id-surface-2);
     }
 
     .table tbody tr {
@@ -832,7 +832,7 @@
     }
 
     .table tbody tr:hover {
-        background-color: #F8FAFC;
+        background-color: var(--id-surface-2);
     }
 
     .btn-group .btn {

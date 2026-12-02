@@ -473,7 +473,7 @@
     }
 
     .stat-card-compact {
-        background: white;
+        background: var(--id-surface);
         border-radius: 8px;
         padding: 15px;
         display: flex;
@@ -523,12 +523,12 @@
 
     .stat-info-compact p {
         margin: 0;
-        color: #64748B;
+        color: var(--id-muted);
         font-size: 13px;
     }
 
     .scanner-card-compact {
-        background: white;
+        background: var(--id-surface);
         border-radius: 8px;
         padding: 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -555,7 +555,7 @@
     }
 
     .scanner-header-compact small {
-        color: #64748B;
+        color: var(--id-muted);
         font-size: 12px;
     }
 
@@ -590,7 +590,7 @@
     .form-control-lg:focus {
         outline: none;
         border-color: var(--primary);
-        background: white;
+        background: var(--id-surface);
         box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
     }
 
@@ -599,12 +599,12 @@
         gap: 15px;
         justify-content: center;
         font-size: 12px;
-        color: #64748B;
+        color: var(--id-muted);
     }
 
     .shortcuts-info kbd {
         background: var(--dark);
-        color: rgb(19, 18, 18);
+        color: #fff;
         padding: 2px 6px;
         border-radius: 4px;
         font-size: 10px;
@@ -612,7 +612,7 @@
     }
 
     .attendance-card-compact {
-        background: white;
+        background: var(--id-surface);
         border-radius: 8px;
         padding: 20px;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -679,7 +679,7 @@
     }
 
     .attendance-list-compact::-webkit-scrollbar-thumb {
-        background: #d1d5db;
+        background: var(--id-border);
         border-radius: 8px;
     }
 
@@ -694,7 +694,7 @@
     }
 
     .attendance-item-compact:hover {
-        background: #f3f4f6;
+        background: var(--id-surface-2);
         transform: translateX(-3px);
     }
 

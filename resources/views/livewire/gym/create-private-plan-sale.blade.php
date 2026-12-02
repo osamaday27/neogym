@@ -350,7 +350,7 @@
     }
 
     .list-group-item-action:hover {
-        background-color: #F8FAFC;
+        background-color: var(--id-surface-2);
         transform: translateX(-5px);
         transition: all 0.2s;
     }

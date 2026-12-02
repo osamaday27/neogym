@@ -99,7 +99,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0">
-                            <thead style="background:#F1F5F9;">
+                            <thead style="background:var(--id-surface-2);">
                                 <tr>
                                     <th>#</th>
                                     <th>{{ __('اسم الخطة') }}</th>
@@ -253,11 +253,11 @@
     }
 
     .nav-pills .nav-link:hover:not(.active) {
-        background-color: #F1F5F9;
+        background-color: var(--id-surface-2);
     }
 
     .table tbody tr:hover {
-        background: #F8FAFC;
+        background: var(--id-surface-2);
     }
 
     .form-control:focus,

@@ -9,7 +9,7 @@
     @endif
 
     {{-- 🔹 Tabs --}}
-    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid #E2E8F0;">
+    <ul class="nav nav-pills mb-3 bg-white rounded-2 p-1 shadow-sm" role="tablist" style="border: 1px solid var(--id-border);">
         <li class="nav-item flex-fill">
             <button class="nav-link {{ $activeTab === 'list' ? 'active' : '' }} w-100 rounded-2"
                 wire:click="setTab('list')">
@@ -54,7 +54,7 @@
                 <div class="card-body p-0">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle mb-0" style="font-size: 0.9rem;">
-                            <thead style="background: #F1F5F9;">
+                            <thead style="background: var(--id-surface-2);">
                                 <tr>
                                     <th>#</th>
                                     <th>{{ __('اسم الخطة') }}</th>
@@ -219,7 +219,7 @@
 <style>
     .nav-pills .nav-link {
         transition: all 0.2s ease;
-        color: #475569;
+        color: var(--id-muted);
         font-size: 0.9rem;
     }
 
@@ -229,7 +229,7 @@
     }
 
     .table tbody tr:hover {
-        background-color: #F8FAFC;
+        background-color: var(--id-surface-2);
     }
 
     .form-control:focus,

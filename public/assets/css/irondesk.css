@@ -350,3 +350,40 @@ body.id-app { color: var(--id-ink-2); font-family: 'Cairo', 'Inter', system-ui, 
 .id-content .card { transition: transform .2s var(--id-ease), box-shadow .2s var(--id-ease); }
 .id-content .card:hover { box-shadow: var(--id-shadow-md) !important; }
 .id-content .row > [class*="col"] > .card:only-child:hover { transform: translateY(-2px); }
+
+/* Legacy per-module variables → theme-aware tokens (so module styles follow dark mode) */
+.id-app {
+    --dark: var(--id-ink); --light: var(--id-surface-2); --border: var(--id-border);
+    --primary: var(--id-primary); --success: var(--id-success); --danger: var(--id-danger); --warning: var(--id-warning);
+    --white: var(--id-surface); --gray: var(--id-muted);
+}
+
+/* ---------- Dark mode: framework utilities that ship light-only ---------- */
+[data-id-theme="dark"] {
+    color-scheme: dark;
+    --bs-body-bg: var(--id-bg); --bs-body-color: var(--id-ink-2); --bs-border-color: var(--id-border);
+    --bs-secondary-bg: var(--id-surface-2); --bs-tertiary-bg: var(--id-surface-2); --bs-emphasis-color: var(--id-ink);
+    --vz-light: var(--id-surface-2); --vz-light-rgb: 30, 41, 59; --vz-white: var(--id-surface);
+    --vz-input-bg: var(--id-surface); --vz-input-border: var(--id-border); --vz-card-cap-bg: var(--id-surface);
+    --vz-gray-100: var(--id-surface-2); --vz-gray-200: var(--id-border); --vz-dark: var(--id-ink);
+}
+[data-id-theme="dark"] .id-app .border, [data-id-theme="dark"] .id-app [class*="border-"]:not([class*="border-primary"]):not([class*="border-success"]):not([class*="border-danger"]):not([class*="border-warning"]) { border-color: var(--id-border) !important; }
+[data-id-theme="dark"] .id-app .list-group-item { background: var(--id-surface); color: var(--id-ink-2); border-color: var(--id-border); }
+[data-id-theme="dark"] .id-app .form-control:disabled, [data-id-theme="dark"] .id-app .form-control[readonly], [data-id-theme="dark"] .id-app .form-select:disabled { background-color: var(--id-surface-2); color: var(--id-muted); }
+[data-id-theme="dark"] .id-app .form-select { background-color: var(--id-surface); color: var(--id-ink); }
+[data-id-theme="dark"] .id-app .form-select option { background: var(--id-surface); color: var(--id-ink); }
+[data-id-theme="dark"] .id-app input[type="date"], [data-id-theme="dark"] .id-app input[type="time"] { color-scheme: dark; }
+[data-id-theme="dark"] .id-app .btn-close { filter: invert(1) grayscale(1) brightness(1.8); }
+[data-id-theme="dark"] .id-app .text-body, [data-id-theme="dark"] .id-app .text-black { color: var(--id-ink-2) !important; }
+[data-id-theme="dark"] .id-app .bg-body, [data-id-theme="dark"] .id-app .bg-light-subtle, [data-id-theme="dark"] .id-app .bg-body-tertiary { background-color: var(--id-surface-2) !important; }
+[data-id-theme="dark"] .id-app .table { --bs-table-color: var(--id-ink-2); --bs-table-border-color: var(--id-border); }
+[data-id-theme="dark"] .id-app hr { border-color: var(--id-border); opacity: 1; }
+[data-id-theme="dark"] .id-app kbd { background: var(--id-surface-2); color: var(--id-ink); border: 1px solid var(--id-border); }
+[data-id-theme="dark"] .id-app .select2-container--default .select2-selection--single,
+[data-id-theme="dark"] .id-app .select2-container--default .select2-selection--multiple,
+[data-id-theme="dark"] .select2-dropdown { background: var(--id-surface); border-color: var(--id-border); color: var(--id-ink); }
+[data-id-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered { color: var(--id-ink); }
+[data-id-theme="dark"] .select2-container--default .select2-results__option--highlighted { background: var(--id-primary); }
+[data-id-theme="dark"] .id-app .badge.bg-light, [data-id-theme="dark"] .id-app .badge.bg-white { background: var(--id-surface-2) !important; color: var(--id-ink-2) !important; }
+[data-id-theme="dark"] .id-app img { opacity: .95; }
+[data-id-theme="dark"] .swal2-popup { background: var(--id-surface); color: var(--id-ink); }
